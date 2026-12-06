@@ -94,7 +94,7 @@
         'Enter the vault': 'Das Archiv betreten',
         "LET'S TALK ABOUT": 'LASS UNS ÜBER',
         'Find Okami online': 'Okami online finden',
-        'Voidline 0.4.0: a Material 3 Expressive desktop shell for Hyprland and Niri, shown on a laptop': 'Voidline 0.4.0: eine Material-3-Expressive-Desktopshell für Hyprland und Niri, gezeigt auf einem Laptop',
+        'Desktop shell for Hyprland and Niri': 'Desktopshell für Hyprland und Niri',
         'Written for Game Masters, with statblocks for Atlas VTT and its own silver theme, Mirrored Pages. Knock on the mirror when you get there.': 'Geschrieben für Spielleitungen, mit Werteblöcken für Atlas VTT und einem eigenen silbernen Theme, Mirrored Pages. Klopf an den Spiegel, wenn du dort bist.',
     };
 

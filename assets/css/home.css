@@ -256,10 +256,83 @@
 .project-info .tag-list { margin-top: 18px; }
 
 /* Media art per project (kept from the previous design). */
-/* The Voidline card shows the release preview: it has its own title, so no shade and
-   the left edge (where the text is) stays in view when the card crops it. */
-.voidline-media::after { display: none; }
-.voidline-media > .voidline-card-preview { object-position: 15% 50%; }
+/* Voidline: the laptop on a void desktop, an eclipse ring rising behind the lid,
+   Material shapes drifting in the wallpaper colours and the outlined wordmark below. */
+.project-voidline { --project-accent: #c3b1ff; --project-on-accent: #1d1040; }
+.voidline-media {
+    background:
+        radial-gradient(circle at 70% 46%, rgb(142 107 255 / .28), transparent 42%),
+        radial-gradient(circle at 12% 100%, rgb(94 211 220 / .1), transparent 40%),
+        radial-gradient(circle, rgb(195 177 255 / .09) 1px, transparent 1.4px) 0 0 / 26px 26px,
+        linear-gradient(150deg, #120d1f, #08070c 70%);
+}
+.voidline-media::after { background: linear-gradient(90deg, rgb(8 7 12 / .75), transparent 46%), linear-gradient(180deg, transparent 62%, rgb(8 7 12 / .6)); }
+.void-card-art { position: absolute; inset: 0; overflow: hidden; }
+.void-card-art > * { position: absolute; }
+.void-card-field { inset: 0; }
+.void-card-field i { position: absolute; width: var(--s); aspect-ratio: 1; background: var(--c); clip-path: var(--shape); opacity: .8; animation: void-drift 10s ease-in-out infinite alternate; }
+.void-card-field i:nth-child(1) { --s: 34px; --c: #c3b1ff; --shape: var(--shape-cookie9); top: 12%; left: 46%; }
+.void-card-field i:nth-child(2) { --s: 22px; --c: #e8a0bf; --shape: var(--shape-clover); top: 78%; left: 40%; animation-delay: -3s; }
+.void-card-field i:nth-child(3) { --s: 26px; --c: #5ed3dc; --shape: var(--shape-sunny); top: 10%; left: 92%; animation-delay: -6s; }
+.void-card-field i:nth-child(4) { --s: 18px; --c: #f2c46d; --shape: var(--shape-cookie4); top: 84%; left: 94%; animation-delay: -2s; }
+.void-card-field i:nth-child(5) { --s: 14px; --c: #8e6bff; --shape: var(--shape-gem); top: 30%; left: 6%; animation-delay: -8s; }
+.void-card-field i:nth-child(6) { --s: 20px; --c: #c3b1ff; --shape: var(--shape-burst); top: 58%; left: 30%; opacity: .45; animation-delay: -5s; }
+.void-card-field i:nth-child(7) { --s: 12px; --c: #e8a0bf; --shape: var(--shape-cookie12); top: 22%; left: 70%; opacity: .6; animation-delay: -1s; }
+@keyframes void-drift { to { translate: 0 -14px; rotate: 40deg; } }
+.void-card-ghost {
+    bottom: -.2em;
+    left: 18px;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(195 177 255 / .22);
+    font-size: clamp(5rem, 11vw, 9.5rem);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1;
+    white-space: nowrap;
+}
+.void-card-shot {
+    top: 60%;
+    left: 63%;
+    width: 46%;
+    translate: -50% -50%;
+    rotate: -4deg;
+    transition: translate var(--spring-slow-duration) var(--spring-slow), rotate var(--spring-slow-duration) var(--spring-slow);
+}
+.void-card-shot img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .6)); }
+.project:hover .void-card-shot { translate: -50% -53%; rotate: -2deg; }
+/* the eclipse: a teal cookie edge around the void, behind the lid */
+.void-card-eclipse {
+    position: absolute;
+    top: -22%;
+    left: 74%;
+    width: 58%;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    rotate: 12deg;
+    background: radial-gradient(closest-side, #08070c 0 91%, #5ed3dc 92.5% 96.5%, transparent 98%);
+    clip-path: var(--shape-cookie12);
+    filter: drop-shadow(0 0 18px rgb(94 211 220 / .45));
+    animation: void-spin 90s linear infinite;
+    transition: scale var(--spring-slow-duration) var(--spring-slow);
+}
+.project:hover .void-card-eclipse { scale: 1.08; }
+@keyframes void-spin { to { rotate: calc(12deg + 1turn); } }
+.void-card-lockup { z-index: 2; top: 26px; left: 26px; display: flex; align-items: center; gap: 14px; }
+.void-card-lockup img { width: 58px; height: 58px; filter: drop-shadow(0 6px 16px rgb(142 107 255 / .45)); transition: rotate var(--spring-default-duration) var(--spring-default); }
+.project:hover .void-card-lockup img { rotate: -12deg; }
+.void-card-lockup > span { display: grid; }
+.void-card-lockup small { color: #b6a9d6; font-size: .72rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.void-card-lockup strong { color: #f3eeff; font-size: clamp(1.8rem, 3vw, 2.6rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; }
+/* the three layouts, as small chips */
+.void-card-styles { z-index: 2; bottom: 22px; left: 22px; display: flex; gap: 6px; }
+.void-card-styles span { padding: 7px 13px; border-radius: var(--shape-full); color: #e6ddff; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(195 177 255 / .16); backdrop-filter: blur(10px); font-size: .74rem; font-weight: 600; }
+.void-card-styles span:first-child { color: #1d1040; background: #c3b1ff; box-shadow: none; }
+.project-voidline .project-open { color: #fff; background: linear-gradient(135deg, #a58bff, #7a55f0); box-shadow: 0 8px 24px -8px rgb(142 107 255 / .7); }
+.project-voidline .project-number { color: #1d1040; background: linear-gradient(150deg, #e0d6ff, #c3b1ff 45%, #8e6bff); }
+@media (prefers-reduced-motion: reduce) { .void-card-field i, .void-card-eclipse { animation: none; } }
+/* between 921 and 1120 px the media is narrow and tall: a bigger laptop fills it */
+@media (min-width: 921px) and (max-width: 1120px) { .void-card-shot { top: 58%; left: 58%; width: 66%; } }
 .luna-media { display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, rgb(255 145 219 / .25), transparent 32%), linear-gradient(145deg, #150d1a, #26142b); }
 .luna-media > img { width: min(66%, 300px); height: auto; object-fit: contain; filter: drop-shadow(0 22px 40px rgb(255 128 203 / .16)); }
 .project:hover .luna-media > img { transform: scale(1.06) rotate(-3deg); }
@@ -477,7 +550,6 @@
     .project:nth-of-type(odd) .project-media { order: 0; }
     .project-media { min-height: 340px; }
     /* Stacked: the Voidline preview shows whole, in its own shape. */
-    .project-media.voidline-media { min-height: 0; aspect-ratio: 40 / 21; }
     .contact-primary { min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto; }
     .contact-primary .contact-eyebrow { grid-column: 1; }
 }
@@ -500,6 +572,11 @@
     .project-open { min-height: 32px; padding: 0 11px; font-size: .72rem; }
     .project-status { top: 12px; right: 12px; }
     .project-open { right: 12px; bottom: 12px; }
+    .project-media.voidline-media { min-height: 300px; }
+    .void-card-lockup { top: 16px; left: 16px; gap: 10px; }
+    .void-card-lockup img { width: 42px; height: 42px; }
+    .void-card-lockup small, .void-card-styles { display: none; }
+    .void-card-shot { top: 60%; left: 52%; width: 82%; }
     .mirror-card-wordmark strong { font-size: clamp(1.8rem, 9.5vw, 2.6rem); }
     .contact-primary { padding: 26px 22px; border-radius: var(--shape-xl-inc); }
     .contact-primary-copy strong { font-size: clamp(2.4rem, 12vw, 3.4rem); }
