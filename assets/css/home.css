@@ -256,11 +256,10 @@
 .project-info .tag-list { margin-top: 18px; }
 
 /* Media art per project (kept from the previous design). */
-.voidline-card-identity { position: absolute; bottom: 22px; left: 22px; z-index: 3; display: flex; align-items: center; gap: 14px; }
-.voidline-card-identity img { width: 56px; height: 56px; }
-.voidline-card-identity span { display: grid; }
-.voidline-card-identity strong { font-size: 1.4rem; font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; }
-.voidline-card-identity small { margin-top: 6px; color: #cbc1d2; font-size: .74rem; }
+/* The Voidline card shows the release preview: it has its own title, so no shade and
+   the left edge (where the text is) stays in view when the card crops it. */
+.voidline-media::after { display: none; }
+.voidline-media > .voidline-card-preview { object-position: 15% 50%; }
 .luna-media { display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, rgb(255 145 219 / .25), transparent 32%), linear-gradient(145deg, #150d1a, #26142b); }
 .luna-media > img { width: min(66%, 300px); height: auto; object-fit: contain; filter: drop-shadow(0 22px 40px rgb(255 128 203 / .16)); }
 .project:hover .luna-media > img { transform: scale(1.06) rotate(-3deg); }
@@ -477,6 +476,8 @@
     .project:nth-of-type(odd) { grid-template-columns: 1fr; }
     .project:nth-of-type(odd) .project-media { order: 0; }
     .project-media { min-height: 340px; }
+    /* Stacked: the Voidline preview shows whole, in its own shape. */
+    .project-media.voidline-media { min-height: 0; aspect-ratio: 40 / 21; }
     .contact-primary { min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto; }
     .contact-primary .contact-eyebrow { grid-column: 1; }
 }
@@ -499,9 +500,6 @@
     .project-open { min-height: 32px; padding: 0 11px; font-size: .72rem; }
     .project-status { top: 12px; right: 12px; }
     .project-open { right: 12px; bottom: 12px; }
-    .voidline-card-identity { bottom: 14px; left: 14px; }
-    .voidline-card-identity img { width: 42px; height: 42px; }
-    .voidline-card-identity small { display: none; }
     .mirror-card-wordmark strong { font-size: clamp(1.8rem, 9.5vw, 2.6rem); }
     .contact-primary { padding: 26px 22px; border-radius: var(--shape-xl-inc); }
     .contact-primary-copy strong { font-size: clamp(2.4rem, 12vw, 3.4rem); }
