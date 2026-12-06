@@ -1,0 +1,166 @@
+/* Voidline page layer: the shell's own look on top of the shared site design.
+   Loaded only by pages/voidline.html, after projects.css. The colours are the
+   ones of the Voidline wallpapers (violet, lilac, pink, teal, gold) and the
+   shapes are the same M3 Expressive shapes the shell and its wallpapers use. */
+
+.voidline-page {
+    --vl-violet: #8e6bff;
+    --vl-lilac: #c3b1ff;
+    --vl-pink: #e8a0bf;
+    --vl-teal: #5ed3dc;
+    --vl-gold: #f2c46d;
+    --vl-void: #0b0910;
+}
+
+/* ─── Floating shapes, like the "Tiles" and "Drift" wallpapers ──────────── */
+.voidline-sky { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.voidline-sky i {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--s);
+    aspect-ratio: 1;
+    background: var(--c);
+    clip-path: var(--shape);
+    opacity: var(--o, .32);
+    animation: vl-drift var(--t, 26s) ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes vl-drift {
+    from { transform: translate3d(0, 0, 0) rotate(0deg); }
+    to { transform: translate3d(var(--dx, 18px), var(--dy, -26px), 0) rotate(var(--r, 40deg)); }
+}
+
+/* ─── Hero: the laptop in front of an eclipse ring ──────────────────────── */
+.voidline-page .voidline-hero::before {
+    /* the shared corner shape, in the shell's violet */
+    background: color-mix(in srgb, var(--vl-violet) 14%, transparent);
+}
+.voidline-page .voidline-hero::after {
+    /* a soft violet bloom behind the laptop */
+    position: absolute;
+    z-index: -1;
+    right: 50%;
+    bottom: 4%;
+    width: min(110vw, 1400px);
+    aspect-ratio: 1.6;
+    translate: 50% 0;
+    content: "";
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--vl-violet) 26%, transparent), transparent);
+    pointer-events: none;
+}
+.voidline-hero-shot.is-laptop::before {
+    /* the eclipse: a glowing teal cookie edge around a dark void, rising behind the lid */
+    position: absolute;
+    z-index: -1;
+    top: 6%;
+    left: 84%;
+    width: 34%;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    content: "";
+    background: radial-gradient(closest-side, var(--vl-void) 0 92%, var(--vl-teal) 93.5% 97%, transparent 98.5%);
+    clip-path: var(--shape-cookie12);
+    opacity: .95;
+    animation: spin 160s linear infinite;
+}
+.voidline-hero-shot.is-laptop::after {
+    /* the glow of the eclipse edge */
+    position: absolute;
+    z-index: -2;
+    top: 3%;
+    left: 84%;
+    width: 42%;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    content: "";
+    border-radius: 50%;
+    background: radial-gradient(closest-side, transparent 80%, color-mix(in srgb, var(--vl-teal) 22%, transparent) 88%, transparent);
+}
+.voidline-hero-shot.is-laptop { position: relative; z-index: 2; width: min(100%, 1040px); margin: 40px auto 0; }
+.voidline-hero-shot.is-laptop img {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 40px 60px rgb(0 0 0 / .55));
+}
+.voidline-hero-shot.is-laptop figcaption { justify-content: center; text-align: center; }
+.voidline-hero-shot.is-laptop figcaption span:last-child { display: none; }
+
+/* The outlined wordmark from the wallpapers, under the hero. */
+.voidline-wordmark {
+    position: relative;
+    z-index: 1;
+    margin: -1.5rem 0 0;
+    overflow: hidden;
+    color: transparent;
+    font-size: clamp(5rem, 19vw, 17rem);
+    font-stretch: var(--display-stretch, 60%);
+    font-weight: 900;
+    line-height: .8;
+    letter-spacing: -.02em;
+    text-align: center;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--vl-lilac) 28%, transparent);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Logo glow and release badge in the Voidline colours. */
+.voidline-page .voidline-title-lockup > img { filter: drop-shadow(0 0 34px color-mix(in srgb, var(--vl-violet) 45%, transparent)); }
+.voidline-page .voidline-release-note > span { color: var(--vl-void); background: var(--vl-lilac); clip-path: var(--shape-cookie9); border-radius: 0; flex: none; width: 76px; height: 76px; aspect-ratio: 1; justify-self: start; align-self: start; }
+
+/* ─── Facts: each with its own little shape ─────────────────────────────── */
+.voidline-page .voidline-facts > div { position: relative; overflow: hidden; }
+.voidline-page .voidline-facts > div::after {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 22px;
+    aspect-ratio: 1;
+    content: "";
+    background: var(--fact, var(--vl-lilac));
+    clip-path: var(--fact-shape, var(--shape-cookie9));
+}
+.voidline-facts > div:nth-child(1) { --fact: var(--vl-lilac); --fact-shape: var(--shape-cookie9); }
+.voidline-facts > div:nth-child(2) { --fact: var(--vl-teal); --fact-shape: var(--shape-clover); }
+.voidline-facts > div:nth-child(3) { --fact: var(--vl-pink); --fact-shape: var(--shape-sunny); }
+.voidline-facts > div:nth-child(4) { --fact: var(--vl-gold); --fact-shape: var(--shape-cookie4); }
+
+/* ─── Styles: a coloured shape per layout ───────────────────────────────── */
+.voidline-style-card { position: relative; }
+.voidline-style-card figcaption span { display: inline-flex; align-items: center; gap: 10px; }
+.voidline-style-card figcaption span::before { width: 18px; aspect-ratio: 1; content: ""; background: var(--style-c); clip-path: var(--style-shape); }
+.voidline-style-card:nth-child(1) { --style-c: var(--vl-violet); --style-shape: var(--shape-cookie9); }
+.voidline-style-card:nth-child(2) { --style-c: var(--vl-teal); --style-shape: var(--shape-cookie4); }
+.voidline-style-card:nth-child(3) { --style-c: var(--vl-pink); --style-shape: var(--shape-clover); }
+.voidline-style-card:hover img { transform: scale(1.03); }
+.voidline-style-card img { transition: transform var(--spring-default-duration, .5s) var(--spring-default, ease); }
+
+/* ─── Feature groups: one wallpaper colour and shape each ───────────────── */
+.voidline-page .voidline-feature-group::after { width: 210px; height: 210px; right: -60px; bottom: -60px; background: color-mix(in srgb, var(--group-c) 22%, transparent); clip-path: var(--group-shape); transition: rotate 1.2s var(--spring-default, ease); }
+.voidline-page .voidline-feature-group:hover::after { rotate: 45deg; }
+.voidline-feature-group:nth-child(1) { --group-c: var(--vl-pink); --group-shape: var(--shape-cookie9); }
+.voidline-feature-group:nth-child(2) { --group-c: var(--vl-teal); --group-shape: var(--shape-clover); }
+.voidline-feature-group:nth-child(3) { --group-c: var(--vl-gold); --group-shape: var(--shape-sunny); }
+.voidline-page .voidline-feature-number { color: color-mix(in srgb, var(--group-c) 70%, transparent); }
+
+/* ─── Under the hood: the first card is the void with a glowing edge ────── */
+.voidline-page .voidline-purpose-primary { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--vl-violet) 30%, transparent), transparent 60%), var(--md-sys-color-surface-container); }
+.voidline-page .voidline-purpose-primary::after { position: absolute; top: -70px; right: -70px; width: 220px; aspect-ratio: 1; content: ""; background: radial-gradient(closest-side, var(--vl-void) 0 86%, var(--vl-teal) 88% 94%, transparent 96%); clip-path: var(--shape-cookie12); opacity: .8; }
+
+/* ─── Keys: in the shell's own chip colours ─────────────────────────────── */
+.voidline-page .voidline-keys kbd { color: var(--vl-void); background: var(--vl-lilac); }
+.voidline-page .voidline-keys > div:nth-child(2) kbd { background: var(--vl-teal); }
+.voidline-page .voidline-keys > div:nth-child(3) kbd { background: var(--vl-pink); }
+.voidline-page .voidline-keys > div:nth-child(4) kbd { background: var(--vl-gold); }
+
+/* ─── Closing call to action: a sky of shapes on the void ───────────────── */
+.voidline-page .detail-cta { background: radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--vl-violet) 34%, transparent), transparent 60%), radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--vl-teal) 14%, transparent), transparent 60%), var(--md-sys-color-surface-container-low); }
+
+@media (max-width: 920px) {
+    .voidline-wordmark { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voidline-sky i,
+    .voidline-hero-shot.is-laptop::before { animation: none; }
+}

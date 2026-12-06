@@ -13,7 +13,7 @@ import { DynamicScheme, Hct, MaterialDynamicColors, SchemeContent, TonalPalette,
  */
 const AREAS = [
   { selector: ":root", name: "Okami (home, 404)", seed: "#a568ff" },
-  { selector: ".voidline-page", name: "Voidline", seed: "#9748f4", tertiary: "#6ee7f2" },
+  { selector: ".voidline-page", name: "Voidline", seed: "#8e6bff", tertiary: "#5ed3dc" },
   { selector: ".luna-page, .luna-legal-page", name: "LunaEcho", seed: "#ff85d2", tertiary: "#d29bff" },
   { selector: ".mirrorgate-page", name: "The Mirrored Realms (Mirrored Pages: brushed silver on slate glass)", seed: "#9fb0c6", tertiary: "#b39af0" },
 ];

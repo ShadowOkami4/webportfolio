@@ -115,6 +115,7 @@
         'Release notes ↗': 'Versionshinweise ↗',
         'Join Discord ↗': 'Discord beitreten ↗',
         'Voidline 0.4.0 desktop in the Voidline style with quick settings open': 'Voidline-0.4.0-Desktop im Voidline-Stil mit geöffneten Schnelleinstellungen',
+        'A laptop showing the Voidline 0.4.0 desktop with quick settings open': 'Ein Laptop mit dem Voidline-0.4.0-Desktop und geöffneten Schnelleinstellungen',
         'Voidline style': 'Voidline-Stil',
         'Connected bar, screen frame and quick settings': 'Verbundene Leiste, Bildschirmrahmen und Schnelleinstellungen',
         'Arch Linux / Hyprland': 'Arch Linux / Hyprland',
