@@ -236,6 +236,22 @@
 .install-step { padding: 26px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container-low); }
 .step-number { color: var(--md-sys-color-primary); }
 .install-step h3 { margin: 16px 0 14px; font-size: 1.7rem; }
+.install-after { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+.voidline-section-intro code,
+.voidline-requirements code { padding: 1px 7px; border-radius: var(--shape-sm, 8px); color: var(--ink); background: var(--md-sys-color-surface-container-high); font-size: .86em; }
+/* Voidline 0.4: the three styles side by side. */
+.voidline-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.voidline-style-card { margin: 0; overflow: hidden; border-radius: var(--shape-xl-inc); background: var(--md-sys-color-surface-container); transition: border-radius var(--spring-default-duration) var(--spring-default); }
+.voidline-style-card:hover { border-radius: var(--shape-xl); }
+.voidline-style-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.voidline-style-card figcaption { padding: 22px 24px 26px; }
+.voidline-style-card figcaption span { color: var(--md-sys-color-primary); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.voidline-style-card figcaption strong { display: block; margin-top: 10px; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+/* First keys to know, under the install steps. */
+.voidline-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container-lowest); }
+.voidline-keys > div { display: flex; align-items: center; gap: 6px; padding: 14px 16px; border-radius: var(--shape-lg); background: var(--md-sys-color-surface-container); }
+.voidline-keys kbd { padding: 4px 10px; border-radius: var(--shape-md, 12px); color: var(--md-sys-color-on-primary-container); background: var(--md-sys-color-primary-container); font: 700 .78rem var(--font, inherit); }
+.voidline-keys span { margin-left: auto; color: var(--muted); font-size: .88rem; }
 
 /* ─── Legal documents (LunaEcho terms and privacy) ───────────────────────── */
 
@@ -345,6 +361,7 @@
     .detail-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .legal-doc-grid,
     .voidline-feature-groups,
+    .voidline-styles,
     .error-route-grid { grid-template-columns: 1fr; }
     .voidline-hero-copy { grid-template-columns: 1fr; }
     .voidline-hero-copy .detail-breadcrumb,

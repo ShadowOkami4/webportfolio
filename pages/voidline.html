@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#070508">
     <title>Voidline | Okami</title>
-    <meta name="description" content="Voidline is an experimental open-source desktop shell and connected experience around Hyprland, currently available as the 0.3.0dev development release.">
+    <meta name="description" content="Voidline 0.4.0 is an open-source desktop shell for Hyprland and Niri: bar, launcher, panels, settings and three live styles in one Material 3 Expressive design.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Voidline | Hyprland Desktop Shell">
-    <meta property="og:description" content="Voidline is an experimental open-source desktop shell and connected experience around Hyprland, currently available as the 0.3.0dev development release.">
+    <meta property="og:title" content="Voidline 0.4.0 | Desktop shell for Hyprland and Niri">
+    <meta property="og:description" content="Voidline 0.4.0 is an open-source desktop shell for Hyprland and Niri: bar, launcher, panels, settings and three live styles in one Material 3 Expressive design.">
     <meta property="og:site_name" content="Okami">
     <meta property="og:url" content="https://shadowokami.com/Voidline">
-    <meta property="og:image" content="https://shadowokami.com/assets/images/og-voidline.png?v=1">
+    <meta property="og:image" content="https://shadowokami.com/assets/images/og-voidline.png?v=2">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-voidline.png?v=1">
+    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-voidline.png?v=2">
     <link rel="canonical" href="https://shadowokami.com/Voidline">
-    <link rel="icon" type="image/webp" href="../assets/images/voidline-logo-v4.webp?v=1">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/voidline-logo-v5.svg?v=1">
     <link rel="preload" href="../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/tokens.css?v=2">
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=7">
-    <link rel="stylesheet" href="../assets/css/projects.css?v=5">
+    <link rel="stylesheet" href="../assets/css/projects.css?v=7">
     <link rel="stylesheet" href="../assets/css/motion.css?v=5">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
@@ -42,7 +42,7 @@
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Project navigation">
             <a href="#overview">Overview</a>
-            <a href="#experience">Experience</a>
+            <a href="#styles">Styles</a>
             <a href="#features">Features</a>
             <a href="#install">Install</a>
             <a class="nav-out" href="https://github.com/ShadowOkami4/voidline" target="_blank" rel="noopener noreferrer">Source ↗</a>
@@ -54,156 +54,180 @@
             <div class="voidline-hero-copy">
                 <a class="detail-breadcrumb reveal" href="/#work">← Back to my projects</a>
                 <div class="voidline-title-lockup reveal">
-                    <img src="../assets/images/voidline-logo-v4.webp" alt="" width="150" height="150">
+                    <img src="../assets/images/voidline-logo-v5.svg" alt="" width="150" height="150">
                     <div>
-                        <p class="detail-badge">Open source / Hyprland</p>
+                        <p class="detail-badge">Open source / Hyprland &amp; Niri</p>
                         <h1 id="project-title">Voidline</h1>
                     </div>
                 </div>
-                <p class="voidline-hero-lead reveal">Hyprland manages the windows. Voidline is building the shell around them: one connected place for the controls, panels, settings, and system moments that make a desktop feel complete.</p>
-                <div class="voidline-release-note reveal" aria-label="Development release notice">
-                    <span>0.3.0dev</span>
-                    <p><strong>Public development preview – not an alpha, not a beta.</strong> This is a preview of where Voidline is heading, and its design and direction can change at any time. You can test it on Arch Linux with Hyprland, but it isn’t meant to be a stable everyday shell yet.</p>
+                <p class="voidline-hero-lead reveal">Your window manager keeps the windows in order. Voidline turns it into a complete desktop: bar, launcher, panels, settings and all the small system moments in between, in one Material 3 Expressive design.</p>
+                <div class="voidline-release-note reveal" aria-label="Release notice">
+                    <span>0.4.0</span>
+                    <p><strong>Rebuilt from scratch, out now.</strong> 0.4.0 is a full rewrite on Quickshell and replaces the 0.3.0dev preview. It runs on Arch Linux with Hyprland or Niri.</p>
                 </div>
                 <div class="detail-actions reveal">
-                    <a class="button" href="#experience">Explore the interface ↓</a>
-                    <a class="button button-ghost" href="https://github.com/ShadowOkami4/voidline" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+                    <a class="button" href="#install">Install Voidline ↓</a>
+                    <a class="button button-ghost" href="https://github.com/ShadowOkami4/voidline/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">Release notes ↗</a>
                     <a class="button button-ghost" href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
                 </div>
             </div>
             <figure class="voidline-hero-shot reveal">
-                <img src="../assets/images/voidline-action-center.webp" alt="Voidline shell with the Action Center open" width="1920" height="1200">
+                <img src="../assets/images/voidline-04-desktop.webp" alt="Voidline 0.4.0 desktop in the Voidline style with quick settings open" width="1920" height="1200">
                 <figcaption>
-                    <span><strong>Action Center</strong>Current development build</span>
+                    <span><strong>Voidline style</strong>Connected bar, screen frame and quick settings</span>
                     <span>Arch Linux / Hyprland</span>
                 </figcaption>
             </figure>
             <div class="voidline-facts reveal" aria-label="Project facts">
-                <div><span>Release</span><strong>0.3.0dev</strong></div>
-                <div><span>Platform</span><strong>Arch + Hyprland</strong></div>
-                <div><span>Interface</span><strong>Quickshell</strong></div>
-                <div><span>Tools</span><strong>Rust</strong></div>
+                <div><span>Release</span><strong>0.4.0</strong></div>
+                <div><span>Runs on</span><strong>Hyprland · Niri</strong></div>
+                <div><span>Built with</span><strong>Quickshell</strong></div>
+                <div><span>Styles</span><strong>3, switchable live</strong></div>
             </div>
         </section>
 
-        <section class="voidline-section voidline-experience" id="experience" aria-labelledby="experience-title">
+        <section class="voidline-section" id="styles" aria-labelledby="styles-title">
             <div class="voidline-section-intro reveal">
-                <div class="section-label"><span>01</span> The experience</div>
-                <h2 id="experience-title">The window manager stays.<br><em>The shell fills the gaps.</em></h2>
-                <p>Voidline is not a replacement for Hyprland. It is the connected desktop experience around it: bar, panels, settings, notifications, session controls, lock screen, and supporting tools.</p>
+                <div class="section-label"><span>01</span> Three styles</div>
+                <h2 id="styles-title">One shell.<br><em>Three layouts.</em></h2>
+                <p>Switch the whole layout while you work, no restart needed. Colours, panels and settings stay the same; only the arrangement on screen changes.</p>
             </div>
-            <div class="voidline-purpose-grid">
-                <article class="voidline-purpose-card voidline-purpose-primary reveal">
-                    <span>Why it exists</span>
-                    <h3>A desktop shell instead of a collection of unrelated parts.</h3>
-                    <p>Voidline brings the everyday surfaces around Hyprland into one project, one interaction language, and one place to keep improving.</p>
-                </article>
-                <article class="voidline-purpose-card reveal">
-                    <span>Designed for</span>
-                    <h3>Everyday desktop use</h3>
-                    <p>Common controls stay close, readable, and visually connected instead of being hidden across separate utilities.</p>
-                </article>
-                <article class="voidline-purpose-card reveal">
-                    <span>Built in the open</span>
-                    <h3>Inspectable and adaptable</h3>
-                    <p>The source and development release are public so people can test the direction, inspect the implementation, and report issues.</p>
-                </article>
+            <div class="voidline-styles">
+                <figure class="voidline-style-card reveal">
+                    <img src="../assets/images/voidline-04-style-voidline.webp" alt="Voidline in the Voidline style" width="1920" height="1200" loading="lazy">
+                    <figcaption><span>Voidline</span><strong>The bar and a thin frame hug the screen, panels grow out of them.</strong></figcaption>
+                </figure>
+                <figure class="voidline-style-card reveal">
+                    <img src="../assets/images/voidline-04-style-windows.webp" alt="Voidline in the Windows style" width="1920" height="1200" loading="lazy">
+                    <figcaption><span>Windows</span><strong>A taskbar at the bottom with a start menu and the tray on the right.</strong></figcaption>
+                </figure>
+                <figure class="voidline-style-card reveal">
+                    <img src="../assets/images/voidline-04-style-macos.webp" alt="Voidline in the macOS style" width="1920" height="1200" loading="lazy">
+                    <figcaption><span>macOS</span><strong>A menu bar on top and a dock at the bottom.</strong></figcaption>
+                </figure>
             </div>
         </section>
 
         <section class="voidline-section" id="features" aria-labelledby="features-title">
             <div class="voidline-section-intro reveal">
-                <div class="section-label"><span>02</span> Current features</div>
-                <h2 id="features-title">Built as a system.<br><em>Not a pile of parts.</em></h2>
-                <p>The current development build connects its most visible surfaces through three layers: quick access, the wider system experience, and the native tools beneath both.</p>
+                <div class="section-label"><span>02</span> Features</div>
+                <h2 id="features-title">Everything a desktop needs.<br><em>In one design.</em></h2>
+                <p>Every part follows the same shapes, colours and motion, from the launcher to the lock screen.</p>
             </div>
             <div class="voidline-feature-groups">
                 <article class="voidline-feature-group reveal">
                     <span class="voidline-feature-number">01</span>
-                    <h3>Quick access</h3>
-                    <p>The parts of the desktop you reach for throughout the day.</p>
-                    <ul><li>Desktop bar and adaptive panels</li><li>Action Center and quick settings</li><li>Notifications and system tray</li></ul>
+                    <h3>Every day</h3>
+                    <p>What you reach for all the time.</p>
+                    <ul><li>Launcher for apps, games, files and quick maths</li><li>Quick settings with media controls</li><li>Notifications with do not disturb</li><li>Clipboard history, emoji picker, screenshots and recording</li></ul>
                 </article>
                 <article class="voidline-feature-group reveal">
                     <span class="voidline-feature-number">02</span>
-                    <h3>System experience</h3>
-                    <p>Core screens designed to feel like they belong together.</p>
-                    <ul><li>Unified settings application</li><li>Lock screen and session controls</li><li>Matching SDDM login theme</li></ul>
+                    <h3>Your desktop</h3>
+                    <p>Make it look and work the way you like.</p>
+                    <ul><li>Three styles, switchable live</li><li>Live wallpapers: Orbit, Drift and Bloom</li><li>Colours taken from your wallpaper</li><li>Minimise windows, even on a tiling window manager</li></ul>
                 </article>
                 <article class="voidline-feature-group reveal">
                     <span class="voidline-feature-number">03</span>
-                    <h3>Native foundation</h3>
-                    <p>Supporting tools for control, performance, and future growth.</p>
-                    <ul><li>Rust backend and voidlinectl</li><li>Native Rust terminal</li><li>English, German, and Polish locales</li></ul>
+                    <h3>The system</h3>
+                    <p>The parts that make it a full desktop.</p>
+                    <ul><li>A settings app with 24 pages</li><li>Install apps from pacman, the AUR and Flathub</li><li>Lock screen, password dialog and login theme</li><li>In English and German</li></ul>
                 </article>
             </div>
         </section>
 
-        <section class="voidline-section voidline-settings-section" id="screenshots" aria-labelledby="screenshots-title">
+        <section class="voidline-section voidline-settings-section" id="settings" aria-labelledby="settings-title">
             <div class="voidline-section-intro reveal">
-                <div class="section-label"><span>03</span> Settings preview</div>
-                <h2 id="screenshots-title">Settings that belong<br><em>to the same world.</em></h2>
-                <p>Navigation, controls, and system information follow the same visual rules as the rest of Voidline instead of feeling like a separate utility.</p>
+                <div class="section-label"><span>03</span> Settings</div>
+                <h2 id="settings-title">One place<br><em>for every setting.</em></h2>
+                <p>Network, Bluetooth, display, sound, drawing tablet, Stream Deck, games, users and more. Type a word in the launcher and it opens the right page.</p>
             </div>
             <figure class="voidline-settings-shot reveal">
-                <img src="../assets/images/voidline-settings.webp" alt="Voidline shell showing the About this Computer settings page" width="1920" height="1200">
+                <img src="../assets/images/voidline-04-settings.webp" alt="The Voidline settings app" width="1920" height="1200" loading="lazy">
                 <figcaption>
-                    <div><span>01</span><strong>Clear navigation</strong><p>Related controls are grouped into familiar categories.</p></div>
-                    <div><span>02</span><strong>Consistent surfaces</strong><p>Cards, controls, and spacing follow the same rules across the shell.</p></div>
-                    <div><span>03</span><strong>Useful system context</strong><p>Important device information stays easy to scan.</p></div>
+                    <div><span>01</span><strong>Safe changes</strong><p>A new display setting goes back by itself after 15 seconds unless you keep it.</p></div>
+                    <div><span>02</span><strong>Your config stays yours</strong><p>Voidline writes its own file next to your Hyprland or Niri config. One switch hands control back.</p></div>
+                    <div><span>03</span><strong>Plain text underneath</strong><p>Everything lives in one config file you can edit by hand. Changes apply when you save.</p></div>
                 </figcaption>
             </figure>
-            <aside class="voidline-wallpaper-note reveal">
-                <strong>About the wallpaper</strong>
-                <p>The purple wallpaper in the current screenshots was AI-generated for the Voidline project. The desktop interface itself is the working development build.</p>
-            </aside>
+        </section>
+
+        <section class="voidline-section voidline-experience" id="design" aria-labelledby="design-title">
+            <div class="voidline-section-intro reveal">
+                <div class="section-label"><span>04</span> Under the hood</div>
+                <h2 id="design-title">Light by design.<br><em>Easy to follow.</em></h2>
+                <p>Voidline is built so it stays fast on a laptop and stays readable for anyone who wants to change it.</p>
+            </div>
+            <div class="voidline-purpose-grid">
+                <article class="voidline-purpose-card voidline-purpose-primary reveal">
+                    <span>No background work</span>
+                    <h3>No daemon. No polling loops.</h3>
+                    <p>The shell reacts to events from the system and the window manager instead of asking for updates. Live wallpapers pause on battery and stop when windows cover them.</p>
+                </article>
+                <article class="voidline-purpose-card reveal">
+                    <span>Portable</span>
+                    <h3>Two window managers, one code</h3>
+                    <p>Only one small part talks to Hyprland or Niri. Supporting another window manager means adding one file.</p>
+                </article>
+                <article class="voidline-purpose-card reveal">
+                    <span>Scriptable</span>
+                    <h3>Change anything from a keybind</h3>
+                    <p>Every setting can be set from a script, and voidlinectl checks your setup for problems.</p>
+                </article>
+            </div>
         </section>
 
         <section class="voidline-section voidline-history" id="showcase" aria-labelledby="showcase-title">
             <div class="voidline-history-layout">
                 <div class="voidline-history-copy reveal">
-                    <div class="section-label"><span>04</span> Project showcase</div>
-                    <h2 id="showcase-title">Watch the shell<br>come together.</h2>
-                    <p>The latest video shows the current working direction: connected desktop surfaces, everyday controls, and the experience taking shape around Hyprland.</p>
+                    <div class="section-label"><span>05</span> Where it started</div>
+                    <h2 id="showcase-title">From 0.3<br>to a rewrite.</h2>
+                    <p>This video shows 0.3.0dev, the preview before the rewrite. It is still a good look at the idea that 0.4.0 builds on.</p>
                     <a class="button button-ghost" href="https://www.youtube.com/watch?v=pjc0b04gBkw" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
                 </div>
-                <div class="video-frame reveal"><iframe src="https://www.youtube-nocookie.com/embed/pjc0b04gBkw" title="Current Voidline shell showcase by Okami on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                <div class="video-frame reveal"><iframe src="https://www.youtube-nocookie.com/embed/pjc0b04gBkw" title="Voidline 0.3.0dev showcase by Okami on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
             </div>
         </section>
 
         <section class="voidline-section voidline-install" id="install" aria-labelledby="install-title">
             <div class="voidline-section-intro reveal">
-                <div class="section-label"><span>05</span> Try Voidline</div>
-                <h2 id="install-title">Public to explore.<br><em>Still a development build.</em></h2>
-                <p>Voidline currently targets Arch Linux with Hyprland. Read the repository requirements and back up your current configuration before installing.</p>
+                <div class="section-label"><span>06</span> Install</div>
+                <h2 id="install-title">Three commands.<br><em>Your config stays.</em></h2>
+                <p>The installer adds Voidline next to your Hyprland or Niri config with a single include line and makes a backup first. <code>./install.sh --uninstall</code> takes it out again.</p>
             </div>
             <div class="voidline-install-layout">
                 <aside class="voidline-requirements reveal">
                     <span>Before you begin</span>
-                    <h3>Current requirements</h3>
-                    <ul><li>Arch Linux</li><li>Hyprland</li><li>Quickshell</li><li>NetworkManager</li><li>PipeWire and WirePlumber</li></ul>
-                    <p>Run the installer as your regular user, not with sudo.</p>
+                    <h3>Requirements</h3>
+                    <ul><li>Arch Linux</li><li>Hyprland 0.55 or newer (Lua config), or Niri</li><li>NetworkManager, PipeWire</li></ul>
+                    <p>Run the installer with <code>--install-deps</code> and it brings Quickshell and the helper tools along. Run it as your normal user, not with sudo.</p>
                 </aside>
                 <div class="install-list">
-                    <article class="install-step reveal"><span class="step-number">01 / 03</span><h3>Clone the development release</h3><div class="code-box"><code>git clone --branch v0.3.0dev --depth 1 https://github.com/ShadowOkami4/voidline.git</code><button class="copy-code" type="button">Copy</button></div></article>
+                    <article class="install-step reveal"><span class="step-number">01 / 03</span><h3>Download Voidline</h3><div class="code-box"><code>git clone https://github.com/ShadowOkami4/voidline.git</code><button class="copy-code" type="button">Copy</button></div></article>
                     <article class="install-step reveal"><span class="step-number">02 / 03</span><h3>Open the project folder</h3><div class="code-box"><code>cd voidline</code><button class="copy-code" type="button">Copy</button></div></article>
-                    <article class="install-step reveal"><span class="step-number">03 / 03</span><h3>Run the installer</h3><div class="code-box"><code>./install.sh --install-deps</code><button class="copy-code" type="button">Copy</button></div></article>
+                    <article class="install-step reveal"><span class="step-number">03 / 03</span><h3>Run the installer</h3><div class="code-box"><code>./install.sh --install-deps</code><button class="copy-code" type="button">Copy</button></div><p class="install-after">Then log out and back in.</p></article>
+                    <div class="voidline-keys reveal" aria-label="First keys to know">
+                        <div><kbd>Super</kbd><kbd>Space</kbd><span>Launcher</span></div>
+                        <div><kbd>Super</kbd><kbd>A</kbd><span>Quick settings</span></div>
+                        <div><kbd>Super</kbd><kbd>I</kbd><span>Settings</span></div>
+                        <div><kbd>Super</kbd><kbd>Alt</kbd><kbd>S</kbd><span>Next style</span></div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section class="detail-cta">
-            <p class="detail-badge reveal">Open source / In development</p>
-            <h2 class="reveal">Try the direction.<br>Help shape the shell.</h2>
-            <p class="reveal">Explore the source, test the development release, report what you find, or join the Discord community to follow the work.</p>
-            <div class="detail-actions reveal"><a class="button" href="https://github.com/ShadowOkami4/voidline" target="_blank" rel="noopener noreferrer">Open the Voidline repository ↗</a><a class="button button-ghost" href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer">Join the Discord ↗</a><a class="button button-ghost" href="/#work">See my other projects</a></div>
+            <p class="detail-badge reveal">Open source / Version 0.4.0</p>
+            <h2 class="reveal">Try it out.<br>Tell me what breaks.</h2>
+            <p class="reveal">Install it, open an issue when something does not work, or join the Discord to follow what comes next. Looking for the old shell? 0.3.0dev is still on GitHub.</p>
+            <div class="detail-actions reveal"><a class="button" href="https://github.com/ShadowOkami4/voidline" target="_blank" rel="noopener noreferrer">Open the Voidline repository ↗</a><a class="button button-ghost" href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer">Join the Discord ↗</a><a class="button button-ghost" href="https://github.com/ShadowOkami4/voidline/tree/v0.3.0dev" target="_blank" rel="noopener noreferrer">0.3.0dev ↗</a></div>
         </section>
     </main>
 
     <footer class="site-footer">
         <span class="footer-copyright"><strong>© <span data-year>2026</span> SHADOWOKAMI</strong><small>Site content unless credited otherwise. Project code follows its repository license.</small><a class="footer-legal" href="/Impressum">Impressum</a></span><span class="footer-motto">VOIDLINE / PROJECT 01</span><a href="#overview">Back to top ↑</a>
     </footer>
-    <script src="../assets/js/translations.js?v=42"></script>
+    <script src="../assets/js/translations.js?v=43"></script>
     <script src="../assets/js/script.js?v=12"></script>
     <script src="../assets/js/motion.js?v=4"></script>
 </body>
