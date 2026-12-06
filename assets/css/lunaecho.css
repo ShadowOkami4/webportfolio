@@ -1,8 +1,10 @@
 /* LunaEcho – midnight community platform.
-   Loaded only by pages/lunaecho.html, after projects.css. Colours come from the
-   `.luna-page` scheme in tokens.css (pink primary, lavender tertiary). */
+   Loaded by pages/lunaecho.html and the LunaEcho Terms and Privacy pages, after
+   projects.css. Colours come from the `.luna-page` scheme in tokens.css (pink
+   primary, lavender tertiary) and the logo's three colours below. */
 
-.luna-page {
+.luna-page,
+.luna-legal-page {
     --le-card: var(--md-sys-color-surface-container-low);
     --le-card-raised: var(--md-sys-color-surface-container);
     --le-edge: inset 0 0 0 1px rgb(255 255 255 / .06);
@@ -10,6 +12,89 @@
 }
 
 .le-icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* Night sky: the page background in the logo's colours (pink, lavender, sky blue).
+   Drifting nebulas, two star layers (the bright one twinkles), the grid drawn in
+   the logo gradient, and now and then a shooting star. */
+.luna-page,
+.luna-legal-page {
+    --le-pink: #ff9ad0;
+    --le-lavender: #b9a2ff;
+    --le-sky: #86d0ff;
+    --le-gradient: linear-gradient(135deg, var(--le-pink), var(--le-lavender) 50%, var(--le-sky));
+}
+.luna-page::before,
+.luna-legal-page::before { background: linear-gradient(180deg, #0d0b22, #07061a 55%, #05040f); }
+.luna-page .site-grid,
+.luna-legal-page .site-grid { background: none; }
+.luna-page .site-grid::before,
+.luna-legal-page .site-grid::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    opacity: .14;
+    background: var(--le-gradient);
+    mask-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px);
+    mask-size: 72px 72px;
+    mask-position: center top;
+}
+.le-sky { position: fixed; inset: 0; z-index: -5; overflow: hidden; pointer-events: none; }
+.le-sky > * { position: absolute; }
+.le-nebula { width: 80vmax; aspect-ratio: 1; animation: le-drift 70s ease-in-out infinite alternate; }
+.le-nebula-pink {
+    top: -38vmax;
+    right: -26vmax;
+    background:
+        radial-gradient(closest-side at 42% 58%, rgb(255 154 208 / .2), transparent),
+        radial-gradient(closest-side at 62% 44%, rgb(185 162 255 / .14), transparent 80%);
+}
+.le-nebula-lavender {
+    top: 18vh;
+    left: -40vmax;
+    background:
+        radial-gradient(closest-side at 55% 50%, rgb(185 162 255 / .16), transparent),
+        radial-gradient(closest-side at 70% 30%, rgb(255 154 208 / .07), transparent 70%);
+    animation-delay: -25s;
+}
+.le-nebula-sky {
+    right: -10vmax;
+    bottom: -48vmax;
+    background:
+        radial-gradient(closest-side at 45% 45%, rgb(134 208 255 / .14), transparent),
+        radial-gradient(closest-side at 30% 60%, rgb(185 162 255 / .08), transparent 75%);
+    animation-delay: -50s;
+}
+@keyframes le-drift { to { translate: 5vmax 4vmax; scale: 1.12; rotate: 8deg; } }
+.le-stars { inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Ccircle cx='302.5' cy='16.2' r='0.6' fill='%23d6e9ff' fill-opacity='0.3'/%3E%3Ccircle cx='202.1' cy='204.4' r='0.5' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='81.9' cy='35.1' r='0.8' fill='%23d6e9ff' fill-opacity='0.5'/%3E%3Ccircle cx='369.5' cy='135.9' r='0.7' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='221.1' cy='349.3' r='0.7' fill='%23d6e9ff' fill-opacity='0.3'/%3E%3Ccircle cx='130.4' cy='393.5' r='0.8' fill='%23ffd6ee' fill-opacity='0.5'/%3E%3Ccircle cx='64.8' cy='154.5' r='0.8' fill='%23fff' fill-opacity='0.3'/%3E%3Ccircle cx='200.9' cy='362.5' r='0.7' fill='%23d6e9ff' fill-opacity='0.6'/%3E%3Ccircle cx='245.4' cy='244.3' r='0.4' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='352.2' cy='173.5' r='0.6' fill='%23ffd6ee' fill-opacity='0.5'/%3E%3Ccircle cx='326' cy='359.3' r='0.7' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='293.9' cy='195.8' r='0.9' fill='%23ffd6ee' fill-opacity='0.7'/%3E%3Ccircle cx='284.4' cy='400.1' r='0.8' fill='%23fff' fill-opacity='0.3'/%3E%3Ccircle cx='225.8' cy='363.5' r='0.6' fill='%23fff' fill-opacity='0.5'/%3E%3Ccircle cx='194.6' cy='231.8' r='0.7' fill='%23d6e9ff' fill-opacity='0.4'/%3E%3Ccircle cx='72.7' cy='400.1' r='0.7' fill='%23d6e9ff' fill-opacity='0.6'/%3E%3Ccircle cx='25.7' cy='173.2' r='0.5' fill='%23d6e9ff' fill-opacity='0.6'/%3E%3Ccircle cx='260.9' cy='414.4' r='0.9' fill='%23ffd6ee' fill-opacity='0.7'/%3E%3Ccircle cx='372.3' cy='399.1' r='0.8' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='396.5' cy='164.2' r='0.7' fill='%23ffd6ee' fill-opacity='0.3'/%3E%3Ccircle cx='229.9' cy='107.7' r='0.8' fill='%23d6e9ff' fill-opacity='0.3'/%3E%3Ccircle cx='37.1' cy='178.2' r='0.8' fill='%23ffd6ee' fill-opacity='0.3'/%3E%3Ccircle cx='43.3' cy='120.9' r='0.9' fill='%23fff' fill-opacity='0.5'/%3E%3Ccircle cx='2.2' cy='66.3' r='0.7' fill='%23d6e9ff' fill-opacity='0.6'/%3E%3Ccircle cx='289.3' cy='339.2' r='0.5' fill='%23fff' fill-opacity='0.3'/%3E%3Ccircle cx='255.9' cy='283.7' r='0.7' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='399.3' cy='39.6' r='0.9' fill='%23fff' fill-opacity='0.3'/%3E%3Ccircle cx='209' cy='183.7' r='0.7' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='5' cy='194.5' r='0.8' fill='%23fff' fill-opacity='0.4'/%3E%3Ccircle cx='155' cy='415.5' r='0.4' fill='%23fff' fill-opacity='0.3'/%3E%3Ccircle cx='53.2' cy='364.5' r='0.8' fill='%23fff' fill-opacity='0.7'/%3E%3Ccircle cx='27.1' cy='140.8' r='0.5' fill='%23fff' fill-opacity='0.3'/%3E%3Ccircle cx='173.1' cy='97.3' r='0.4' fill='%23fff' fill-opacity='0.5'/%3E%3Ccircle cx='161.4' cy='403.2' r='0.8' fill='%23fff' fill-opacity='0.7'/%3E%3Ccircle cx='135.9' cy='117.7' r='0.5' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='81.6' cy='158.4' r='0.9' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='69.2' cy='249.8' r='0.8' fill='%23d6e9ff' fill-opacity='0.3'/%3E%3Ccircle cx='131.7' cy='35.6' r='0.4' fill='%23ffd6ee' fill-opacity='0.5'/%3E%3Ccircle cx='364' cy='227.3' r='0.7' fill='%23ffd6ee' fill-opacity='0.7'/%3E%3Ccircle cx='365.5' cy='362' r='0.7' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='403.2' cy='217.3' r='0.5' fill='%23ffd6ee' fill-opacity='0.3'/%3E%3Ccircle cx='88.6' cy='259.2' r='0.8' fill='%23d6e9ff' fill-opacity='0.3'/%3E%3Ccircle cx='279.7' cy='133.1' r='0.5' fill='%23ffd6ee' fill-opacity='0.7'/%3E%3Ccircle cx='187.7' cy='373' r='0.6' fill='%23fff' fill-opacity='0.7'/%3E%3Ccircle cx='145.5' cy='325.8' r='0.6' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='321' cy='188.6' r='0.7' fill='%23d6e9ff' fill-opacity='0.7'/%3E%3Ccircle cx='358.2' cy='168' r='0.5' fill='%23fff' fill-opacity='0.3'/%3E%3Ccircle cx='286.2' cy='269.7' r='0.9' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='108.2' cy='361.5' r='0.5' fill='%23ffd6ee' fill-opacity='0.5'/%3E%3Ccircle cx='353' cy='329.8' r='0.4' fill='%23fff' fill-opacity='0.7'/%3E%3Ccircle cx='375.9' cy='359.3' r='0.8' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='29.2' cy='97.6' r='0.7' fill='%23ffd6ee' fill-opacity='0.5'/%3E%3Ccircle cx='259.7' cy='26.3' r='0.8' fill='%23ffd6ee' fill-opacity='0.6'/%3E%3Ccircle cx='352.9' cy='392.6' r='0.9' fill='%23d6e9ff' fill-opacity='0.7'/%3E%3Ccircle cx='14' cy='183.1' r='0.7' fill='%23ffd6ee' fill-opacity='0.3'/%3E%3Ccircle cx='244.3' cy='355.4' r='0.8' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='221' cy='69.6' r='0.4' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='133.1' cy='164.5' r='0.7' fill='%23fff' fill-opacity='0.5'/%3E%3Ccircle cx='32.5' cy='163.3' r='0.4' fill='%23fff' fill-opacity='0.4'/%3E%3Ccircle cx='139.8' cy='155.6' r='0.8' fill='%23ffd6ee' fill-opacity='0.5'/%3E%3Ccircle cx='192.9' cy='417.8' r='0.9' fill='%23d6e9ff' fill-opacity='0.6'/%3E%3Ccircle cx='330.1' cy='336.8' r='0.8' fill='%23d6e9ff' fill-opacity='0.5'/%3E%3Ccircle cx='117.5' cy='155.4' r='0.6' fill='%23d6e9ff' fill-opacity='0.4'/%3E%3Ccircle cx='333.8' cy='169.1' r='0.7' fill='%23fff' fill-opacity='0.4'/%3E%3Ccircle cx='20.6' cy='111.7' r='0.6' fill='%23ffd6ee' fill-opacity='0.6'/%3E%3Ccircle cx='389.4' cy='215' r='0.4' fill='%23fff' fill-opacity='0.6'/%3E%3Ccircle cx='209' cy='193.1' r='0.7' fill='%23ffd6ee' fill-opacity='0.5'/%3E%3Ccircle cx='85.3' cy='352.9' r='0.6' fill='%23ffd6ee' fill-opacity='0.4'/%3E%3Ccircle cx='39.8' cy='116.9' r='0.8' fill='%23d6e9ff' fill-opacity='0.4'/%3E%3Ccircle cx='157.7' cy='236.6' r='0.4' fill='%23fff' fill-opacity='0.3'/%3E%3C/svg%3E") 0 0 / 420px 420px; }
+.le-stars-big { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='860' height='860'%3E%3Ccircle cx='170.9' cy='732' r='1.1' fill='%23e1f2ff' fill-opacity='0.9'/%3E%3Ccircle cx='592.4' cy='225.9' r='1.6' fill='%23ffe3f3' fill-opacity='0.7'/%3E%3Ccircle cx='600.3' cy='505.1' r='1.2' fill='%23fff' fill-opacity='1'/%3E%3Ccircle cx='628' cy='552.1' r='1.2' fill='%23e1f2ff' fill-opacity='0.8'/%3E%3Ccircle cx='744.4' cy='391.6' r='1.5' fill='%23e1f2ff' fill-opacity='0.7'/%3E%3Ccircle cx='286.9' cy='41.4' r='1.5' fill='%23ffe3f3' fill-opacity='0.7'/%3E%3Ccircle cx='424.9' cy='64.3' r='1.5' fill='%23fff' fill-opacity='0.9'/%3E%3Ccircle cx='58.8' cy='420.4' r='1.2' fill='%23fff' fill-opacity='0.9'/%3E%3Ccircle cx='475.9' cy='823.1' r='1.3' fill='%23ffe3f3' fill-opacity='0.7'/%3E%3Ccircle cx='279.8' cy='461.6' r='1.5' fill='%23ffe3f3' fill-opacity='0.8'/%3E%3Ccircle cx='458.8' cy='564.7' r='1.3' fill='%23e1f2ff' fill-opacity='0.7'/%3E%3Ccircle cx='513.3' cy='551.4' r='1.3' fill='%23e1f2ff' fill-opacity='0.9'/%3E%3Ccircle cx='789' cy='18.4' r='1.4' fill='%23ffe3f3' fill-opacity='0.6'/%3E%3Ccircle cx='550.5' cy='838.4' r='1.4' fill='%23e1f2ff' fill-opacity='1'/%3E%3Ccircle cx='199.7' cy='590.1' r='1.6' fill='%23e1f2ff' fill-opacity='0.6'/%3E%3Ccircle cx='589.4' cy='682.1' r='1.2' fill='%23fff' fill-opacity='0.9'/%3E%3C/svg%3E") 120px 60px / 860px 860px; animation: le-twinkle 5s ease-in-out infinite alternate; }
+@keyframes le-twinkle { to { opacity: .4; } }
+/* A thin streak, bright head first, flying down and to the left. Most of each
+   cycle it waits invisible, so one shows only every few seconds. */
+.le-shoot {
+    top: var(--y);
+    left: var(--x);
+    width: 170px;
+    height: 2px;
+    border-radius: 2px;
+    opacity: 0;
+    background: linear-gradient(90deg, #fff, rgb(255 154 208 / .7) 25%, rgb(185 162 255 / .3) 60%, transparent);
+    filter: drop-shadow(0 0 4px rgb(255 255 255 / .8));
+    rotate: -28deg;
+    animation: le-shoot var(--t) linear var(--d) infinite;
+}
+.le-shoot:nth-of-type(1) { --x: 78%; --y: 10%; --t: 13s; --d: 2s; }
+.le-shoot:nth-of-type(2) { --x: 46%; --y: 4%; --t: 19s; --d: 8s; }
+.le-shoot:nth-of-type(3) { --x: 96%; --y: 38%; --t: 23s; --d: 15s; }
+@keyframes le-shoot {
+    0% { opacity: 0; translate: 0 0; }
+    1% { opacity: 1; }
+    6%, 100% { opacity: 0; translate: -470px 250px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .le-shoot { display: none; }
+    .le-nebula, .le-stars-big { animation: none; }
+}
+@media print { .le-sky { display: none; } }
 
 /* Small uppercase labels inside cards. */
 .le-plan-kicker,
@@ -20,8 +105,8 @@
 .le-stage-now,
 .le-rail span,
 .le-flow li span,
-.le-console-foot,
-.le-console figcaption,
+.le-showcase figcaption,
+.le-embed-kicker,
 .le-table-wrap thead th {
     font-size: .74rem;
     font-weight: 650;
@@ -59,10 +144,9 @@
 }
 .le-plan-icon svg,
 .le-module-icon svg,
-.le-note-icon svg,
-.le-console-list svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.le-note-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ─── Hero: copy on the left, a module panel on the right ────────────────── */
+/* ─── Hero: copy on the left, a live chat on the right ───────────────────── */
 
 .le-hero {
     position: relative;
@@ -76,105 +160,162 @@
 }
 .le-hero-copy { position: relative; z-index: 2; min-width: 0; }
 .luna-page .detail-title { font-size: clamp(4.4rem, 9vw, 8.4rem); }
-.luna-page .detail-title .outline { -webkit-text-stroke-color: var(--md-sys-color-tertiary); }
-.luna-hero-kicker { max-width: 720px; margin: -8px 0 18px; color: var(--md-sys-color-primary); font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.15; }
+.luna-page .detail-title .le-title-echo {
+    color: transparent;
+    background: var(--le-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgb(185 162 255 / .35));
+}
+.luna-hero-kicker {
+    width: fit-content;
+    max-width: 720px;
+    margin: -8px 0 18px;
+    color: transparent;
+    background: linear-gradient(90deg, var(--le-pink), var(--le-lavender) 60%, var(--le-sky));
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.15;
+}
+/* Buttons in the logo gradient; ghost buttons are glass with a lavender edge. */
+.luna-page .button,
+.luna-page .button:hover { color: #1b1036; background: var(--le-gradient); box-shadow: 0 12px 30px -12px rgb(185 162 255 / .8); }
+.luna-page .button:hover { filter: brightness(1.08); }
+.luna-page .button-ghost,
+.luna-page .button-ghost:hover { color: #ece6ff; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .35); backdrop-filter: blur(10px); }
+.luna-page .button-ghost:hover { background: rgb(255 255 255 / .1); }
+.le-hero-tags span { display: inline-flex; align-items: center; gap: 8px; }
+.le-hero-tags span::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--dot, var(--le-pink)); box-shadow: 0 0 8px var(--dot, var(--le-pink)); }
+.le-hero-tags span:nth-child(2) { --dot: var(--le-lavender); }
+.le-hero-tags span:nth-child(3) { --dot: var(--le-sky); }
 
-.le-console { position: relative; margin: 0; padding: 70px 0 0; }
-/* A soft halo behind the panel, turning slowly. */
-.le-console::before {
+/* The showcase: a Discord-style chat where LunaEcho posts a level-up, the song that
+   is playing and an AutoMod block, one after another. The cat sits on the corner and
+   the logo's orbit circles behind it all. */
+.le-showcase { position: relative; margin: 0; padding: 70px 22px 0 12px; }
+.le-showcase::before {
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 50%;
     z-index: -1;
-    width: min(110%, 560px);
-    aspect-ratio: 1;
-    content: "";
-    background: radial-gradient(circle, color-mix(in srgb, var(--md-sys-color-primary-container) 28%, transparent), transparent 66%);
-    clip-path: var(--shape-cookie12);
-    translate: -50% 0;
-    animation: spin 90s linear infinite;
-}
-.le-console-mascot {
-    position: absolute;
-    top: 0;
-    right: 4%;
-    z-index: 3;
-    width: min(42%, 210px);
-    filter: drop-shadow(0 22px 40px rgb(0 0 0 / .45)) drop-shadow(0 0 30px var(--le-glow));
-    animation: float 7s ease-in-out infinite;
-}
-.le-console-panel {
-    position: relative;
-    padding: 22px;
-    border-radius: var(--shape-xl-inc);
-    background: color-mix(in srgb, var(--md-sys-color-surface-container) 88%, transparent);
-    box-shadow: var(--le-edge), 0 30px 80px rgb(0 0 0 / .5);
-    backdrop-filter: blur(14px);
-}
-.le-console-head { display: flex; padding: 4px 4px 18px; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); }
-.le-console-avatar { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 50%; background: var(--md-sys-color-surface-container-highest); }
-.le-console-avatar img { width: 34px; height: auto; }
-.le-console-name { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 8px; line-height: 1.2; }
-.le-console-name strong { font-size: 1rem; }
-.le-bot-tag { justify-self: start; padding: 2px 6px; border-radius: var(--shape-xs); color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); font-size: .62rem; letter-spacing: .04em; }
-.le-console-name small { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; }
-.le-console-list { display: grid; margin: 14px 0; padding: 0; gap: 6px; list-style: none; }
-.le-console-list li {
-    display: grid;
-    min-height: 52px;
-    padding: 0 14px;
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 14px;
-    border-radius: var(--shape-lg);
-    color: var(--ink-soft);
-    background: var(--md-sys-color-surface-container-low);
-    font-size: .92rem;
-    font-weight: 600;
-}
-.le-console-list svg { width: 22px; height: 22px; color: var(--muted); }
-.le-console-list li:has(.is-on) svg { color: var(--md-sys-color-primary); }
-/* M3 switches: off by default, on with .is-on. */
-.le-console-list i,
-.le-toggle-demo i {
-    position: relative;
-    display: block;
-    width: 46px;
-    height: 28px;
-    border-radius: var(--shape-full);
-    background: var(--md-sys-color-surface-container-highest);
-    box-shadow: inset 0 0 0 2px var(--md-sys-color-outline);
-}
-.le-console-list i::after,
-.le-toggle-demo i::after {
-    position: absolute;
-    top: 7px;
-    left: 7px;
-    width: 14px;
-    height: 14px;
+    width: 130%;
+    aspect-ratio: 2.5;
+    border: 2px solid rgb(185 162 255 / .2);
     border-radius: 50%;
     content: "";
-    background: var(--md-sys-color-outline);
+    translate: -50% -50%;
+    rotate: -16deg;
+    box-shadow: 0 0 40px rgb(185 162 255 / .1), inset 0 0 40px rgb(255 154 208 / .06);
 }
-.le-console-list i.is-on,
-.le-toggle-demo i { background: var(--md-sys-color-primary); box-shadow: none; }
-.le-console-list i.is-on::after,
-.le-toggle-demo i::after { top: 4px; left: 22px; width: 20px; height: 20px; background: var(--md-sys-color-on-primary); }
-.le-console-foot { display: flex; margin: 0; padding: 4px 4px 0; justify-content: space-between; gap: 12px; color: var(--muted); }
-.le-console-foot span:last-child { color: var(--md-sys-color-primary); }
-.le-console figcaption { margin-top: 14px; color: var(--muted); text-align: center; }
+.le-showcase::after {
+    position: absolute;
+    inset: 10% 0 0;
+    z-index: -2;
+    content: "";
+    background: radial-gradient(closest-side, rgb(185 162 255 / .18), transparent);
+}
+.le-showcase-cat {
+    position: absolute;
+    top: -8px;
+    right: -18px;
+    z-index: 4;
+    width: min(38%, 200px);
+    height: auto;
+    filter: drop-shadow(0 18px 30px rgb(0 0 0 / .5)) drop-shadow(0 0 26px rgb(185 162 255 / .35));
+    animation: float 7s ease-in-out infinite;
+}
+.le-chat {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding-bottom: 16px;
+    border-radius: 22px;
+    color: #dbdee1;
+    background: #1e1f24;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07), 0 40px 90px -24px rgb(0 0 0 / .8);
+    font-size: .9rem;
+    line-height: 1.35;
+    rotate: -3deg;
+}
+.le-chat p { margin: 0; }
+.le-chat-top { display: flex; height: 52px; padding: 0 20px; align-items: center; gap: 8px; border-bottom: 1px solid rgb(255 255 255 / .06); background: #18191d; }
+.le-chat-hash { color: #80848e; font-size: 1.35rem; font-weight: 600; }
+.le-chat-top strong { color: #f2f3f5; font-size: 1rem; }
+.le-chat-dots { display: flex; margin-left: auto; gap: 6px; }
+.le-chat-dots i { width: 6px; height: 6px; border-radius: 50%; background: #80848e; }
+.le-msg { display: grid; padding: 14px 20px 0; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+.le-ava { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; color: #fff; font-weight: 750; }
+.le-ava-user { background: #f0a35e; }
+.le-ava-bot { background: #1b1542; }
+.le-ava-bot img { width: 36px; height: 36px; }
+.le-msg-head { display: flex; margin-bottom: 2px !important; align-items: center; gap: 8px; }
+.le-msg-head strong { color: #f0a35e; }
+.le-msg-bot .le-msg-head strong { color: #c9b6ff; }
+.le-msg-head small { color: #949ba4; font-size: .72rem; }
+.le-chat .le-bot-tag { color: #fff; background: #7c5cff; }
+.le-embed {
+    --accent: var(--le-pink);
+    display: flex;
+    margin-top: 8px;
+    padding: 12px 14px 12px 17px;
+    align-items: center;
+    gap: 14px;
+    border-radius: 10px;
+    background: #2b2d31;
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+.le-embed-main { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.le-embed-title { color: #f2f3f5; font-weight: 750; }
+.le-embed-sub { color: #b5bac1; font-size: .8rem; }
+.le-embed-kicker { color: var(--accent); font-size: .64rem !important; }
+.le-progress { display: flex; margin-top: 6px; align-items: center; gap: 10px; }
+.le-progress small { color: #949ba4; font-size: .72rem; white-space: nowrap; }
+.le-bar { height: 8px; flex: 1; overflow: hidden; border-radius: var(--shape-full); background: #1e1f22; }
+.le-bar i { display: block; width: var(--fill); height: 100%; border-radius: inherit; background: var(--bar, var(--accent)); }
+.le-embed-level { --fill: 78%; --bar: linear-gradient(90deg, var(--le-pink), var(--le-lavender)); }
+.le-level-badge { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(135deg, #ff8cc6, #9b7bff); font-size: 1.15rem; font-weight: 800; }
+.le-embed-music { --accent: var(--le-sky); --fill: 55%; }
+.le-art { display: grid; width: 64px; height: 64px; flex: none; place-items: center; border-radius: 10px; background: linear-gradient(135deg, #7c5cff, #3e9be8); }
+.le-art svg { width: 38px; height: 38px; fill: rgb(255 255 255 / .9); }
+.le-pause { display: flex; width: 38px; height: 38px; flex: none; align-self: flex-start; align-items: center; justify-content: center; gap: 4px; border-radius: 50%; background: #3a3c43; }
+.le-pause i { width: 4px; height: 14px; border-radius: 2px; background: #fff; }
+.le-embed-mod { --accent: #ff6b81; }
+.le-shield { width: 30px; height: 30px; flex: none; align-self: flex-start; }
+.le-shield path:first-child { fill: var(--accent); }
+.le-shield path:last-child { fill: none; stroke: #2b2d31; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.le-spam { justify-self: start; margin-top: 6px; padding: 2px 8px; border-radius: 5px; color: #6d6f78; background: #1e1f22; font-size: .74rem; }
+.le-chat-input { margin: 16px 16px 0; padding: 10px 16px; border-radius: 10px; color: #6d6f78; background: #2b2d31; font-size: .86rem; }
+/* Badges that pop out over the window's edge. */
+.le-float { position: absolute; z-index: 3; display: grid; place-items: center; color: #fff; font-weight: 800; box-shadow: 0 12px 26px -8px rgb(0 0 0 / .65); }
+.le-float-xp { top: 37%; right: 0; padding: 8px 16px; border-radius: var(--shape-full); background: linear-gradient(135deg, #ff8cc6, #9b7bff); rotate: 7deg; }
+.le-float-note { top: 54%; left: -8px; width: 52px; height: 52px; border-radius: 50%; background: var(--le-sky); }
+.le-float-note svg { width: 26px; height: 26px; fill: none; stroke: #13102e; stroke-width: 2.4; stroke-linejoin: round; }
+.le-float-note circle { fill: #13102e; stroke: none; }
+.le-float-blocked { top: 74%; right: 2px; padding: 8px 18px; border-radius: var(--shape-full); background: #ff6b81; rotate: -6deg; }
+.le-showcase figcaption { margin-top: 22px; color: var(--muted); text-align: center; }
 
-/* The panel's switches flip on one after another when the hero arrives. */
-.js .le-console.is-visible .le-console-list i.is-on { animation: le-switch-on 700ms var(--spring-default) 400ms backwards; }
-.js .le-console.is-visible .le-console-list i.is-on::after { animation: le-thumb-on 700ms var(--spring-default) 400ms backwards; }
-.js .le-console.is-visible .le-console-list li:nth-child(2) i,
-.js .le-console.is-visible .le-console-list li:nth-child(2) i::after { animation-delay: 540ms; }
-.js .le-console.is-visible .le-console-list li:nth-child(3) i,
-.js .le-console.is-visible .le-console-list li:nth-child(3) i::after { animation-delay: 680ms; }
-.js .le-console.is-visible .le-console-list li:nth-child(5) i,
-.js .le-console.is-visible .le-console-list li:nth-child(5) i::after { animation-delay: 820ms; }
-@keyframes le-switch-on { from { background: var(--md-sys-color-surface-container-highest); box-shadow: inset 0 0 0 2px var(--md-sys-color-outline); } }
-@keyframes le-thumb-on { from { top: 7px; left: 7px; width: 14px; height: 14px; background: var(--md-sys-color-outline); } }
+/* When the hero arrives the chat plays out: mira's message, LunaEcho's reply and
+   its three posts, each badge popping in with the post it belongs to. */
+.js .le-showcase .le-msg,
+.js .le-showcase .le-embed,
+.js .le-showcase .le-float { opacity: 0; }
+.js .le-showcase.is-visible .le-msg,
+.js .le-showcase.is-visible .le-embed,
+.js .le-showcase.is-visible .le-float { animation: le-pop 650ms var(--spring-default) var(--at) both; }
+.le-msg-user { --at: 300ms; }
+.le-msg-bot { --at: 900ms; }
+.le-embed-level { --at: 1100ms; }
+.le-float-xp { --at: 1500ms; }
+.le-embed-music { --at: 1900ms; }
+.le-float-note { --at: 2300ms; }
+.le-embed-mod { --at: 2700ms; }
+.le-float-blocked { --at: 3100ms; }
+@keyframes le-pop { from { opacity: 0; translate: 0 14px; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+
+/* The switch in the module-settings note (M3, on). */
+.le-toggle-demo i { position: relative; display: block; width: 46px; height: 28px; border-radius: var(--shape-full); background: var(--md-sys-color-primary); }
+.le-toggle-demo i::after { position: absolute; top: 4px; left: 22px; width: 20px; height: 20px; border-radius: 50%; content: ""; background: var(--md-sys-color-on-primary); }
 
 .le-strip { margin-top: 0; }
 
@@ -182,154 +323,551 @@
 
 .le-section { padding-block: 96px; }
 
-/* Hosting plans */
+/* Hosting plans: three cards in the night sky, one colour of the logo each
+   (Self-Hosted sky blue, Cloud pink, Custom lavender). The icon sits in a small
+   planet with an orbit, the path is a constellation and the list uses sparkles. */
 .le-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.le-plan-self { --plan: var(--le-sky); }
+.le-plan-cloud { --plan: var(--le-pink); }
+.le-plan-custom { --plan: var(--le-lavender); }
 .le-plan {
     position: relative;
     display: flex;
     min-width: 0;
     padding: 28px;
     flex-direction: column;
+    border: 1.5px solid transparent;
     border-radius: var(--shape-xxl);
-    background: var(--le-card);
-    box-shadow: var(--le-edge);
-    transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects), translate var(--spring-default-duration) var(--spring-default);
+    background:
+        radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--plan) 13%, transparent), transparent 60%) padding-box,
+        linear-gradient(color-mix(in srgb, var(--le-card) 88%, transparent), color-mix(in srgb, var(--le-card) 88%, transparent)) padding-box,
+        linear-gradient(160deg, color-mix(in srgb, var(--plan) 40%, transparent), rgb(255 255 255 / .05) 40%, rgb(255 255 255 / .04)) border-box;
+    backdrop-filter: blur(8px);
+    transition: border-radius var(--spring-default-duration) var(--spring-default), box-shadow var(--effects-duration) var(--effects), translate var(--spring-default-duration) var(--spring-default);
 }
-.le-plan:hover { border-radius: var(--shape-xl-inc); background: var(--le-card-raised); translate: 0 -4px; }
-.le-plan:hover .le-plan-icon { clip-path: var(--shape-clover); rotate: 45deg; }
+.le-plan:hover { border-radius: var(--shape-xl-inc); translate: 0 -4px; box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--plan) 35%, transparent); }
+/* The featured plan wears the whole logo gradient as its edge. */
 .le-plan-featured {
     background:
-        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent), transparent 55%),
-        var(--le-card-raised);
-    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent), 0 24px 60px rgb(0 0 0 / .35);
+        radial-gradient(120% 60% at 100% 0%, color-mix(in srgb, var(--plan) 18%, transparent), transparent 60%) padding-box,
+        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
+        var(--le-gradient) border-box;
+    box-shadow: 0 24px 60px -18px rgb(255 154 208 / .28);
 }
-.le-plan-featured:hover { background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent), transparent 55%), var(--md-sys-color-surface-container-high); }
-.le-plan-flag { position: absolute; top: -13px; left: 28px; margin: 0; padding: 5px 12px; border-radius: var(--shape-full); color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
+.le-plan-flag { position: absolute; top: -14px; left: 28px; margin: 0; padding: 5px 12px; border-radius: var(--shape-full); color: #1b1036; background: var(--le-gradient); box-shadow: 0 6px 18px -6px rgb(255 154 208 / .6); }
 .le-plan-top { display: flex; margin-bottom: 26px; align-items: center; justify-content: space-between; gap: 12px; }
-.le-price { padding: 7px 12px; border-radius: var(--shape-full); color: var(--md-sys-color-on-surface); background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent); font-size: .8rem; font-weight: 700; white-space: nowrap; }
-.le-plan-kicker { margin: 0; color: var(--md-sys-color-primary); }
+/* A planet with an orbit, like the logo; the orbit tilts on hover. */
+.luna-page .le-plan-icon {
+    position: relative;
+    overflow: visible;
+    border-radius: 50%;
+    color: var(--plan);
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--plan) 32%, transparent), color-mix(in srgb, var(--plan) 10%, transparent) 70%);
+    clip-path: none;
+    box-shadow: 0 0 22px -4px color-mix(in srgb, var(--plan) 55%, transparent);
+}
+.luna-page .le-plan-icon::after {
+    position: absolute;
+    inset: 14px -12px;
+    border: 1.5px solid color-mix(in srgb, var(--plan) 65%, transparent);
+    border-radius: 50%;
+    content: "";
+    rotate: -20deg;
+    transition: rotate var(--spring-default-duration) var(--spring-default);
+}
+.luna-page .le-plan:hover .le-plan-icon { clip-path: none; rotate: 0deg; }
+.luna-page .le-plan:hover .le-plan-icon::after { rotate: 12deg; }
+.le-price { padding: 7px 12px; border-radius: var(--shape-full); color: var(--plan); background: color-mix(in srgb, var(--plan) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--plan) 30%, transparent); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.le-plan-kicker { margin: 0; color: var(--plan); }
 .le-plan h3 { margin: 6px 0 10px; font-size: clamp(2.4rem, 3.6vw, 3.3rem); line-height: .95; }
 .le-plan-text { margin: 0 0 20px; color: var(--ink-soft); font-size: .98rem; }
-.le-path { display: flex; padding: 12px 14px; align-items: center; justify-content: space-between; gap: 8px; border-radius: var(--shape-lg); background: var(--md-sys-color-surface-container-lowest); text-align: center; }
-.le-path span { color: var(--ink-soft); font-size: .74rem; font-weight: 700; line-height: 1.25; }
-.le-path b { color: var(--md-sys-color-primary); font-size: .85rem; }
+/* The path as a constellation: three stars joined by a faint dashed line. */
+.le-path {
+    position: relative;
+    display: grid;
+    padding: 16px 10px 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    border-radius: var(--shape-lg);
+    background: radial-gradient(circle, rgb(255 255 255 / .05) 1px, transparent 1.4px) 0 0 / 18px 18px, rgb(5 4 15 / .55);
+    text-align: center;
+}
+.le-path::before { position: absolute; top: 20px; right: 16.66%; left: 16.66%; height: 0; border-top: 1.5px dashed color-mix(in srgb, var(--plan) 45%, transparent); content: ""; }
+.le-path b { display: none; }
+.le-path span { position: relative; display: grid; justify-items: center; gap: 9px; color: var(--ink-soft); font-size: .74rem; font-weight: 700; line-height: 1.25; }
+.le-path span::before { width: 9px; height: 9px; border-radius: 50%; content: ""; background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--plan) 30%, transparent), 0 0 12px 2px var(--plan); }
+.le-path span:last-child::before { background: var(--plan); }
 .le-plan .check-list { margin: 22px 0 24px; padding: 0; list-style: none; }
 .check-list li { position: relative; margin-top: 10px; padding-left: 26px; color: var(--ink-soft); font-size: .92rem; }
-.check-list li::before { position: absolute; top: .5em; left: 0; width: 12px; height: 12px; content: ""; background: var(--md-sys-color-primary); clip-path: var(--shape-cookie4); }
+.check-list li::before {
+    position: absolute;
+    top: .35em;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    content: "";
+    background: var(--plan, var(--le-pink));
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    filter: drop-shadow(0 0 4px var(--plan, var(--le-pink)));
+}
 .le-plan-fit { display: grid; margin: auto 0 0; padding-top: 18px; gap: 4px; border-top: 1px solid var(--line); }
 .le-plan-fit span { color: var(--muted); }
 .le-plan-fit strong { color: var(--ink); font-size: .95rem; line-height: 1.4; }
 .le-plan-action { margin-top: 18px; }
 .le-plan-soon { display: inline-flex; min-height: 56px; align-items: center; justify-content: center; border-radius: var(--shape-full); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); font-weight: 650; }
 
-/* Comparison table */
-.le-compare { margin-top: 24px; padding: 30px; border-radius: var(--shape-xxl); background: var(--le-card); box-shadow: var(--le-edge); }
+/* Comparison and pricing sit on frosted night-glass panels with a faint
+   lavender-to-pink edge. */
+.le-glass {
+    border: 1.5px solid transparent;
+    background:
+        radial-gradient(80% 50% at 0% 0%, rgb(185 162 255 / .07), transparent 70%) padding-box,
+        linear-gradient(color-mix(in srgb, var(--le-card) 90%, transparent), color-mix(in srgb, var(--le-card) 90%, transparent)) padding-box,
+        linear-gradient(150deg, rgb(185 162 255 / .32), rgb(255 255 255 / .05) 35%, rgb(255 255 255 / .04) 70%, rgb(255 154 208 / .22)) border-box;
+    backdrop-filter: blur(8px);
+}
+
+/* Comparison table: each plan column carries its card's colour; Cloud is a
+   softly lit band, topped with the logo gradient. */
+.le-compare { margin-top: 24px; padding: 30px; border-radius: var(--shape-xxl); }
 .le-compare-head { margin-bottom: 22px; }
 .le-compare-head h3 { margin: 8px 0 0; font-size: clamp(2rem, 3vw, 2.6rem); line-height: 1; }
 .le-table-wrap { overflow-x: auto; border-radius: var(--shape-lg); }
 .le-table-wrap table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: .9rem; }
 .le-table-wrap th,
-.le-table-wrap td { padding: 15px 18px; border-bottom: 1px solid var(--line); text-align: left; }
+.le-table-wrap td { padding: 15px 18px; border-bottom: 1px solid rgb(255 255 255 / .06); text-align: left; }
 .le-table-wrap thead th { color: var(--muted); }
 .le-table-wrap tbody th { color: var(--ink); font-weight: 650; }
 .le-table-wrap tbody td { color: var(--ink-soft); }
 .le-table-wrap tbody tr:last-child > * { border-bottom: 0; }
-.le-table-wrap tbody tr:hover > * { background: color-mix(in srgb, var(--md-sys-color-on-surface) 3%, transparent); }
-.le-table-wrap .is-featured { color: var(--ink); background: color-mix(in srgb, var(--md-sys-color-primary) 7%, transparent); }
-.le-table-wrap thead .is-featured { color: var(--md-sys-color-primary); }
+.le-table-wrap tbody tr:hover > * { background: rgb(185 162 255 / .05); }
+.le-table-wrap a { color: var(--le-lavender); text-decoration: underline; text-decoration-color: rgb(185 162 255 / .4); text-underline-offset: 3px; }
+.le-col-self { --plan: var(--le-sky); }
+.le-col-cloud { --plan: var(--le-pink); }
+.le-col-custom { --plan: var(--le-lavender); }
+.le-table-wrap thead .le-col { color: var(--plan); }
+.le-table-wrap thead .le-col::before { display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; content: ""; background: var(--plan); box-shadow: 0 0 8px var(--plan); vertical-align: .08em; }
+.le-table-wrap .is-featured { color: var(--ink); background: rgb(255 154 208 / .06); }
+.le-table-wrap tbody tr:hover > .is-featured { background: rgb(255 154 208 / .1); }
+.le-table-wrap thead .is-featured { border-radius: var(--shape-md) var(--shape-md) 0 0; box-shadow: inset 0 3px 0 var(--le-pink); background: linear-gradient(rgb(255 154 208 / .14), rgb(255 154 208 / .06)); }
 .le-footnote { margin: 16px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
 
-/* Custom pricing: the rules and rate table beside a small estimate calculator. */
-.le-pricing { margin-top: 24px; padding: 30px; scroll-margin-top: 112px; border-radius: var(--shape-xxl); background: var(--le-card); box-shadow: var(--le-edge); }
+/* Custom pricing */
+.le-pricing { margin-top: 24px; padding: 30px; scroll-margin-top: 112px; border-radius: var(--shape-xxl); }
 .le-pricing-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); align-items: start; gap: 24px; }
 .le-pricing-rules { display: grid; min-width: 0; gap: 20px; }
 .le-pricing-steps { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; counter-reset: step; }
-.le-pricing-steps li { display: grid; padding: 16px 18px; align-content: start; gap: 6px; border-radius: var(--shape-lg); background: var(--md-sys-color-surface-container-lowest); counter-increment: step; }
+.le-pricing-steps li { display: grid; padding: 16px 18px; align-content: start; gap: 6px; border-radius: var(--shape-lg); background: rgb(5 4 15 / .45); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05); counter-increment: step; }
 .le-pricing-steps strong { color: var(--ink); font-size: .98rem; }
-.le-pricing-steps strong::before { margin-right: 8px; color: var(--md-sys-color-primary); content: "0" counter(step); font-size: .78rem; letter-spacing: .06em; }
+/* The step number, written in the logo gradient. */
+.le-pricing-steps strong::before {
+    margin-right: 8px;
+    color: transparent;
+    background: var(--le-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    content: "0" counter(step);
+    font-size: .78rem;
+    letter-spacing: .06em;
+}
 .le-pricing-steps span { color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
+/* Rates fall from pink to sky blue as the community grows. The tiers the
+   calculator's member count reaches light up. */
 .le-rate-table { min-width: 0 !important; }
-.le-rate-table td { color: var(--md-sys-color-primary) !important; font-weight: 700; text-align: right !important; }
-.le-calculator { position: sticky; top: 104px; display: grid; padding: 24px; gap: 14px; border-radius: var(--shape-xl); background: color-mix(in srgb, var(--md-sys-color-primary) 7%, var(--md-sys-color-surface-container)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent); }
+.le-rate-table tbody tr { --tier: var(--ink-soft); }
+.le-rate-table tbody tr:nth-child(2) { --tier: var(--le-pink); }
+.le-rate-table tbody tr:nth-child(3) { --tier: var(--le-lavender); }
+.le-rate-table tbody tr:nth-child(4) { --tier: var(--le-sky); }
+.le-rate-table td { color: var(--tier) !important; font-weight: 700; text-align: right !important; }
+.le-rate-table tbody th::before { display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; content: ""; background: rgb(255 255 255 / .18); vertical-align: .1em; transition: background var(--effects-duration) var(--effects), box-shadow var(--effects-duration) var(--effects); }
+.le-rate-table tbody tr.is-used th::before { background: var(--tier); box-shadow: 0 0 8px var(--tier); }
+.le-rate-table tbody tr.is-used > * { background: color-mix(in srgb, var(--tier) 6%, transparent); }
+/* The calculator: the brightest panel, edged in the logo gradient. */
+.le-calculator {
+    position: sticky;
+    top: 104px;
+    display: grid;
+    padding: 24px;
+    gap: 14px;
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-xl);
+    background:
+        radial-gradient(90% 60% at 100% 0%, rgb(255 154 208 / .14), transparent 70%) padding-box,
+        radial-gradient(80% 60% at 0% 100%, rgb(134 208 255 / .1), transparent 70%) padding-box,
+        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
+        var(--le-gradient) border-box;
+    box-shadow: 0 24px 60px -20px rgb(185 162 255 / .35);
+}
 .le-calculator .le-note-label { margin: 0; }
 .le-field { display: grid; gap: 6px; color: var(--ink-soft); font-size: .86rem; font-weight: 600; }
-.le-field input { width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-bottom: 2px solid var(--md-sys-color-outline); border-radius: var(--shape-md) var(--shape-md) 0 0; color: var(--ink); background: var(--md-sys-color-surface-container-highest); font: inherit; font-size: 1.05rem; }
-.le-field input:focus { border-bottom-color: var(--md-sys-color-primary); outline: none; }
+.le-field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: var(--shape-md);
+    color: var(--ink);
+    background: rgb(5 4 15 / .6);
+    box-shadow: inset 0 0 0 1px rgb(185 162 255 / .22);
+    font: inherit;
+    font-size: 1.05rem;
+    transition: box-shadow var(--effects-duration) var(--effects);
+}
+.le-field input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--le-lavender), 0 0 18px -4px var(--le-lavender); }
 .le-calc-lines { display: grid; margin: 4px 0 0; gap: 6px; }
 .le-calc-lines div { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-soft); font-size: .92rem; }
 .le-calc-lines dt, .le-calc-lines dd { margin: 0; }
-.le-calc-lines .le-calc-total { margin-top: 6px; padding-top: 12px; align-items: baseline; border-top: 1px solid var(--line); color: var(--ink); }
-.le-calc-total dd { color: var(--md-sys-color-primary); font-size: clamp(2rem, 4vw, 2.6rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; }
+.le-calc-lines .le-calc-total { margin-top: 6px; padding-top: 12px; align-items: baseline; border-top: 1px solid rgb(255 255 255 / .08); color: var(--ink); }
+.le-calc-total dd {
+    color: transparent;
+    background: var(--le-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: 1.05;
+}
 .le-calc-note { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.55; }
 
-/* Short notes with an icon or a demo switch */
-.le-note { display: flex; margin-top: 16px; padding: 22px 26px; align-items: center; gap: 22px; border-radius: var(--shape-xl); background: var(--le-card); box-shadow: var(--le-edge); }
-.le-note-label { margin: 0 0 4px; color: var(--md-sys-color-primary); }
+/* Short notes with an icon or a demo switch: night glass, a faint gradient edge. */
+.le-note {
+    display: flex;
+    margin-top: 16px;
+    padding: 22px 26px;
+    align-items: center;
+    gap: 22px;
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-xl);
+    background:
+        radial-gradient(60% 120% at 0% 50%, rgb(185 162 255 / .1), transparent 70%) padding-box,
+        linear-gradient(var(--le-card), var(--le-card)) padding-box,
+        linear-gradient(100deg, rgb(255 154 208 / .35), rgb(185 162 255 / .15) 40%, rgb(134 208 255 / .3)) border-box;
+}
+.le-note-label { margin: 0 0 4px; color: var(--le-pink); }
 .le-note h3 { margin: 0 0 4px; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
 .le-note p:last-child { margin: 0; color: var(--ink-soft); font-size: .95rem; }
-.le-toggle-demo { display: flex; min-width: 190px; min-height: 60px; padding: 0 16px; flex: none; align-items: center; justify-content: space-between; gap: 14px; border-radius: var(--shape-lg); background: var(--md-sys-color-surface-container-high); font-weight: 750; }
+.le-note .le-note-icon { color: var(--le-lavender); background: rgb(185 162 255 / .14); }
+/* The demo switch, lit in the logo gradient. */
+.le-toggle-demo { display: flex; min-width: 190px; min-height: 60px; padding: 0 16px; flex: none; align-items: center; justify-content: space-between; gap: 14px; border-radius: var(--shape-lg); background: rgb(5 4 15 / .55); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .2); font-weight: 750; }
+.luna-page .le-toggle-demo i { background: var(--le-gradient); box-shadow: 0 0 16px -2px rgb(185 162 255 / .7); }
+.luna-page .le-toggle-demo i::after { background: #fff; box-shadow: 0 1px 4px rgb(10 8 29 / .4); }
 
-/* Modules */
+/* Modules: glass tiles; each icon takes the next logo colour in turn.
+   Hovering lifts a tile and lights its edge in the logo gradient. */
 .le-modules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .le-module {
+    --mod: var(--le-pink);
+    position: relative;
     min-height: 220px;
     padding: 24px;
+    border: 1.5px solid transparent;
     border-radius: var(--shape-xl);
-    background: var(--le-card);
-    box-shadow: var(--le-edge);
-    transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects);
+    background:
+        radial-gradient(70% 55% at 0% 0%, color-mix(in srgb, var(--mod) 9%, transparent), transparent 72%) padding-box,
+        linear-gradient(var(--le-card), var(--le-card)) padding-box,
+        linear-gradient(rgb(255 255 255 / .06), rgb(255 255 255 / .06)) border-box;
+    transition: border-radius var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects), box-shadow var(--effects-duration) var(--effects);
 }
-.le-module:hover { border-radius: var(--shape-xxl); background: var(--le-card-raised); }
-.le-module:hover .le-module-icon { clip-path: var(--shape-clover); rotate: 45deg; }
+.le-module:nth-child(3n+2) { --mod: var(--le-lavender); }
+.le-module:nth-child(3n) { --mod: var(--le-sky); }
+.le-module:hover {
+    border-radius: var(--shape-xxl);
+    background:
+        radial-gradient(70% 55% at 0% 0%, color-mix(in srgb, var(--mod) 16%, transparent), transparent 72%) padding-box,
+        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
+        var(--le-gradient) border-box;
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--mod) 55%, transparent);
+    translate: 0 -3px;
+}
+.luna-page .le-module .le-module-icon { color: var(--mod); background: color-mix(in srgb, var(--mod) 14%, transparent); }
+.le-module:hover .le-module-icon { clip-path: var(--shape-clover); rotate: 45deg; box-shadow: 0 0 22px color-mix(in srgb, var(--mod) 50%, transparent); }
+.le-module:hover .le-module-icon svg { rotate: -45deg; transition: rotate var(--spring-default-duration) var(--spring-default); }
 .le-module h3 { margin: 26px 0 8px; font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.02; }
 .le-module p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.6; }
-.le-module-future { background: color-mix(in srgb, var(--md-sys-color-tertiary) 10%, var(--le-card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-tertiary) 30%, transparent); }
 /* Marks the modules Cloud leaves out, so the plan difference is visible on the module itself. */
-.le-module-tag { display: inline-block; margin-top: 14px; padding: 3px 10px; border-radius: var(--shape-full); color: var(--md-sys-color-tertiary); background: color-mix(in srgb, var(--md-sys-color-tertiary) 14%, transparent); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
-.le-module-future .le-module-icon { color: var(--md-sys-color-tertiary); background: color-mix(in srgb, var(--md-sys-color-tertiary) 16%, transparent); }
+.le-module-tag { display: inline-flex; margin-top: 14px; padding: 3px 10px 3px 8px; align-items: center; gap: 6px; border-radius: var(--shape-full); color: var(--le-lavender); background: rgb(185 162 255 / .12); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .25); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
+.le-module-tag::before { width: 9px; height: 9px; content: ""; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+/* "Built to expand": an open slot, drawn as a dashed outline with an orbit ring in the corner. */
+.le-modules .le-module-future {
+    --mod: var(--le-lavender);
+    overflow: hidden;
+    border: 1.5px dashed rgb(185 162 255 / .35);
+    background: radial-gradient(90% 70% at 100% 100%, rgb(185 162 255 / .12), transparent 70%), rgb(10 8 29 / .35);
+}
+.le-modules .le-module-future:hover { border-color: rgb(185 162 255 / .7); background: radial-gradient(90% 70% at 100% 100%, rgb(185 162 255 / .2), transparent 70%), rgb(10 8 29 / .45); }
+.le-module-future::after {
+    position: absolute;
+    right: -60px;
+    bottom: -60px;
+    width: 170px;
+    height: 170px;
+    border: 1px solid rgb(185 162 255 / .2);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+.le-module-future > * { position: relative; z-index: 1; }
 
-/* Architecture */
-.le-rail { display: flex; min-height: 64px; margin-bottom: 16px; padding: 14px 24px; align-items: center; justify-content: space-between; gap: 18px; border-radius: var(--shape-full); background: var(--le-card); box-shadow: var(--le-edge); }
-.le-rail span { color: var(--ink-soft); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .04em; }
-.le-rail i { height: 2px; flex: 1; border-radius: 2px; background: linear-gradient(90deg, var(--md-sys-color-primary), color-mix(in srgb, var(--md-sys-color-tertiary) 60%, transparent)); }
+/* ─── Section labels and facts strip ────────────────────────────────────── */
+
+/* Labels read in lavender; the section number sits on a small gradient planet
+   with a thin orbit, like the logo. */
+.luna-page .section-label,
+.luna-page .detail-badge,
+.luna-legal-page .detail-badge { color: var(--le-lavender); }
+.luna-page .section-label span {
+    position: relative;
+    color: #1a1238;
+    background: var(--le-gradient);
+    clip-path: none;
+    border-radius: 50%;
+    box-shadow: 0 0 18px -2px rgb(185 162 255 / .6);
+    overflow: visible;
+}
+.luna-page .section-label span::after {
+    position: absolute;
+    inset: -7px -11px;
+    border: 1px solid rgb(185 162 255 / .45);
+    border-radius: 50%;
+    content: "";
+    rotate: -18deg;
+}
+/* The shared roll-in animates a clip-path shape; here the planet only grows in. */
+.luna-page .section-label span { animation-name: le-label-roll; }
+@keyframes le-label-roll { from { opacity: 0; scale: .5; rotate: -40deg; } }
+.luna-page .detail-badge::before { width: 9px; height: 9px; content: ""; background: var(--le-pink); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.luna-page .detail-section-head h2 { text-wrap: balance; }
+
+/* Facts strip: four glass tiles, numbers in the logo gradient. */
+.luna-page .le-strip .detail-stats { background: rgb(5 4 15 / .4); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 30px 60px -30px rgb(0 0 0 / .8); backdrop-filter: blur(8px); }
+.luna-page .le-strip .detail-stats > div { position: relative; background: radial-gradient(80% 70% at 0% 0%, rgb(185 162 255 / .08), transparent 70%), var(--le-card); }
+.luna-page .le-strip .detail-stats strong {
+    width: fit-content;
+    color: transparent;
+    background: var(--le-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+}
+
+/* ─── Architecture ───────────────────────────────────────────────────────── */
+
+/* The three runtime modes as stops on one orbit line, in the plan colours. */
+.le-rail {
+    display: flex;
+    min-height: 64px;
+    margin-bottom: 16px;
+    padding: 14px 24px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-full);
+    background: linear-gradient(var(--le-card), var(--le-card)) padding-box, linear-gradient(90deg, rgb(134 208 255 / .35), rgb(255 154 208 / .3), rgb(185 162 255 / .35)) border-box;
+}
+.le-rail span { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .04em; }
+.le-rail span::before { width: 10px; height: 10px; border-radius: 50%; content: ""; background: var(--stop); box-shadow: 0 0 10px var(--stop); }
+.le-rail span:nth-of-type(1) { --stop: var(--le-sky); }
+.le-rail span:nth-of-type(2) { --stop: var(--le-pink); }
+.le-rail span:nth-of-type(3) { --stop: var(--le-lavender); }
+.le-rail i { height: 2px; flex: 1; border-radius: 2px; background: linear-gradient(90deg, var(--le-sky), var(--le-pink)); opacity: .55; }
+.le-rail i:last-of-type { background: linear-gradient(90deg, var(--le-pink), var(--le-lavender)); }
+
 .le-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.le-fact { padding: clamp(24px, 3vw, 34px); border-radius: var(--shape-xxl); background: var(--le-card); box-shadow: var(--le-edge); }
-.le-fact .le-plan-kicker { margin-top: 22px; }
+.le-fact {
+    --fact: var(--le-lavender);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 3vw, 34px);
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-xxl);
+    background:
+        radial-gradient(60% 60% at 100% 0%, color-mix(in srgb, var(--fact) 10%, transparent), transparent 70%) padding-box,
+        linear-gradient(var(--le-card), var(--le-card)) padding-box,
+        linear-gradient(rgb(255 255 255 / .06), rgb(255 255 255 / .06)) border-box;
+}
+.le-fact:nth-child(2) { --fact: var(--le-pink); }
+.le-fact:nth-child(3) { --fact: var(--le-sky); }
+.le-fact:nth-child(4) { --fact: var(--le-lavender); }
+.luna-page .le-fact .le-module-icon { color: var(--fact); background: color-mix(in srgb, var(--fact) 14%, transparent); }
+.le-fact .le-plan-kicker { margin-top: 22px; color: var(--fact); }
 .le-fact h3 { margin: 6px 0 10px; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1; }
 .le-fact > p:not(.le-plan-kicker) { margin: 0; color: var(--ink-soft); }
 .le-fact .detail-tags { margin-top: 18px; }
-.le-fact-accent { background: color-mix(in srgb, var(--md-sys-color-primary-container) 16%, var(--le-card)); }
-.le-flow { display: grid; margin-top: 16px; padding: clamp(26px, 3.4vw, 38px); grid-template-columns: minmax(220px, .34fr) minmax(0, 1fr); gap: 36px; border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-lowest); box-shadow: var(--le-edge); }
+/* The token-security card is the one that matters most: it gets the full gradient edge. */
+.le-fact-accent {
+    background:
+        radial-gradient(70% 70% at 100% 0%, rgb(255 154 208 / .14), transparent 70%) padding-box,
+        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
+        var(--le-gradient) border-box;
+}
+
+/* Custom onboarding: eight steps joined into a constellation. */
+.le-flow {
+    display: grid;
+    margin-top: 16px;
+    padding: clamp(26px, 3.4vw, 38px);
+    grid-template-columns: minmax(220px, .34fr) minmax(0, 1fr);
+    gap: 36px;
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-xxl);
+    background:
+        radial-gradient(50% 90% at 0% 100%, rgb(134 208 255 / .08), transparent 70%) padding-box,
+        linear-gradient(rgb(5 4 15 / .55), rgb(5 4 15 / .55)) padding-box,
+        linear-gradient(150deg, rgb(185 162 255 / .3), rgb(255 255 255 / .04) 45%, rgb(134 208 255 / .25)) border-box;
+}
 .le-flow h3 { margin: 8px 0 0; font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1; }
 .le-flow ol { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; list-style: none; counter-reset: none; }
-.le-flow li { display: grid; min-height: 104px; padding: 16px; align-content: space-between; gap: 10px; border-radius: var(--shape-lg); color: var(--ink-soft); background: var(--le-card); font-size: .88rem; font-weight: 600; line-height: 1.35; }
-.le-flow li span { color: var(--md-sys-color-primary); }
+.le-flow li {
+    position: relative;
+    display: grid;
+    min-height: 104px;
+    padding: 16px;
+    align-content: space-between;
+    gap: 10px;
+    border-radius: var(--shape-lg);
+    color: var(--ink-soft);
+    background: var(--le-card);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05);
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.35;
+    transition: background var(--effects-duration) var(--effects), color var(--effects-duration) var(--effects);
+}
+.le-flow li:hover { color: var(--ink); background: var(--le-card-raised); }
+.le-flow li span { display: inline-flex; align-items: center; gap: 8px; color: var(--le-lavender); }
+.le-flow li:last-child span { color: var(--le-pink); }
+.le-flow li span::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--le-lavender); box-shadow: 0 0 8px var(--le-lavender); }
+.le-flow li:last-child span::before { background: var(--le-pink); box-shadow: 0 0 10px var(--le-pink); }
 
-/* Roadmap timeline: a line with one node per stage, the current one lit. */
+/* ─── Roadmap: an orbit line with one planet per stage ───────────────────── */
+
 .le-timeline { position: relative; display: grid; margin: 0; padding: 30px 0 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; }
-.le-timeline::before { position: absolute; top: 8px; right: 0; left: 0; height: 2px; border-radius: 2px; content: ""; background: linear-gradient(90deg, var(--md-sys-color-primary) 0 92%, var(--line-strong) 100%); }
-.le-stage { position: relative; padding: 26px 24px; border-radius: var(--shape-xl-inc); background: var(--le-card); box-shadow: var(--le-edge); }
-.le-stage::before { position: absolute; top: -30px; left: 24px; width: 18px; height: 18px; content: ""; background: var(--md-sys-color-surface-container-highest); clip-path: var(--shape-cookie9); }
-.le-stage.is-current { background: color-mix(in srgb, var(--md-sys-color-primary-container) 14%, var(--le-card)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent); }
-.le-stage.is-current::before { background: var(--md-sys-color-primary); box-shadow: 0 0 18px var(--md-sys-color-primary); animation: spin 8s linear infinite; }
+.le-timeline::before { position: absolute; top: 8px; right: 0; left: 0; height: 2px; border-radius: 2px; content: ""; background: linear-gradient(90deg, var(--le-sky), var(--le-lavender) 45%, var(--le-pink) 82%, rgb(255 255 255 / .12)); }
+.le-stage {
+    position: relative;
+    padding: 26px 24px;
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-xl-inc);
+    background: linear-gradient(var(--le-card), var(--le-card)) padding-box, linear-gradient(rgb(255 255 255 / .06), rgb(255 255 255 / .06)) border-box;
+}
+.le-stage::before { position: absolute; top: -30px; left: 24px; width: 18px; height: 18px; border-radius: 50%; content: ""; background: #2a2450; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+.le-stage:nth-child(1) { --stage: var(--le-sky); }
+.le-stage:nth-child(2) { --stage: color-mix(in srgb, var(--le-sky), var(--le-lavender)); }
+.le-stage:nth-child(3) { --stage: var(--le-lavender); }
+.le-stage:nth-child(4) { --stage: var(--le-pink); }
+.le-stage.is-done::before { background: var(--stage); box-shadow: 0 0 10px color-mix(in srgb, var(--stage) 70%, transparent); }
+/* The current stage: gradient edge, a glowing planet with a ring that pulses. */
+.le-stage.is-current {
+    background:
+        radial-gradient(80% 60% at 0% 0%, rgb(255 154 208 / .12), transparent 70%) padding-box,
+        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
+        var(--le-gradient) border-box;
+    box-shadow: 0 20px 50px -24px rgb(255 154 208 / .5);
+}
+.le-stage.is-current::before { background: var(--le-gradient); box-shadow: 0 0 18px var(--le-pink); animation: none; }
+.le-stage.is-current::after {
+    position: absolute;
+    top: -36px;
+    left: 18px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgb(255 154 208 / .6);
+    border-radius: 50%;
+    content: "";
+    animation: le-ping 2.6s ease-out infinite;
+}
+@keyframes le-ping { from { opacity: 1; scale: .6; } to { opacity: 0; scale: 1.5; } }
 .le-stage-top { display: flex; margin: 0; justify-content: space-between; gap: 12px; color: var(--muted); }
-.le-stage-top strong { color: var(--md-sys-color-primary); }
-/* Finished stages: a lit node without the spin, and a quieter label than the current "Now". */
-.le-stage.is-done::before { background: var(--md-sys-color-primary); }
-.le-stage-now.le-stage-done { color: var(--md-sys-color-primary); background: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent); }
-.le-stage-now { position: absolute; top: -36px; left: 50px; padding: 4px 10px; border-radius: var(--shape-full); color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
+.le-stage-top strong { color: var(--stage); }
+.le-stage-now { position: absolute; top: -36px; left: 50px; padding: 4px 10px; border-radius: var(--shape-full); color: #1a1238; background: var(--le-gradient); }
+.le-stage-now.le-stage-done { color: var(--stage); background: color-mix(in srgb, var(--stage) 14%, transparent); }
 .le-stage h3 { margin: 30px 0 10px; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1; }
-.le-stage ul { margin: 0; padding-left: 18px; }
-.le-stage li { color: var(--muted); font-size: .88rem; }
+.le-stage ul { margin: 0; padding-left: 0; list-style: none; }
+.le-stage li { position: relative; padding-left: 16px; color: var(--muted); font-size: .88rem; }
+.le-stage li::before { position: absolute; top: .6em; left: 0; width: 5px; height: 5px; border-radius: 50%; content: ""; background: var(--stage); opacity: .8; }
 
-/* Legal cards: the shared styles, tuned to the LunaEcho cards. */
-.luna-page .legal-doc-card { min-height: 300px; background: var(--le-card); box-shadow: var(--le-edge); }
-.luna-page .legal-doc-card-privacy { background: color-mix(in srgb, var(--md-sys-color-primary) 7%, var(--le-card)); }
-.luna-page .legal-doc-card:hover { background: var(--le-card-raised); }
-.luna-page .legal-support-strip { background: var(--le-card); box-shadow: var(--le-edge); }
+/* ─── Legal cards and the closing call to action ─────────────────────────── */
 
-/* Closing call to action */
-.le-cta { background: radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent), transparent 50%), var(--md-sys-color-surface-container); box-shadow: var(--le-edge); }
+.luna-page .legal-doc-card {
+    min-height: 300px;
+    border: 1.5px solid transparent;
+    background:
+        radial-gradient(70% 60% at 100% 100%, rgb(134 208 255 / .09), transparent 70%) padding-box,
+        linear-gradient(var(--le-card), var(--le-card)) padding-box,
+        linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / .07)) border-box;
+}
+.luna-page .legal-doc-card-privacy {
+    background:
+        radial-gradient(70% 60% at 100% 100%, rgb(255 154 208 / .1), transparent 70%) padding-box,
+        linear-gradient(var(--le-card), var(--le-card)) padding-box,
+        linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / .07)) border-box;
+}
+.luna-page .legal-doc-card:hover {
+    background:
+        radial-gradient(70% 60% at 100% 100%, rgb(185 162 255 / .14), transparent 70%) padding-box,
+        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
+        var(--le-gradient) border-box;
+}
+.luna-page .legal-doc-card > b,
+.luna-page .legal-support-strip a { color: var(--le-lavender); }
+.luna-page .legal-support-strip > span { color: var(--le-pink); }
+.luna-page .legal-support-strip { background: radial-gradient(40% 120% at 0% 50%, rgb(185 162 255 / .1), transparent 70%), var(--le-card); box-shadow: var(--le-edge); }
+
+/* The closing banner: a slice of night sky with the cat's orbit ring. */
+.le-cta {
+    border: 1.5px solid transparent;
+    background:
+        radial-gradient(60% 80% at 0% 100%, rgb(255 154 208 / .16), transparent 70%) padding-box,
+        radial-gradient(50% 70% at 100% 0%, rgb(134 208 255 / .12), transparent 70%) padding-box,
+        linear-gradient(#0f0c28, #0a081d) padding-box,
+        var(--le-gradient) border-box;
+    box-shadow: 0 40px 90px -40px rgb(185 162 255 / .45);
+}
+.luna-page .le-cta::after {
+    right: -6%;
+    bottom: -55%;
+    width: 46%;
+    border: 2px solid rgb(185 162 255 / .3);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(185 162 255 / .12), transparent);
+    clip-path: none;
+    rotate: -18deg;
+    scale: 1 .55;
+    animation: none;
+}
+.le-cta h2 { text-wrap: balance; }
+
+/* Footer: night glass, with the cat's orbit ring peeking in from the corner. */
+:is(.luna-page, .luna-legal-page) .site-footer { background: radial-gradient(50% 120% at 100% 0%, rgb(185 162 255 / .12), transparent 70%), #0f0c26; box-shadow: inset 0 1px 0 rgb(185 162 255 / .2); }
+:is(.luna-page, .luna-legal-page) .site-footer::before {
+    top: -170px;
+    right: -120px;
+    width: 380px;
+    height: 380px;
+    border: 2px solid rgb(185 162 255 / .28);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 154 208 / .1), transparent);
+    clip-path: none;
+    rotate: -18deg;
+    scale: 1 .5;
+    animation: none;
+}
+:is(.luna-page, .luna-legal-page) .footer-links a,
+:is(.luna-page, .luna-legal-page) .site-footer > a:last-child { color: var(--ink); background: rgb(185 162 255 / .12); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .22); }
+:is(.luna-page, .luna-legal-page) .footer-links a:hover,
+:is(.luna-page, .luna-legal-page) .site-footer > a:last-child:hover { background: rgb(185 162 255 / .22); }
+
+/* ─── Terms and Privacy pages ────────────────────────────────────────────── */
+
+.luna-legal-page .legal-title span { -webkit-text-stroke: 1.5px var(--le-lavender); }
+.luna-legal-page .legal-toc,
+.luna-legal-page .legal-status { background: rgb(14 12 33 / .7); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .14); backdrop-filter: blur(8px); }
+.luna-legal-page .legal-toc p { color: var(--le-pink); }
+.luna-legal-page .legal-toc a:hover { background: rgb(185 162 255 / .1); }
+.luna-legal-page .brand-mark img { object-fit: contain; }
 
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 
@@ -346,26 +884,38 @@
     .le-pricing-grid { grid-template-columns: 1fr; }
     .le-calculator { position: static; }
     .le-hero { padding-top: 48px; grid-template-columns: 1fr; }
-    .le-console { width: min(100%, 520px); justify-self: center; }
+    .le-showcase { width: min(100%, 560px); justify-self: center; }
     .le-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .le-facts,
     .le-flow { grid-template-columns: 1fr; }
     .le-rail { padding: 18px; flex-direction: column; border-radius: var(--shape-xl); }
-    .le-rail i { width: 2px; height: 18px; flex: none; background: linear-gradient(var(--md-sys-color-primary), color-mix(in srgb, var(--md-sys-color-tertiary) 60%, transparent)); }
+    .le-rail i,
+    .le-rail i:last-of-type { width: 2px; height: 18px; flex: none; }
+    .le-rail i { background: linear-gradient(var(--le-sky), var(--le-pink)); }
+    .le-rail i:last-of-type { background: linear-gradient(var(--le-pink), var(--le-lavender)); }
 }
 
 @media (max-width: 680px) {
     .le-hero { padding: 36px 0 56px; gap: 28px; }
     .luna-page .detail-title { font-size: clamp(3.2rem, 15vw, 4.4rem); overflow-wrap: anywhere; }
-    .le-console { padding-top: 56px; }
-    .le-console-mascot { width: 128px; right: 2%; }
-    .le-console-panel { padding: 16px; }
-    .le-console-list li { min-height: 48px; padding: 0 12px; gap: 12px; font-size: .86rem; }
+    .le-showcase { padding: 58px 6px 0; }
+    .le-showcase-cat { top: 0; right: -6px; width: 118px; }
+    .le-chat { font-size: .8rem; rotate: -2deg; }
+    .le-msg { padding: 12px 14px 0; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+    .le-ava { width: 32px; height: 32px; }
+    .le-ava-bot img { width: 28px; height: 28px; }
+    .le-embed { gap: 10px; padding: 10px 10px 10px 13px; }
+    .le-level-badge { display: none; } /* the +120 XP badge sits there */
+    .le-art { width: 48px; height: 48px; }
+    .le-art svg { width: 28px; height: 28px; }
+    .le-pause { display: none; }
+    .le-float { font-size: .8rem; }
+    .le-float-xp { top: 31%; padding: 6px 12px; right: -4px; }
+    .le-float-blocked { top: 66%; padding: 6px 14px; right: -4px; }
+    .le-float-note { display: none; }
     .le-section { padding-block: 72px; }
     .le-plan { padding: 24px 20px; border-radius: var(--shape-xl-inc); }
     .le-plan-flag { left: 20px; }
-    .le-path { flex-direction: column; }
-    .le-path b { rotate: 90deg; }
     .le-compare { padding: 20px; border-radius: var(--shape-xl-inc); }
     .le-pricing { padding: 20px; border-radius: var(--shape-xl-inc); }
     .le-pricing-steps { grid-template-columns: 1fr; }
@@ -380,9 +930,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .le-console::before,
-    .le-console-mascot,
+    .le-showcase-cat,
     .le-stage.is-current::before,
-    .js .le-console.is-visible .le-console-list i,
-    .js .le-console.is-visible .le-console-list i::after { animation: none !important; }
+    .le-stage.is-current::after { animation: none !important; }
+    .js .le-showcase .le-msg,
+    .js .le-showcase .le-embed,
+    .js .le-showcase .le-float { opacity: 1; animation: none !important; }
+    .le-module:hover { translate: none; }
 }

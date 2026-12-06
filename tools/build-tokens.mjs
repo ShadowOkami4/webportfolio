@@ -10,11 +10,12 @@ import { DynamicScheme, Hct, MaterialDynamicColors, SchemeContent, TonalPalette,
  * own chroma (the brand violet stays the brand violet) and derives calm,
  * slightly tinted surfaces. `tertiary` pins the accent pair a page has always
  * used (Voidline’s cyan, the Realms’ mirror silver-blue) instead of the computed one.
+ * `neutral` gives the surfaces another hue (LunaEcho’s night sky), with enough colour to read as blue (chroma 14).
  */
 const AREAS = [
   { selector: ":root", name: "Okami (home, 404)", seed: "#a568ff" },
   { selector: ".voidline-page", name: "Voidline", seed: "#8e6bff", tertiary: "#5ed3dc" },
-  { selector: ".luna-page, .luna-legal-page", name: "LunaEcho", seed: "#ff85d2", tertiary: "#d29bff" },
+  { selector: ".luna-page, .luna-legal-page", name: "LunaEcho", seed: "#ff85d2", tertiary: "#d29bff", neutral: "#2b2466" },
   { selector: ".mirrorgate-page", name: "The Mirrored Realms (Mirrored Pages: brushed silver on slate glass)", seed: "#9fb0c6", tertiary: "#b39af0" },
 ];
 
@@ -22,22 +23,24 @@ const argb = (hex) => parseInt(hex.slice(1), 16) | 0xff000000;
 const roles = new MaterialDynamicColors().allColors.filter((role) => role && typeof role.getArgb === "function");
 const kebab = (name) => name.replace(/_/g, "-").toLowerCase();
 
-function scheme({ seed, tertiary }) {
+function scheme({ seed, tertiary, neutral }) {
   const source = Hct.fromInt(argb(seed));
   const base = new SchemeContent(source, true, 0, "2025", "phone");
-  if (!tertiary) return base;
+  if (!tertiary && !neutral) return base;
+  const hue = neutral ? Hct.fromInt(argb(neutral)).hue : null;
   return new DynamicScheme({
     sourceColorHct: source, variant: base.variant, contrastLevel: 0, isDark: true, specVersion: "2025", platform: "phone",
     primaryPalette: base.primaryPalette, secondaryPalette: base.secondaryPalette,
-    tertiaryPalette: TonalPalette.fromInt(argb(tertiary)),
-    neutralPalette: base.neutralPalette, neutralVariantPalette: base.neutralVariantPalette,
+    tertiaryPalette: tertiary ? TonalPalette.fromInt(argb(tertiary)) : base.tertiaryPalette,
+    neutralPalette: neutral ? TonalPalette.fromHueAndChroma(hue, Math.max(base.neutralPalette.chroma, 14)) : base.neutralPalette,
+    neutralVariantPalette: neutral ? TonalPalette.fromHueAndChroma(hue, Math.max(base.neutralVariantPalette.chroma, 16)) : base.neutralVariantPalette,
   });
 }
 
 const blocks = AREAS.map((area) => {
   const s = scheme(area);
   const lines = roles.map((role) => `  --md-sys-color-${kebab(role.name)}: ${hexFromArgb(role.getArgb(s))};`);
-  return `/* ${area.name} – seed ${area.seed}${area.tertiary ? `, tertiary ${area.tertiary}` : ""} */\n${area.selector} {\n${lines.join("\n")}\n}`;
+  return `/* ${area.name} – seed ${area.seed}${area.tertiary ? `, tertiary ${area.tertiary}` : ""}${area.neutral ? `, neutral ${area.neutral}` : ""} */\n${area.selector} {\n${lines.join("\n")}\n}`;
 });
 
 writeFileSync(

@@ -7,7 +7,8 @@
     if (!table || !calculator) return;
 
     const base = Number(table.dataset.base);
-    const tiers = [...table.querySelectorAll('tr[data-rate]')].map((row) => ({
+    const rows = [...table.querySelectorAll('tr[data-rate]')];
+    const tiers = rows.map((row) => ({
         from: Number(row.dataset.from),
         to: row.dataset.to === '' ? Infinity : Number(row.dataset.to),
         rate: Number(row.dataset.rate)
@@ -43,6 +44,9 @@
         lineBots.textContent = format(forBots);
         lineMembers.textContent = format(forMembers);
         total.textContent = format(forBots + forMembers);
+        // Light up the tiers this member count reaches.
+        const units = Math.max(1, Math.ceil(members / 1000));
+        rows.forEach((row, index) => row.classList.toggle('is-used', units >= tiers[index].from));
     };
 
     botsInput.addEventListener('input', update);

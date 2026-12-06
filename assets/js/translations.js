@@ -3,6 +3,7 @@
 
     const common = {
         'LunaEcho cat bot logo with a pink and blue orbit': 'LunaEcho-Katzenbot-Logo mit pinkem und blauem Orbit',
+        'LunaEcho: a Discord chat with a level-up, a now-playing song and an AutoMod block, next to the LunaEcho cat logo': 'LunaEcho: ein Discord-Chat mit einem Level-up, einem laufenden Song und einer AutoMod-Sperre, neben dem LunaEcho-Katzenlogo',
         'Skip to content': 'Zum Inhalt springen',
         'Okami home': 'Okami Startseite',
         'Menu': 'Menü',
@@ -392,6 +393,17 @@
     };
 
     const lunaecho = {
+        'Today at 21:04': 'Heute um 21:04',
+        'gg everyone, that raid was wild': 'gg Leute, der Raid war wild',
+        'Level up!': 'Level-up!',
+        'mira reached level 12': 'mira hat Level 12 erreicht',
+        '2,340 / 3,000 XP': '2.340 / 3.000 XP',
+        'Now playing': 'Läuft gerade',
+        'Lofi Moon · requested by mira': 'Lofi Moon · gewünscht von mira',
+        'AutoMod blocked a message': 'AutoMod hat eine Nachricht blockiert',
+        'spam_bot · Rule: invite links · Timed out for 10 min': 'spam_bot · Regel: Einladungslinks · 10 Min. Timeout',
+        'Message #general': 'Nachricht an #general',
+        'Blocked': 'Blockiert',
         'Features': 'Funktionen',
         'You': 'Dir',
         'At a glance': 'Auf einen Blick',
@@ -613,7 +625,6 @@
 
     const lunaechoV01 = {
         'Open the dashboard ↗': 'Zum Dashboard ↗',
-        '4 of 11 modules on': '4 von 11 Modulen aktiv',
         'Easiest start': 'Einfachster Einstieg',
         'Encrypted at rest, never logged, never shown again.': 'Verschlüsselt gespeichert, nie geloggt, nie wieder angezeigt.',
         'Full feature set, no artificial limits': 'Voller Funktionsumfang, keine künstlichen Limits',
@@ -627,14 +638,12 @@
         'Same bot everywhere. Only who hosts it and whose bot identity it uses changes.': 'Überall derselbe Bot. Es ändert sich nur, wer ihn hostet und welche Bot-Identität er nutzt.',
         'Self-Hosted, Cloud and Custom are modes of one bot, not separate products.': 'Self-Hosted, Cloud und Custom sind Betriebsarten eines Bots, keine getrennten Produkte.',
         'Self-Hosted: docs and community. Cloud: best effort. Custom: managed support.': 'Self-Hosted: Doku und Community. Cloud: nach bestem Bemühen. Custom: verwalteter Support.',
-        'Settings saved': 'Einstellungen gespeichert',
         'Shared official LunaEcho bot': 'Geteilter offizieller LunaEcho-Bot',
         'Turning a module off stops it but keeps its settings.': 'Ein deaktiviertes Modul stoppt, behält aber seine Einstellungen.',
         'You handle setup, updates and backups': 'Du kümmerst dich um Einrichtung, Updates und Backups',
         'Your bot name, avatar and profile': 'Dein Botname, Avatar und Profil',
         'Your data, branding and bot identity': 'Deine Daten, dein Branding und deine Bot-Identität',
         'Your own bot identity, run and maintained by LunaEcho.': 'Deine eigene Bot-Identität, betrieben und gewartet von LunaEcho.',
-        'Your server · Modules': 'Dein Server · Module',
         'Open the Cloud dashboard ↗': 'Zum Cloud-Dashboard ↗',
         'View on GitHub ↗': 'Auf GitHub ansehen ↗',
         'Get the source ↗': 'Zum Quellcode ↗',

@@ -105,24 +105,24 @@
   --md-sys-color-on-error-container: #ffdad6;
 }
 
-/* LunaEcho – seed #ff85d2, tertiary #d29bff */
+/* LunaEcho – seed #ff85d2, tertiary #d29bff, neutral #2b2466 */
 .luna-page, .luna-legal-page {
-  --md-sys-color-background: #191115;
-  --md-sys-color-on-background: #efdee5;
-  --md-sys-color-surface: #191115;
-  --md-sys-color-surface-dim: #191115;
-  --md-sys-color-surface-bright: #41363b;
-  --md-sys-color-surface-container-lowest: #140c10;
-  --md-sys-color-surface-container-low: #22191e;
-  --md-sys-color-surface-container: #261d22;
-  --md-sys-color-surface-container-high: #31272c;
-  --md-sys-color-surface-container-highest: #3c3237;
-  --md-sys-color-on-surface: #efdee5;
-  --md-sys-color-on-surface-variant: #d8c0cb;
-  --md-sys-color-outline: #a08b95;
-  --md-sys-color-outline-variant: #53424b;
-  --md-sys-color-inverse-surface: #efdee5;
-  --md-sys-color-inverse-on-surface: #382e33;
+  --md-sys-color-background: #131221;
+  --md-sys-color-on-background: #e4e0f6;
+  --md-sys-color-surface: #131221;
+  --md-sys-color-surface-dim: #131221;
+  --md-sys-color-surface-bright: #393748;
+  --md-sys-color-surface-container-lowest: #0e0c1b;
+  --md-sys-color-surface-container-low: #1b1a29;
+  --md-sys-color-surface-container: #1f1e2d;
+  --md-sys-color-surface-container-high: #2a2838;
+  --md-sys-color-surface-container-highest: #353343;
+  --md-sys-color-on-surface: #e4e0f6;
+  --md-sys-color-on-surface-variant: #c8c3dc;
+  --md-sys-color-outline: #918ea5;
+  --md-sys-color-outline-variant: #474459;
+  --md-sys-color-inverse-surface: #e4e0f6;
+  --md-sys-color-inverse-on-surface: #302f3f;
   --md-sys-color-primary: #ffb4de;
   --md-sys-color-primary-dim: #fe84d1;
   --md-sys-color-on-primary: #600049;

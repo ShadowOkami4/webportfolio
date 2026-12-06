@@ -333,9 +333,11 @@
 @media (prefers-reduced-motion: reduce) { .void-card-field i, .void-card-eclipse { animation: none; } }
 /* between 921 and 1120 px the media is narrow and tall: a bigger laptop fills it */
 @media (min-width: 921px) and (max-width: 1120px) { .void-card-shot { top: 58%; left: 58%; width: 66%; } }
-.luna-media { display: grid; place-items: center; background: radial-gradient(circle at 50% 42%, rgb(255 145 219 / .25), transparent 32%), linear-gradient(145deg, #150d1a, #26142b); }
-.luna-media > img { width: min(66%, 300px); height: auto; object-fit: contain; filter: drop-shadow(0 22px 40px rgb(255 128 203 / .16)); }
-.project:hover .luna-media > img { transform: scale(1.06) rotate(-3deg); }
+/* LunaEcho: the project card (chat preview + logo). It has its own title, so no shade,
+   and the logo side stays in view when the card crops it. */
+.luna-media { background: #0a081d; }
+.luna-media::after { display: none; }
+.luna-media > .luna-card-preview { object-position: 100% 50%; }
 /* The Mirrored Realms: a standing mirror in brushed silver under a night
    sky, with shards drifting past that still reflect pieces of the vault. */
 .mirrorgate-media {
@@ -549,7 +551,8 @@
     .project:nth-of-type(odd) { grid-template-columns: 1fr; }
     .project:nth-of-type(odd) .project-media { order: 0; }
     .project-media { min-height: 340px; }
-    /* Stacked: the Voidline preview shows whole, in its own shape. */
+    /* Stacked: the LunaEcho card shows whole, in its own shape. */
+    .project-media.luna-media { min-height: 0; aspect-ratio: 40 / 21; }
     .contact-primary { min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto; }
     .contact-primary .contact-eyebrow { grid-column: 1; }
 }
@@ -573,6 +576,7 @@
     .project-status { top: 12px; right: 12px; }
     .project-open { right: 12px; bottom: 12px; }
     .project-media.voidline-media { min-height: 300px; }
+    .luna-media .project-status { top: auto; bottom: 10px; } /* top right would cover the cat */
     .void-card-lockup { top: 16px; left: 16px; gap: 10px; }
     .void-card-lockup img { width: 42px; height: 42px; }
     .void-card-lockup small, .void-card-styles { display: none; }

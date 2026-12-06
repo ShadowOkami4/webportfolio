@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080506">
+    <meta name="theme-color" content="#0d0b22">
     <title>LunaEcho | Modular Open-Source Discord Platform</title>
     <meta name="description" content="LunaEcho is a modular, all-in-one, open-source Discord community platform, available as Self-Hosted, Cloud, or Custom.">
     <meta property="og:type" content="website">
@@ -11,22 +11,22 @@
     <meta property="og:description" content="One bot. Every community tool. Your way. Explore LunaEcho Self-Hosted, Cloud, and Custom.">
     <meta property="og:site_name" content="Okami">
     <meta property="og:url" content="https://shadowokami.com/LunaEcho">
-    <meta property="og:image" content="https://shadowokami.com/assets/images/og-lunaecho.png?v=1">
+    <meta property="og:image" content="https://shadowokami.com/assets/images/og-lunaecho.png?v=2">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-lunaecho.png?v=1">
+    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-lunaecho.png?v=2">
     <link rel="canonical" href="https://shadowokami.com/LunaEcho">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=1">
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png?v=1">
     <link rel="icon" type="image/png" href="../assets/images/okami-logo-v4.png?v=2">
     <link rel="preload" href="../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/tokens.css?v=2">
+    <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=7">
     <link rel="stylesheet" href="../assets/css/projects.css?v=7">
-    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=4">
+    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=11">
     <link rel="stylesheet" href="../assets/css/motion.css?v=5">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
@@ -34,6 +34,11 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-grid" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="le-sky" aria-hidden="true">
+        <span class="le-nebula le-nebula-pink"></span><span class="le-nebula le-nebula-lavender"></span><span class="le-nebula le-nebula-sky"></span>
+        <span class="le-stars"></span><span class="le-stars le-stars-big"></span>
+        <i class="le-shoot"></i><i class="le-shoot"></i><i class="le-shoot"></i>
+    </div>
 
     <header class="site-header">
         <a class="brand" href="/" aria-label="Okami home">
@@ -74,28 +79,57 @@
             <div class="le-hero-copy">
                 <a class="detail-breadcrumb reveal" href="/#work">&larr; Back to my projects</a>
                 <p class="detail-badge reveal">Version 1.0 / Released</p>
-                <h1 class="detail-title reveal" id="project-title">Luna<span class="outline">Echo</span></h1>
+                <h1 class="detail-title reveal" id="project-title">Luna<span class="le-title-echo">Echo</span></h1>
                 <p class="luna-hero-kicker reveal">One bot. Every community tool. Your way.</p>
                 <p class="detail-lead reveal">A modular, all-in-one, open-source Discord community platform. Enable only the tools your server needs, host it yourself, or let LunaEcho handle the infrastructure.</p>
                 <div class="detail-actions reveal"><a class="button" href="https://lunaecho.shadowokami.com" target="_blank" rel="noopener noreferrer">Open the dashboard ↗</a><a class="button button-ghost" href="https://github.com/ShadowOkami4/LunaEcho" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
-                <div class="detail-tags reveal"><span>Open source first</span><span>Modular by design</span><span>One shared codebase</span></div>
+                <div class="detail-tags le-hero-tags reveal"><span>Open source first</span><span>Modular by design</span><span>One shared codebase</span></div>
             </div>
-            <figure class="le-console reveal">
-                <img class="le-console-mascot" src="../assets/images/lunaecho-logo-v3.png" alt="LunaEcho cat bot logo with a pink and blue orbit" width="1600" height="1321">
-                <div class="le-console-panel" aria-hidden="true">
-                    <div class="le-console-head">
-                        <span class="le-console-avatar"><img src="../assets/images/lunaecho-logo-v3.png" alt="" width="40" height="33"></span>
-                        <span class="le-console-name"><strong>LunaEcho</strong> <b class="le-bot-tag">BOT</b><small>Your server · Modules</small></span>
+            <figure class="le-showcase reveal">
+                <img class="le-showcase-cat" src="../assets/images/lunaecho-logo-v5.svg" alt="LunaEcho cat bot logo with a pink and blue orbit" width="512" height="512">
+                <div class="le-chat" aria-hidden="true">
+                    <div class="le-chat-top"><span class="le-chat-hash">#</span><strong data-no-translate>general</strong><span class="le-chat-dots"><i></i><i></i><i></i></span></div>
+                    <div class="le-msg le-msg-user">
+                        <span class="le-ava le-ava-user" data-no-translate>M</span>
+                        <div class="le-msg-body"><p class="le-msg-head"><strong data-no-translate>mira</strong><small>Today at 21:04</small></p><p>gg everyone, that raid was wild</p></div>
                     </div>
-                    <ul class="le-console-list">
-                        <li><svg><use href="#le-i-shield"/></svg><span>Moderation &amp; Safety</span><i class="is-on"></i></li>
-                        <li><svg><use href="#le-i-wave"/></svg><span>Welcome &amp; Onboarding</span><i class="is-on"></i></li>
-                        <li><svg><use href="#le-i-ticket"/></svg><span>Support &amp; Tickets</span><i class="is-on"></i></li>
-                        <li><svg><use href="#le-i-levels"/></svg><span>Levels &amp; Rewards</span><i></i></li>
-                        <li><svg><use href="#le-i-music"/></svg><span>Music</span><i class="is-on"></i></li>
-                    </ul>
-                    <p class="le-console-foot"><span>4 of 11 modules on</span><span>Settings saved</span></p>
+                    <div class="le-msg le-msg-bot">
+                        <span class="le-ava le-ava-bot"><img src="../assets/images/lunaecho-logo-v5.svg" alt="" width="40" height="40"></span>
+                        <div class="le-msg-body">
+                            <p class="le-msg-head"><strong data-no-translate>LunaEcho</strong><b class="le-bot-tag" data-no-translate>BOT</b><small>Today at 21:04</small></p>
+                            <div class="le-embed le-embed-level">
+                                <div class="le-embed-main">
+                                    <p class="le-embed-title">Level up!</p>
+                                    <p class="le-embed-sub">mira reached level 12</p>
+                                    <div class="le-progress"><span class="le-bar"><i></i></span><small>2,340 / 3,000 XP</small></div>
+                                </div>
+                                <span class="le-level-badge" data-no-translate>12</span>
+                            </div>
+                            <div class="le-embed le-embed-music">
+                                <span class="le-art"><svg viewBox="0 0 48 48"><path d="M30 10a16 16 0 1 0 10 25A13 13 0 0 1 30 10Z"/><path d="M38 9l1.2 3.3 3.3 1.2-3.3 1.2L38 18l-1.2-3.3-3.3-1.2 3.3-1.2Z"/></svg></span>
+                                <div class="le-embed-main">
+                                    <p class="le-embed-kicker">Now playing</p>
+                                    <p class="le-embed-title" data-no-translate>Midnight Drive</p>
+                                    <p class="le-embed-sub">Lofi Moon · requested by mira</p>
+                                    <div class="le-progress"><span class="le-bar"><i></i></span><small data-no-translate>1:42 / 3:10</small></div>
+                                </div>
+                                <span class="le-pause"><i></i><i></i></span>
+                            </div>
+                            <div class="le-embed le-embed-mod">
+                                <svg class="le-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 5.5V11c0 5-3.4 8.7-8 10.5C7.4 19.7 4 16 4 11V5.5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+                                <div class="le-embed-main">
+                                    <p class="le-embed-title">AutoMod blocked a message</p>
+                                    <p class="le-embed-sub">spam_bot · Rule: invite links · Timed out for 10 min</p>
+                                    <s class="le-spam" data-no-translate>free n1tro &gt;&gt; spam.link/claim</s>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="le-chat-input">Message #general</div>
                 </div>
+                <span class="le-float le-float-xp" aria-hidden="true" data-no-translate>+120 XP</span>
+                <span class="le-float le-float-note" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 17.5V6.5l11-2.5v11"/><circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="15" r="2.8"/></svg></span>
+                <span class="le-float le-float-blocked" aria-hidden="true">Blocked</span>
                 <figcaption>Illustrative preview</figcaption>
             </figure>
         </section>
@@ -108,7 +142,7 @@
             <div class="detail-section-head reveal"><div class="section-label"><span>01</span> Three ways to run it</div><h2 id="hosting-title">Same LunaEcho.<br>Different responsibility.</h2><p>Same bot everywhere. Only who hosts it and whose bot identity it uses changes.</p></div>
 
             <div class="le-plans" aria-label="LunaEcho deployment options">
-                <article class="le-plan reveal">
+                <article class="le-plan le-plan-self reveal">
                     <div class="le-plan-top"><span class="le-plan-icon"><svg aria-hidden="true"><use href="#le-i-server"/></svg></span><strong class="le-price">Free, always</strong></div>
                     <p class="le-plan-kicker">Open source</p>
                     <h3>Self-Hosted</h3>
@@ -118,7 +152,7 @@
                     <p class="le-plan-fit"><span>Best for</span><strong>Technical users who want full control</strong></p>
                     <a class="button button-ghost le-plan-action" href="https://github.com/ShadowOkami4/LunaEcho" target="_blank" rel="noopener noreferrer">Get the source ↗</a>
                 </article>
-                <article class="le-plan le-plan-featured reveal">
+                <article class="le-plan le-plan-cloud le-plan-featured reveal">
                     <p class="le-plan-flag">Easiest start</p>
                     <div class="le-plan-top"><span class="le-plan-icon"><svg aria-hidden="true"><use href="#le-i-cloud"/></svg></span><strong class="le-price">Free</strong></div>
                     <p class="le-plan-kicker">Invite and start</p>
@@ -129,7 +163,7 @@
                     <p class="le-plan-fit"><span>Best for</span><strong>Most small communities</strong></p>
                     <a class="button le-plan-action" href="https://lunaecho.shadowokami.com" target="_blank" rel="noopener noreferrer">Open the Cloud dashboard ↗</a>
                 </article>
-                <article class="le-plan reveal">
+                <article class="le-plan le-plan-custom reveal">
                     <div class="le-plan-top"><span class="le-plan-icon"><svg aria-hidden="true"><use href="#le-i-badge"/></svg></span><strong class="le-price">From €3 / month</strong></div>
                     <p class="le-plan-kicker">Your bot, managed by us</p>
                     <h3>Custom</h3>
@@ -141,10 +175,10 @@
                 </article>
             </div>
 
-            <div class="le-compare reveal" aria-labelledby="comparison-title">
+            <div class="le-compare le-glass reveal" aria-labelledby="comparison-title">
                 <div class="le-compare-head"><p class="detail-badge">At a glance</p><h3 id="comparison-title">What actually changes?</h3></div>
                 <div class="le-table-wrap"><table>
-                    <thead><tr><th scope="col">Decision</th><th scope="col">Self-Hosted</th><th scope="col" class="is-featured">Cloud</th><th scope="col">Custom</th></tr></thead>
+                    <thead><tr><th scope="col">Decision</th><th scope="col" class="le-col le-col-self">Self-Hosted</th><th scope="col" class="le-col le-col-cloud is-featured">Cloud</th><th scope="col" class="le-col le-col-custom">Custom</th></tr></thead>
                     <tbody>
                         <tr><th scope="row">Price</th><td>Free</td><td class="is-featured">Free</td><td>Per bot plus members, <a href="#pricing">see pricing</a></td></tr><tr><th scope="row">Hosted by</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Bot application</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Bot token</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Feature restrictions</th><td>None*</td><td class="is-featured">8 of 11 modules, storage limits</td><td>No normal Cloud restrictions*</td></tr><tr><th scope="row">Updates &amp; maintenance</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Branding</th><td>Yours</td><td class="is-featured">LunaEcho</td><td>Yours</td></tr>
                     </tbody>
@@ -152,7 +186,7 @@
                 <p class="le-footnote">* Subject to technical, Discord API, third-party API, and fair-use constraints rather than artificial feature locks.</p>
             </div>
 
-            <div class="le-pricing reveal" id="pricing" aria-labelledby="pricing-title">
+            <div class="le-pricing le-glass reveal" id="pricing" aria-labelledby="pricing-title">
                 <div class="le-compare-head"><p class="detail-badge">Custom pricing</p><h3 id="pricing-title">Pay for your bot and its size. Nothing else.</h3></div>
                 <div class="le-pricing-grid">
                     <div class="le-pricing-rules">
@@ -250,9 +284,9 @@
     </main>
 
     <footer class="site-footer"><span class="footer-copyright"><strong>&copy; <span data-year>2026</span> SHADOWOKAMI</strong><small>Site content unless credited otherwise. Project code follows its repository license.</small><a class="footer-legal" href="/Impressum">Impressum</a></span><span class="footer-links"><a href="/LunaEcho/Terms">Terms</a><a href="/LunaEcho/Privacy">Privacy</a><a href="mailto:service@shadowokami.de?subject=LunaEcho%20Data%20Request">Data request</a></span><a href="#overview">Back to top &uarr;</a></footer>
-    <script src="../assets/js/translations.js?v=44"></script>
+    <script src="../assets/js/translations.js?v=47"></script>
     <script src="../assets/js/script.js?v=12"></script>
     <script src="../assets/js/motion.js?v=4"></script>
-    <script src="../assets/js/luna-pricing.js?v=1"></script>
+    <script src="../assets/js/luna-pricing.js?v=2"></script>
 </body>
 </html>
