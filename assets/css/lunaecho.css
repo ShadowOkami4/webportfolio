@@ -288,7 +288,8 @@
 .le-chat-input { margin: 16px 16px 0; padding: 10px 16px; border-radius: 10px; color: #6d6f78; background: #2b2d31; font-size: .86rem; }
 /* Badges that pop out over the window's edge. */
 .le-float { position: absolute; z-index: 3; display: grid; place-items: center; color: #fff; font-weight: 800; box-shadow: 0 12px 26px -8px rgb(0 0 0 / .65); }
-.le-float-xp { top: 37%; right: 0; padding: 8px 16px; border-radius: var(--shape-full); background: linear-gradient(135deg, #ff8cc6, #9b7bff); rotate: 7deg; }
+/* Hangs off the chat's right edge so it never covers the level card's XP count. */
+.le-float-xp { top: 37%; right: -64px; padding: 8px 16px; border-radius: var(--shape-full); background: linear-gradient(135deg, #ff8cc6, #9b7bff); rotate: 7deg; }
 .le-float-note { top: 54%; left: -8px; width: 52px; height: 52px; border-radius: 50%; background: var(--le-sky); }
 .le-float-note svg { width: 26px; height: 26px; fill: none; stroke: #13102e; stroke-width: 2.4; stroke-linejoin: round; }
 .le-float-note circle { fill: #13102e; stroke: none; }
@@ -870,6 +871,12 @@
 .luna-legal-page .brand-mark img { object-fit: contain; }
 
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+/* Below 1400px there is less room beside the chat: the XP badge hangs off the edge only
+   a little and sits higher, over the level card's top corner. */
+@media (max-width: 1400px) {
+    .le-float-xp { top: 31%; right: -8px; }
+}
 
 @media (max-width: 1120px) {
     .le-plans { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
