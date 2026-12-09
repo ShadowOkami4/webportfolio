@@ -65,6 +65,9 @@
             <symbol id="le-i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
             <symbol id="le-i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2Z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
             <symbol id="le-i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z"/></symbol>
+            <symbol id="le-i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+            <symbol id="le-i-cake" viewBox="0 0 24 24"><path d="M4 21h16M5 21v-6h14v6M7 15v-3h10v3M12 12V9M12 6.5c.8-.8.8-1.7 0-2.5-.8.8-.8 1.7 0 2.5Z"/></symbol>
+            <symbol id="le-i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-1-3-5-4-5-1.5C7 8 12 8 12 8Zm0 0c1-3 5-4 5-1.5C17 8 12 8 12 8Z"/></symbol>
             <symbol id="le-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
             <symbol id="le-i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
             <symbol id="le-i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7Z"/></symbol>
@@ -135,7 +138,7 @@
         </section>
 
         <section class="detail-strip le-strip" aria-label="Project facts"><div class="detail-stats">
-            <div><strong>3</strong><span>Ways to run LunaEcho</span></div><div><strong>11</strong><span>Modules built</span></div><div><strong>1</strong><span>Shared modular codebase</span></div><div><strong>1.0</strong><span>Cloud and Custom are live</span></div>
+            <div><strong>3</strong><span>Ways to run LunaEcho</span></div><div><strong>14</strong><span>Modules built</span></div><div><strong>1</strong><span>Shared modular codebase</span></div><div><strong>1.0</strong><span>Cloud and Custom are live</span></div>
         </div></section>
 
         <section class="detail-section le-section" id="hosting" aria-labelledby="hosting-title">
@@ -159,7 +162,7 @@
                     <h3>Cloud</h3>
                     <p class="le-plan-text">Invite the official bot. No server, no Docker, no token.</p>
                     <div class="le-path" aria-label="Cloud architecture"><span>LunaEcho hardware</span><b aria-hidden="true">&rarr;</b><span>LunaEcho bot</span><b aria-hidden="true">&rarr;</b><span>Your server</span></div>
-                    <ul class="check-list"><li>Hosting and updates included</li><li>Shared official LunaEcho bot</li><li>8 of 11 modules: no Music, Automation or Social</li><li>Fair-use limits may still change</li></ul>
+                    <ul class="check-list"><li>Hosting and updates included</li><li>Shared official LunaEcho bot</li><li>10 of 14 modules: no Music, Giveaways, Automation or Social</li><li>Fair-use limits may still change</li></ul>
                     <p class="le-plan-fit"><span>Best for</span><strong>Most small communities</strong></p>
                     <a class="button le-plan-action" href="https://lunaecho.shadowokami.com" target="_blank" rel="noopener noreferrer">Open the Cloud dashboard ↗</a>
                 </article>
@@ -169,7 +172,7 @@
                     <h3>Custom</h3>
                     <p class="le-plan-text">Your own bot identity, run and maintained by LunaEcho.</p>
                     <div class="le-path" aria-label="Custom architecture"><span>LunaEcho hardware</span><b aria-hidden="true">&rarr;</b><span>Your bot</span><b aria-hidden="true">&rarr;</b><span>Your server</span></div>
-                    <ul class="check-list"><li>Your bot name, avatar and profile</li><li>All 11 modules, Music included</li><li>Change your number of bots any time</li><li>Managed hosting and support</li></ul>
+                    <ul class="check-list"><li>Your bot name, avatar and profile</li><li>All 14 modules, Music and Giveaways included</li><li>Full ticket transcripts, searchable in the dashboard</li><li>Change your number of bots any time</li><li>Managed hosting and support</li></ul>
                     <p class="le-plan-fit"><span>Best for</span><strong>Established communities wanting their own identity</strong></p>
                     <a class="button button-ghost le-plan-action" href="#pricing">See how pricing works</a>
                 </article>
@@ -180,30 +183,40 @@
                 <div class="le-table-wrap"><table>
                     <thead><tr><th scope="col">Decision</th><th scope="col" class="le-col le-col-self">Self-Hosted</th><th scope="col" class="le-col le-col-cloud is-featured">Cloud</th><th scope="col" class="le-col le-col-custom">Custom</th></tr></thead>
                     <tbody>
-                        <tr><th scope="row">Price</th><td>Free</td><td class="is-featured">Free</td><td>Per bot plus members, <a href="#pricing">see pricing</a></td></tr><tr><th scope="row">Hosted by</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Bot application</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Bot token</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Feature restrictions</th><td>None*</td><td class="is-featured">8 of 11 modules, storage limits</td><td>No normal Cloud restrictions*</td></tr><tr><th scope="row">Updates &amp; maintenance</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Branding</th><td>Yours</td><td class="is-featured">LunaEcho</td><td>Yours</td></tr>
+                        <tr><th scope="row">Price</th><td>Free</td><td class="is-featured">Free</td><td>Per bot plus members, <a href="#pricing">see pricing</a></td></tr><tr><th scope="row">Hosted by</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Bot application</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Bot token</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Feature restrictions</th><td>None*</td><td class="is-featured">10 of 14 modules, storage limits</td><td>No normal Cloud restrictions*</td></tr><tr><th scope="row">Updates &amp; maintenance</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Branding</th><td>Yours</td><td class="is-featured">LunaEcho</td><td>Yours</td></tr>
                     </tbody>
                 </table></div>
                 <p class="le-footnote">* Subject to technical, Discord API, third-party API, and fair-use constraints rather than artificial feature locks.</p>
             </div>
 
             <div class="le-pricing le-glass reveal" id="pricing" aria-labelledby="pricing-title">
-                <div class="le-compare-head"><p class="detail-badge">Custom pricing</p><h3 id="pricing-title">Pay for your bot and its size. Nothing else.</h3></div>
+                <div class="le-compare-head"><p class="detail-badge">Custom pricing</p><h3 id="pricing-title">Your own bot from €3 a month.</h3><p class="le-pricing-lead">A flat price per bot, plus a small amount for every 100 members. Small communities pay little; big ones pay their fair share.</p></div>
                 <div class="le-pricing-grid">
                     <div class="le-pricing-rules">
                         <ol class="le-pricing-steps">
                             <li><strong>€3 per bot</strong><span>Covers what every bot costs: its own container and its own database.</span></li>
-                            <li><strong>Members in steps of 1,000</strong><span>The first 1,000 are free. Each step's rate applies only to the members inside it, like tax brackets, so crossing an edge never makes the price jump.</span></li>
+                            <li><strong>Members in steps of 100</strong><span>The first 100 are free. Each step is priced like a tax bracket, so crossing an edge never makes the price jump, and larger steps cost less.</span></li>
                             <li><strong>30-day average</strong><span>Each bot's servers are counted once a day and the 30-day average counts, so a raid or a busy week barely changes anything.</span></li>
                             <li><strong>Size changes at renewal</strong><span>A new size applies from your next monthly bill, never mid-month. When your community shrinks, the price follows automatically.</span></li>
                             <li><strong>More or fewer bots any time</strong><span>Change the number on the dashboard. A new bot is charged for the rest of the month; a removed one leaves a credit for your next bill.</span></li>
                         </ol>
-                        <div class="le-table-wrap"><table class="le-rate-table" data-pricing data-base="3.00">
-                            <thead><tr><th scope="col">Members (30-day average)</th><th scope="col">Per 1,000 members</th></tr></thead>
+                        <div class="le-table-wrap"><table class="le-rate-table" data-pricing data-base="3.00" data-unit="100">
+                            <thead><tr><th scope="col">Members (30-day average)</th><th scope="col">Per 100 members</th></tr></thead>
                             <tbody>
-                                <tr data-from="1" data-to="1" data-rate="0"><th scope="row">First 1,000</th><td>Free</td></tr>
-                                <tr data-from="2" data-to="10" data-rate="0.40"><th scope="row">1,001 to 10,000</th><td>€0.40</td></tr>
-                                <tr data-from="11" data-to="50" data-rate="0.25"><th scope="row">10,001 to 50,000</th><td>€0.25</td></tr>
-                                <tr data-from="51" data-to="" data-rate="0.15"><th scope="row">Above 50,000</th><td>€0.15</td></tr>
+                                <tr data-from="1" data-to="1" data-rate="0"><th scope="row">First 100</th><td>Free</td></tr>
+                                <tr data-from="2" data-to="10" data-rate="0.40"><th scope="row">101 to 1,000</th><td>€0.40</td></tr>
+                                <tr data-from="11" data-to="50" data-rate="0.25"><th scope="row">1,001 to 5,000</th><td>€0.25</td></tr>
+                                <tr data-from="51" data-to="" data-rate="0.15"><th scope="row">Above 5,000</th><td>€0.15</td></tr>
+                            </tbody>
+                        </table></div>
+                        <div class="le-table-wrap"><table class="le-rate-table le-example-table">
+                            <caption>One bot each, before VAT.</caption>
+                            <thead><tr><th scope="col">Example community</th><th scope="col">Per month</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Small server · 250 members</th><td>€3.80</td></tr>
+                                <tr><th scope="row">Growing community · 1,500 members</th><td>€7.85</td></tr>
+                                <tr><th scope="row">Large community · 5,000 members</th><td>€16.60</td></tr>
+                                <tr><th scope="row">Network · 20,000 members</th><td>€39.10</td></tr>
                             </tbody>
                         </table></div>
                     </div>
@@ -213,8 +226,8 @@
                         <label class="le-field"><span>Members across all your bots</span><input type="number" min="0" max="10000000" step="100" value="2500" inputmode="numeric" data-members></label>
                         <dl class="le-calc-lines">
                             <div><dt>Bots</dt><dd data-line-bots data-no-translate>€3.00</dd></div>
-                            <div><dt>Members</dt><dd data-line-members data-no-translate>€0.80</dd></div>
-                            <div class="le-calc-total"><dt>Per month</dt><dd data-total data-no-translate>€3.80</dd></div>
+                            <div><dt>Members</dt><dd data-line-members data-no-translate>€7.35</dd></div>
+                            <div class="le-calc-total"><dt>Per month</dt><dd data-total data-no-translate>€10.35</dd></div>
                         </dl>
                         <p class="le-calc-note">An estimate from your current size; the bill uses the 30-day average. The final price, including any VAT, is shown at checkout. Billed monthly through Stripe; cancel any time.</p>
                         <a class="button le-plan-action" href="https://lunaecho.shadowokami.com/bots" target="_blank" rel="noopener noreferrer">Get Custom ↗</a>
@@ -225,16 +238,19 @@
         </section>
 
         <section class="detail-section le-section" id="modules" aria-labelledby="modules-title">
-            <div class="detail-section-head reveal"><div class="section-label"><span>02</span> Modules</div><h2 id="modules-title">Enable what matters.<br>Leave the rest quiet.</h2><p>All eleven are built. Each is its own module; turn on what your server needs.</p></div>
+            <div class="detail-section-head reveal"><div class="section-label"><span>02</span> Modules</div><h2 id="modules-title">Enable what matters.<br>Leave the rest quiet.</h2><p>All fourteen are built. Each is its own module; turn on what your server needs.</p></div>
             <div class="le-modules">
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-shield"/></svg></span><h3>Moderation &amp; Safety</h3><p>Warnings, timeouts, kicks, bans, purges, and case history. AutoMod with four profiles, ten rules, and a banned-word filter.</p></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-wave"/></svg></span><h3>Welcome &amp; Onboarding</h3><p>Welcome and goodbye messages with picture cards, a welcome DM, autoroles, and a verification button.</p></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tag"/></svg></span><h3>Roles</h3><p>Self-assignable role menus with buttons or a drop-down.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-ticket"/></svg></span><h3>Support &amp; Tickets</h3><p>Private ticket threads with claim, close, and transcripts.</p></article>
+                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-ticket"/></svg></span><h3>Support &amp; Tickets</h3><p>Private ticket threads with claim, close, and a transcript file. Custom keeps full transcripts to search in the dashboard.</p></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-levels"/></svg></span><h3>Levels &amp; Rewards</h3><p>Message and voice XP, role rewards, /rank, and a leaderboard.</p></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-mic"/></svg></span><h3>Voice Rooms</h3><p>Join-to-create rooms. Owners rename, limit, lock, hide, and hand them over with /room.</p></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-log"/></svg></span><h3>Logs</h3><p>Messages, members, server changes, voice, and moderation cases, each to its own channel.</p></article>
+                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-star"/></svg></span><h3>Starboard</h3><p>Messages that collect enough ⭐ are reposted to a highlights channel.</p></article>
+                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-cake"/></svg></span><h3>Birthdays</h3><p>Members save their birthday; LunaEcho congratulates them in your time zone and gives a role for the day.</p></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-music"/></svg></span><h3>Music</h3><p>Play, queue, loop, shuffle, and volume through a Lavalink audio node, with an optional DJ role.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
+                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-gift"/></svg></span><h3>Giveaways</h3><p>Timed giveaways with a join button, an optional required role, and rerolls.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bolt"/></svg></span><h3>Automation</h3><p>Rules with keyword, join, or schedule triggers, conditions, and actions.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bell"/></svg></span><h3>Social Notifications</h3><p>New YouTube videos and Twitch streams, posted to your channel.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
                 <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tool"/></svg></span><h3>Utilities</h3><p>Reminders with /remind, and server, user, and bot info with /info.</p></article>
@@ -259,12 +275,12 @@
         </section>
 
         <section class="detail-section le-section" id="roadmap" aria-labelledby="roadmap-title">
-            <div class="detail-section-head reveal"><div class="section-label"><span>04</span> Development roadmap</div><h2 id="roadmap-title">Built. Tested.<br>Released as 1.0.</h2><p>Order, not dates. Every module is built; Cloud and Custom are live.</p></div>
+            <div class="detail-section-head reveal"><div class="section-label"><span>04</span> Development roadmap</div><h2 id="roadmap-title">Version 1.0 is live.<br>Here is what comes next.</h2><p>Order, not dates. Planned features can still move as real servers show what matters most.</p></div>
             <ol class="le-timeline">
-                <li class="le-stage is-done reveal"><p class="le-stage-top"><span>Phases 0-4</span><strong>Foundation</strong></p><b class="le-stage-now le-stage-done">Done</b><h3>Specify and build</h3><ul><li>0 / Specification</li><li>1 / Core platform</li><li>2 / Moderation and logging</li><li>3 / Roles, onboarding, and tickets</li><li>4 / Levels and voice rooms</li></ul></li>
-                <li class="le-stage is-done reveal"><p class="le-stage-top"><span>Phases 5-7</span><strong>Product</strong></p><b class="le-stage-now le-stage-done">Built</b><h3>Connect the experience</h3><ul><li>5 / Dashboard</li><li>6 / Automation engine</li><li>7 / Isolated music service</li></ul></li>
-                <li class="le-stage is-done reveal"><p class="le-stage-top"><span>Phases 8-10</span><strong>Release paths</strong></p><b class="le-stage-now le-stage-done">Done</b><h3>Test every deployment</h3><ul><li>8 / Self-Hosted</li><li>9 / Cloud, running</li><li>10 / Custom, paid and running</li></ul></li>
-                <li class="le-stage is-current reveal"><p class="le-stage-top"><span>Phases 11-12</span><strong>Validation</strong></p><b class="le-stage-now">Now</b><h3>Version 1.0</h3><ul><li>11 / Proven in real servers</li><li>12 / Stable public release</li><li>Semantic versioning from 1.0.0 onward</li></ul></li>
+                <li class="le-stage is-done reveal"><p class="le-stage-top"><span>1.0</span><strong>Released</strong></p><b class="le-stage-now le-stage-done">Done</b><h3>Everything in 1.0</h3><ul><li>14 modules, Cloud and Custom live</li><li>Dashboard for every module</li><li>Music through Lavalink</li><li>Own emojis and rendered rank cards</li></ul></li>
+                <li class="le-stage is-current reveal"><p class="le-stage-top"><span>1.x</span><strong>Polish</strong></p><b class="le-stage-now">Now</b><h3>Make 1.0 smoother</h3><ul><li>Clearer errors when the bot lacks a permission</li><li>Music queues that survive a restart</li><li>Load tests for tickets and role menus</li></ul></li>
+                <li class="le-stage reveal"><p class="le-stage-top"><span>Next</span><strong>Insight</strong></p><b class="le-stage-now le-stage-planned">Planned</b><h3>See what happens</h3><ul><li>Live statistics per server</li><li>History of dashboard changes</li><li>Automation: reaction and role triggers</li><li>Run history for every rule</li></ul></li>
+                <li class="le-stage reveal"><p class="le-stage-top"><span>Later</span><strong>Scale</strong></p><b class="le-stage-now le-stage-planned">Planned</b><h3>Bigger servers, new modules</h3><ul><li>Sharding for very large bots</li><li>Several music nodes</li><li>Ideas: polls, suggestions, server events</li></ul></li>
             </ol>
             <aside class="le-note reveal"><span class="le-note-icon"><svg aria-hidden="true"><use href="#le-i-levels"/></svg></span><div><p class="le-note-label">Not locked yet</p><h3>Measure first. Decide second.</h3><p>Custom prices are set. Cloud limits stay provisional until real usage backs them up.</p></div></aside>
         </section>

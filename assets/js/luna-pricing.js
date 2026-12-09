@@ -1,5 +1,5 @@
 // LunaEcho Custom price estimate. The rates come from the rate table on the page, so the table
-// and the calculator can never disagree. Members are priced in graduated steps of 1,000 across
+// and the calculator can never disagree. Members are priced in graduated steps of 100 across
 // all of the customer's bots, the first step free; each bot adds the base price.
 (() => {
     const table = document.querySelector('[data-pricing]');
@@ -7,6 +7,8 @@
     if (!table || !calculator) return;
 
     const base = Number(table.dataset.base);
+    // Members per step; the same number as the billing service's membersPerUnit.
+    const unit = Number(table.dataset.unit) || 100;
     const rows = [...table.querySelectorAll('tr[data-rate]')];
     const tiers = rows.map((row) => ({
         from: Number(row.dataset.from),
@@ -22,9 +24,9 @@
 
     const clamp = (value, min, max) => Math.min(Math.max(Number.isFinite(value) ? value : min, min), max);
 
-    // Whole thousands, rounded up, at least one: the same rule as the billing service.
+    // Whole steps, rounded up, at least one: the same rule as the billing service.
     const memberPrice = (members) => {
-        const units = Math.max(1, Math.ceil(members / 1000));
+        const units = Math.max(1, Math.ceil(members / unit));
         return tiers.reduce((sum, tier) => {
             const inTier = Math.max(0, Math.min(units, tier.to) - tier.from + 1);
             return sum + inTier * tier.rate;
@@ -45,7 +47,7 @@
         lineMembers.textContent = format(forMembers);
         total.textContent = format(forBots + forMembers);
         // Light up the tiers this member count reaches.
-        const units = Math.max(1, Math.ceil(members / 1000));
+        const units = Math.max(1, Math.ceil(members / unit));
         rows.forEach((row, index) => row.classList.toggle('is-used', units >= tiers[index].from));
     };
 
