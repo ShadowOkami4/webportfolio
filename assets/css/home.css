@@ -32,16 +32,16 @@
 
 .hero { position: relative; width: var(--page); margin: 0 auto; padding: 24px 0 64px; }
 
-/* Two columns like the scene: copy left (wider), mark right. The stage fills most of the
-   first screen; the social chips sit right under it. */
+/* Two columns like the scene: copy left (wider), shape tiles right. The stage fills most of
+   the first screen; the social chips sit right under it. */
 .hero-stage {
     position: relative;
     isolation: isolate;
     display: grid;
-    min-height: calc(100svh - 260px);
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    min-height: calc(100svh - 230px);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
     align-items: center;
-    gap: clamp(24px, 4vw, 64px);
+    gap: clamp(32px, 5vw, 80px);
 }
 
 /* The big outlined OKAMI behind the whole stage, as on every stream scene. */
@@ -65,14 +65,14 @@
 }
 
 /* ─── Hero copy ─── */
-/* No card behind the text any more: like on the scenes, it stands on the backdrop. */
-.hero-copy { position: relative; z-index: 4; min-width: 0; }
+/* No card behind the text: like on the scenes, it stands on the backdrop. */
+.hero-copy { position: relative; z-index: 2; min-width: 0; }
 
 /* "Building at my own pace": a small outlined chip. Its dot is the morphing loader from motion.css. */
 .status-chip {
     display: inline-flex;
     min-height: 34px;
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     padding: 0 14px 0 12px;
     align-items: center;
     gap: 10px;
@@ -86,123 +86,68 @@
 .status-chip > span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-live); box-shadow: 0 0 0 4px rgb(115 228 154 / .12), 0 0 14px rgb(115 228 154 / .5); }
 .hero-copy .eyebrow { display: flex; margin-bottom: 14px; }
 
-/* The headline: the scene's 220px display type, scaled to the browser.
-   First line light ink, the <span> lines lilac ("Starting soon. / Pull up a chair."). */
+/* The headline: the scene's display type, scaled to the browser. Line 1 light ink, line 2 lilac. */
 .hero-copy h1 {
     margin: 0 0 24px;
-    font-size: clamp(3.1rem, 6.3vw, 6.8rem);
+    font-size: clamp(3.4rem, 8vw, 8.4rem);
     font-stretch: var(--display-stretch);
     font-weight: var(--display-weight);
     letter-spacing: -.005em;
-    line-height: .9;
-    text-wrap: balance;
+    line-height: .88;
     animation: hero-ink 1000ms var(--spring-slow) 120ms backwards;
 }
 .hero-copy h1 span { color: var(--md-sys-color-primary); }
 /* Same "ink in" as the stream's .flex-in: rises out of a blur, no width/weight animation (that jitters). */
 @keyframes hero-ink { from { opacity: 0; filter: blur(10px); translate: 0 .12em; } }
 
-.hero-lead { max-width: 34em; margin: 0 0 28px; color: var(--ink-soft); font-size: clamp(1.04rem, 1.35vw, 1.2rem); text-wrap: pretty; }
-
+.hero-lead { max-width: 30em; margin: 0 0 28px; color: var(--ink-soft); font-size: clamp(1.04rem, 1.35vw, 1.2rem); text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* ─── Project box ───
-   An open box with a screenshot of every project sticking out of it.
-   Layers, back to front: sparks, the back wall, the stack of shots, the front of the box.
-   The stack is clipped at its bottom edge (which sits behind the box front), so the shots
-   can start fully hidden "inside" the box and rise out of it. Screenshots keep their own
-   proportions inside the frame (object-fit: cover); the logo is never stretched (height: auto). */
-.hero-box {
+/* ─── Shape tiles ───
+   Four big M3 shapes in a 2x2 grid, in the kit's colours: lilac cookie (Linux), pink clover
+   (Discord), cyan sunny (streams), gold cookie (D&D). The shape sits on ::before and turns slowly;
+   the icon on top stays still. On hover a tile's shape morphs into a 12-lobe cookie.
+   They pop in one by one on load. */
+.hero-tiles {
     position: relative;
-    width: min(100%, 640px);
-    aspect-ratio: 1 / .92;
-    margin: 0;
+    display: grid;
+    width: min(100%, 460px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-self: center;
+    gap: clamp(10px, 1.6vw, 20px);
 }
-.hero-box-back {
+.hero-tile {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    place-items: center;
+    isolation: isolate;
+    color: var(--tile-on);
+    animation: tile-pop 900ms var(--spring-default) var(--d) backwards;
+}
+.hero-tile::before {
     position: absolute;
-    right: 6%;
-    bottom: 22%;
-    left: 6%;
-    height: 20%;
-    border-radius: 30px 30px 0 0;
-    background: linear-gradient(180deg, var(--md-sys-color-surface-container-highest), var(--md-sys-color-surface-container));
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: var(--tile);
+    clip-path: var(--tile-shape);
+    transition: clip-path var(--spring-slow-duration) var(--spring-slow);
+    animation: spin var(--spin) linear infinite;
 }
-/* The stack ends 18% above the bottom, inside the box front, and hides anything below that. */
-.hero-box-stack { position: absolute; inset: 0 0 14% 0; clip-path: inset(-40% -40% 0 -40%); }
+.hero-tile:hover::before { clip-path: var(--shape-cookie12); }
+.hero-tile svg { width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hero-tile-stream svg { fill: currentColor; stroke-width: 1.4; }
+.hero-tile-linux { --tile: linear-gradient(150deg, #e0d6ff, #c3b1ff 45%, #8e6bff); --tile-on: #1d1040; --tile-shape: var(--shape-cookie9); --spin: 60s; --d: 200ms; }
+.hero-tile-discord { --tile: linear-gradient(150deg, #ffc1e6, #ff85d2 55%, #e0589f); --tile-on: #3b0030; --tile-shape: var(--shape-clover); --spin: 48s; --d: 320ms; }
+.hero-tile-stream { --tile: linear-gradient(150deg, #b9f3f7, #5dd8e2 55%, #2fa7b4); --tile-on: #062a2e; --tile-shape: var(--shape-sunny); --spin: 70s; --d: 440ms; }
+.hero-tile-dnd { --tile: linear-gradient(150deg, #f6e2b0, #e8c173 55%, #b98c3c); --tile-on: #2e1f05; --tile-shape: var(--shape-cookie6); --spin: 54s; --d: 560ms; }
+/* Every other tile turns the other way. */
+.hero-tile-discord::before,
+.hero-tile-stream::before { animation-direction: reverse; }
+@keyframes tile-pop { from { opacity: 0; scale: .3; rotate: -45deg; } }
 
-/* One screenshot. --x/--y place it, --r tilts it, --d staggers its rise. */
-.hero-shot {
-    position: absolute;
-    bottom: var(--y);
-    left: var(--x);
-    z-index: var(--z, 1);
-    display: block;
-    overflow: hidden;
-    width: 58%;
-    aspect-ratio: 16 / 10;
-    border: 1px solid color-mix(in srgb, var(--shot) 45%, transparent);
-    border-radius: 20px;
-    background: var(--md-sys-color-surface-container);
-    box-shadow: 0 20px 44px rgb(0 0 0 / .5), 0 0 0 4px color-mix(in srgb, var(--shot) 10%, transparent);
-    rotate: var(--r);
-    transition: translate var(--spring-default-duration) var(--spring-default), rotate var(--spring-default-duration) var(--spring-default), box-shadow 300ms ease;
-}
-.hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-/* The project's name on a small chip in its colour, top left of the shot. */
-.hero-shot-tag {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 4px 10px;
-    border-radius: var(--shape-full);
-    color: var(--shot-on);
-    background: var(--shot);
-    font-family: var(--mono);
-    font-size: .72rem;
-    font-weight: 600;
-}
-.hero-shot-voidline { --shot: var(--accent-voidline); --shot-on: #10141c; --x: -2%; --y: 26%; --r: -9deg; --d: 250ms; }
-.hero-shot-realms { --shot: #c9d3e0; --shot-on: #10141c; --x: 44%; --y: 20%; --r: 10deg; --d: 400ms; }
-.hero-shot-luna { --shot: var(--accent-luna); --shot-on: #3b0030; --x: 21%; --y: 2%; --r: 1deg; --d: 550ms; --z: 2; }
-/* LunaEcho's card is wider than the frame: keep its logo (centre) in view. */
-.hero-shot-luna img { object-position: center; }
-/* Hover: the shot comes out a bit further and straightens up, in front of the others. */
-.hero-shot:hover,
-.hero-shot:focus-visible { z-index: 3; translate: 0 -18px; rotate: calc(var(--r) * .4); box-shadow: 0 28px 56px rgb(0 0 0 / .55), 0 0 0 4px color-mix(in srgb, var(--shot) 30%, transparent); }
-/* On load: each shot rises out of the box, one after the other. */
-.hero-shot { animation: shot-rise 1100ms var(--spring-slow) var(--d) backwards; }
-@keyframes shot-rise { from { translate: 0 105%; rotate: 0deg; } }
-
-/* The box front: a rounded slab with a light lip on top, the logo and the label. */
-.hero-box-front {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 4;
-    display: flex;
-    height: 26%;
-    padding: 0 clamp(18px, 4%, 28px);
-    align-items: center;
-    gap: 14px;
-    border: 1px solid var(--md-sys-color-outline-variant);
-    border-radius: 28px 28px 40px 40px;
-    background: linear-gradient(180deg, var(--md-sys-color-surface-container-high), var(--md-sys-color-surface-container-low));
-    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent), 0 24px 50px rgb(0 0 0 / .45);
-}
-.hero-box-front img { flex: none; width: 52px; height: auto; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .4)); }
-.hero-box-label { display: grid; min-width: 0; line-height: 1.25; }
-.hero-box-label b { font-family: var(--mono); font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 600; }
-.hero-box-label small { color: var(--muted); font-size: .82rem; }
-/* Three dots in the project colours, like the shots inside. */
-.hero-box-dots { display: flex; margin-left: auto; gap: 6px; }
-.hero-box-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-voidline); }
-.hero-box-dots i:nth-child(2) { background: var(--accent-luna); }
-.hero-box-dots i:nth-child(3) { background: #c9d3e0; }
-
-/* The boot screen's accent sparks: small shapes that pop in after the mark, then bob gently.
+/* The boot screen's accent sparks around the tiles: they pop in after the tiles, then bob gently.
    --c = colour, --s = size, --shape = which shape, --d = delay of the pop. */
 .hero-spark {
     position: absolute;
@@ -215,9 +160,11 @@
         spark-pop 800ms var(--spring-fast) var(--d) backwards,
         spark-bob 7s ease-in-out var(--d) infinite alternate;
 }
-.hero-spark-1 { --c: var(--accent-magenta); --s: 26px; --shape: var(--shape-cookie9); --d: 900ms; top: 4%; left: 6%; }
-.hero-spark-2 { --c: var(--md-sys-color-tertiary); --s: 22px; --shape: var(--shape-sunny); --d: 1020ms; top: 12%; right: 2%; }
-.hero-spark-3 { --c: var(--md-sys-color-primary); --s: 16px; --shape: var(--shape-clover); --d: 1140ms; top: -2%; left: 52%; }
+.hero-spark-1 { --c: var(--accent-magenta); --s: 24px; --shape: var(--shape-cookie9); --d: 900ms; top: -4%; left: 8%; }
+.hero-spark-2 { --c: var(--accent-voidline); --s: 18px; --shape: var(--shape-sunny); --d: 1000ms; top: 46%; right: -5%; }
+.hero-spark-3 { --c: var(--accent-realms); --s: 16px; --shape: var(--shape-cookie6); --d: 1100ms; bottom: -5%; left: 40%; }
+.hero-spark-4 { --c: var(--md-sys-color-primary); --s: 14px; --shape: var(--shape-clover); --d: 1200ms; top: 48%; left: -5%; }
+.hero-spark-5 { --c: var(--accent-luna); --s: 12px; --shape: var(--shape-burst); --d: 1300ms; top: -3%; right: 10%; }
 @keyframes spark-pop { from { scale: 0; opacity: 0; } }
 @keyframes spark-bob { to { translate: 0 -12px; rotate: 50deg; } }
 
@@ -1045,8 +992,9 @@
     .project-number { transition: none !important; }
     .contact-discord::before, .contact-discord-dot, .contact-discord-typing-dots i { animation: none !important; }
     .hero-copy h1,
+    .hero-tile,
+    .hero-tile::before,
     .hero-spark,
-    .hero-shot,
     .hero-social,
     .terminal-caret,
 }
@@ -1080,9 +1028,10 @@
 /* Tablets: the hero stacks, mark first (smaller), copy under it. */
 @media (max-width: 920px) {
     .hero { padding-top: 12px; }
-    .hero-stage { min-height: 0; grid-template-columns: 1fr; gap: 8px; }
-    .hero-box { width: min(100%, 480px); margin-top: 24px; }
-    .hero-wordmark { top: 20%; }
+    .hero-stage { min-height: 0; grid-template-columns: 1fr; gap: 40px; }
+    .hero-wordmark { top: 30%; }
+    /* The tiles become one row of four under the text. */
+    .hero-tiles { width: min(100%, 520px); grid-template-columns: repeat(4, minmax(0, 1fr)); justify-self: start; }
     /* AI note: the short answer on its own row, Git and the chips side by side under it. */
     .ai-disclosure { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
     .ai-answer { grid-column: 1 / -1; padding-bottom: 8px; }
@@ -1100,7 +1049,7 @@
 
 /* Phones: one column everywhere, smaller pills, the terminal text a bit smaller. */
 @media (max-width: 680px) {
-    .hero-copy h1 { font-size: clamp(2.7rem, 12.5vw, 3.6rem); }
+    .hero-copy h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
     .hero-wordmark { font-size: 32vw; }
     .hero-actions .round-link,
     .hero-actions .button-ghost { width: 100%; }

@@ -104,10 +104,6 @@
 .hero-wordmark { animation: wordmark-in 1400ms var(--spring-slow) 100ms backwards; }
 @keyframes wordmark-in { from { opacity: 0; letter-spacing: .22em; } }
 
-/* The project box rises in once; its shots then come out of it (see home.css). */
-.hero-box-back, .hero-box-front { animation: box-in 900ms var(--spring-default) 60ms backwards; }
-@keyframes box-in { from { opacity: 0; translate: 0 30px; scale: .96; } }
-
 /* The status dot is an M3 Expressive loading indicator: a shape that keeps
    morphing and turning, saying "work in progress" without words. */
 .status-chip > span {
@@ -148,13 +144,6 @@
     }
     @keyframes wordmark-drift { to { translate: -14% 0; } }
 
-    /* The project box sinks back a little while the page scrolls away. */
-    .hero-box-stack {
-        animation: hero-leave linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 90vh;
-    }
-    @keyframes hero-leave { to { translate: 0 14%; } }
 
     /* Project screenshots move slightly slower than the page. */
     .project-media > img:not(.luna-media > img) {
@@ -225,9 +214,6 @@
 @media (prefers-reduced-motion: reduce) {
     @view-transition { navigation: none; }
     .hero-wordmark,
-    .hero-box-stack,
-    .hero-box-back,
-    .hero-box-front,
     .project-media > img,
     .section-label span,
     .site-footer::before,
