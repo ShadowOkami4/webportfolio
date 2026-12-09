@@ -158,6 +158,59 @@
   --md-sys-color-on-error-container: #ffdad6;
 }
 
+/* Bigify (the app's brand seed: electric violet, never Spotify green) – seed #7c5cff, tertiary #ffb3c8 */
+.bigify-page {
+  --md-sys-color-background: #14121b;
+  --md-sys-color-on-background: #e6e0ee;
+  --md-sys-color-surface: #14121b;
+  --md-sys-color-surface-dim: #14121b;
+  --md-sys-color-surface-bright: #3a3842;
+  --md-sys-color-surface-container-lowest: #0f0d16;
+  --md-sys-color-surface-container-low: #1c1a24;
+  --md-sys-color-surface-container: #201e28;
+  --md-sys-color-surface-container-high: #2b2933;
+  --md-sys-color-surface-container-highest: #36333e;
+  --md-sys-color-on-surface: #e6e0ee;
+  --md-sys-color-on-surface-variant: #c9c4d8;
+  --md-sys-color-outline: #938ea1;
+  --md-sys-color-outline-variant: #484555;
+  --md-sys-color-inverse-surface: #e6e0ee;
+  --md-sys-color-inverse-on-surface: #312f39;
+  --md-sys-color-primary: #cabeff;
+  --md-sys-color-primary-dim: #947dff;
+  --md-sys-color-on-primary: #31009a;
+  --md-sys-color-primary-container: #947dff;
+  --md-sys-color-on-primary-container: #0b0035;
+  --md-sys-color-primary-fixed: #e6deff;
+  --md-sys-color-primary-fixed-dim: #cabeff;
+  --md-sys-color-on-primary-fixed: #1c0062;
+  --md-sys-color-on-primary-fixed-variant: #4816cb;
+  --md-sys-color-inverse-primary: #603ce2;
+  --md-sys-color-secondary: #cabeff;
+  --md-sys-color-secondary-dim: #bcaefe;
+  --md-sys-color-on-secondary: #32246b;
+  --md-sys-color-secondary-container: #483c83;
+  --md-sys-color-on-secondary-container: #b9abfa;
+  --md-sys-color-secondary-fixed: #e6deff;
+  --md-sys-color-secondary-fixed-dim: #cabeff;
+  --md-sys-color-on-secondary-fixed: #1c0a55;
+  --md-sys-color-on-secondary-fixed-variant: #483c83;
+  --md-sys-color-tertiary: #fdb2c6;
+  --md-sys-color-tertiary-dim: #f7acc1;
+  --md-sys-color-on-tertiary: #521f31;
+  --md-sys-color-tertiary-container: #c17d91;
+  --md-sys-color-on-tertiary-container: #1f000b;
+  --md-sys-color-tertiary-fixed: #ffd9e2;
+  --md-sys-color-tertiary-fixed-dim: #fdb2c6;
+  --md-sys-color-on-tertiary-fixed: #370a1c;
+  --md-sys-color-on-tertiary-fixed-variant: #6c3547;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-error-dim: #ff554a;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+}
+
 /* The Mirrored Realms (Mirrored Pages: brushed silver on slate glass) – seed #9fb0c6, tertiary #b39af0 */
 .mirrorgate-page {
   --md-sys-color-background: #131315;

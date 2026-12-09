@@ -16,6 +16,7 @@ const ROUTE_ALIASES = new Map([
     ['/LunaEcho/Terms', 'pages/lunaecho-terms.html'],
     ['/Mirrored_Realms', 'pages/mirrorgate.html'],
     ['/Voidline', 'pages/voidline.html'],
+    ['/Bigify', 'pages/bigify.html'],
     ['/Impressum', 'pages/impressum.html']
 ]);
 const ROUTE_REDIRECTS = new Map([

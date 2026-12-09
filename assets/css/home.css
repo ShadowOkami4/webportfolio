@@ -386,8 +386,11 @@
 .status-voidline { --dot: var(--accent-voidline); --dot-shape: var(--shape-sunny); }
 .status-luna { --dot: var(--accent-luna); --dot-shape: var(--shape-cookie9); }
 .status-realms { --dot: var(--accent-realms); --dot-shape: var(--shape-gem); }
+.status-bigify { --dot: #9a82ff; --dot-shape: var(--shape-cookie4); --tag: #c9bcff; }
 /* The empty slot: a faint shape and a gold WAIT, like the boot screen's "Game WAIT". */
 .status-next { --dot: color-mix(in srgb, var(--md-sys-color-primary) 34%, transparent); --dot-shape: var(--shape-clover); --tag: var(--accent-realms); background: transparent; border-color: var(--line); border-style: dashed; }
+/* Five pills: the four projects fill a row, the empty slot runs underneath as a slim dashed bar. */
+.status-next { grid-column: 1 / -1; min-height: 52px; }
 
 /* ─── Project cards ───
    A tonal container with the art on one side and the text on the other; every second card
@@ -598,6 +601,46 @@
 .luna-media { background: #0a081d; }
 .luna-media::after { display: none; }
 .luna-media > .luna-card-preview { object-position: 100% 50%; }
+
+/* Bigify: a TV with the Now Playing screen, standing in the living-room glow (red, yellow
+   and the brand violet, like the app's artwork-coloured backdrop), with the logo on top. */
+.project-bigify { --project-accent: #c9bcff; --project-on-accent: #2a1a73; }
+.bigify-media { background: linear-gradient(160deg, #1b1726, #0d0b13 70%); }
+.bigify-media::after { background: linear-gradient(90deg, rgb(13 11 19 / .7), transparent 50%); }
+.bigify-card-art { position: absolute; inset: 0; overflow: hidden; }
+.bigify-card-art > * { position: absolute; }
+/* The glow: three blurred colour fields that breathe slowly. */
+.bigify-card-glow { inset: 0; }
+.bigify-card-glow i { position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; filter: blur(50px); opacity: .42; animation: bigify-breathe 9s ease-in-out infinite alternate; }
+.bigify-card-glow i:nth-child(1) { top: -20%; left: 30%; background: #e8503a; }
+.bigify-card-glow i:nth-child(2) { right: -18%; bottom: -30%; background: #f5c518; opacity: .26; animation-delay: -3s; }
+.bigify-card-glow i:nth-child(3) { bottom: -24%; left: 0; background: #7c5cff; animation-delay: -6s; }
+@keyframes bigify-breathe { to { scale: 1.15; translate: 4% -4%; } }
+/* The TV: a dark bezel with the screenshot, tilting up a little on hover. */
+.bigify-card-tv {
+    top: 60%;
+    left: 61%;
+    width: 62%;
+    padding: 6px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #24212e, #121019);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 30px 50px -20px rgb(0 0 0 / .8), 0 0 60px -20px rgb(124 92 255 / .8);
+    translate: -50% -50%;
+    rotate: 3deg;
+    transition: translate var(--spring-slow-duration) var(--spring-slow), rotate var(--spring-slow-duration) var(--spring-slow);
+}
+.bigify-card-tv img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.project:hover .bigify-card-tv { translate: -50% -53%; rotate: 1deg; }
+.bigify-card-lockup { z-index: 2; top: 26px; left: 26px; display: flex; align-items: center; gap: 14px; }
+.bigify-card-lockup img { width: 58px; height: 58px; filter: drop-shadow(0 6px 16px rgb(124 92 255 / .55)); transition: rotate var(--spring-default-duration) var(--spring-default); }
+.project:hover .bigify-card-lockup img { rotate: -10deg; }
+.bigify-card-lockup > span { display: grid; }
+.bigify-card-lockup small { color: #c9bcff; font-size: .72rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+/* The name in Bigify's own voice: full width and extra bold, not the condensed cut. */
+.bigify-card-lockup strong { color: #f3eeff; font-size: clamp(1.8rem, 3vw, 2.6rem); font-stretch: 100%; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.project-bigify .project-open { color: #2a1a73; background: #c9bcff; box-shadow: 0 8px 24px -8px rgb(124 92 255 / .7); }
+.project-bigify .project-number { background: linear-gradient(150deg, #e9e1ff, #c9bcff 45%, #7c5cff); }
+@media (prefers-reduced-motion: reduce) { .bigify-card-glow i { animation: none; } }
 /* The Mirrored Realms: a standing mirror in brushed silver under a night
    sky, with shards drifting past that still reflect pieces of the vault. */
 .mirrorgate-media {
@@ -1074,6 +1117,7 @@
     .project-open { right: 12px; bottom: 12px; }
     .project-media.voidline-media { min-height: 300px; }
     .luna-media .project-status { top: auto; bottom: 10px; } /* top right would cover the cat */
+    .bigify-media .project-status { top: auto; right: auto; bottom: 18px; left: 18px; } /* top right would run into the tagline */
     .void-card-lockup { top: 16px; left: 16px; gap: 10px; }
     .void-card-lockup img { width: 42px; height: 42px; }
     .void-card-lockup small, .void-card-styles { display: none; }

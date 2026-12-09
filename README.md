@@ -15,6 +15,7 @@ Open `http://127.0.0.1:8080`. The server binds to the local machine only and ser
 The local and production servers expose the same clean public routes:
 
 - `/Voidline`
+- `/Bigify`
 - `/LunaEcho`
 - `/LunaEcho/Terms`
 - `/LunaEcho/Privacy`
@@ -72,14 +73,14 @@ ssh -t okami@87.106.48.87 "cd ~/webportfolio && git pull --ff-only && sudo bash 
 
 - There is no upload endpoint, password endpoint, API server, or writable public directory.
 - The public web root contains only the homepage, project pages, and browser assets.
-- The only external embed is the privacy-enhanced YouTube video on the Voidline page, explicitly allowed by the CSP. Ko-fi is linked without loading a third-party widget.
+- The only external embed is the privacy-enhanced YouTube player on the Voidline page (one player; its playlist swaps the video), explicitly allowed by the CSP. Ko-fi is linked without loading a third-party widget.
 - nginx accepts only `GET` and `HEAD`, uses TLS 1.2 or newer, and sends CSP, HSTS, framing, MIME-sniffing, referrer, permissions, and cross-origin headers.
 - The local Node server is for previewing only; nginx is the production server.
 
 ## Project Structure
 
 - `index.html` contains the portfolio homepage.
-- `pages/` contains the Voidline, LunaEcho, and The Mirrored Realms project pages.
+- `pages/` contains the Voidline, LunaEcho, The Mirrored Realms and Bigify project pages.
 - `assets/` contains styles, scripts, and images.
 - `server.js` is the dependency-free local preview server.
 - `nginx.conf` is the hardened production HTTPS template.
@@ -89,7 +90,7 @@ ssh -t okami@87.106.48.87 "cd ~/webportfolio && git pull --ff-only && sudo bash 
 
 The site follows Material 3 Expressive. Each page loads a small stack of stylesheets from `assets/css/`:
 
-- `tokens.css` holds the generated M3 colour roles (`--md-sys-color-*`), one dark scheme per area: home, Voidline, LunaEcho, and The Mirrored Realms.
+- `tokens.css` holds the generated M3 colour roles (`--md-sys-color-*`), one dark scheme per area: home, Voidline, LunaEcho, The Mirrored Realms and Bigify.
 - `shapes.css` holds the generated M3 Expressive shape library as `clip-path` polygons (`--shape-cookie9`, `--shape-clover`, …). Every shape has the same number of points, so shapes can morph into each other.
 - `base.css` holds the shared foundation: fonts, shape and motion tokens, header, buttons, chips, footer, and the language switch.
 - `home.css` contains the homepage styles, and `projects.css` covers the project pages, legal documents, and the 404 page.

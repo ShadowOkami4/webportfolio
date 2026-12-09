@@ -156,30 +156,59 @@
 /* ─── Closing call to action: a sky of shapes on the void ───────────────── */
 .voidline-page .detail-cta { background: radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--vl-violet) 34%, transparent), transparent 60%), radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--vl-teal) 14%, transparent), transparent 60%), var(--md-sys-color-surface-container-low); }
 
-/* ─── Where it started: the video in a Voidline window ──────────────────── */
+/* ─── Showcase: the video in a Voidline window, the playlist beside it ──── */
 
-/* The way from 0.3.0dev to 0.4.0: two stops on one line. The old version is an
-   outlined lilac cookie, the current one a filled teal sunny. */
-.vl-versions { position: relative; display: grid; margin: 0 0 30px; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; list-style: none; }
-.vl-versions::before { position: absolute; top: 13px; right: 50%; left: 28px; height: 2px; content: ""; background: linear-gradient(90deg, var(--vl-lilac), var(--vl-teal)); opacity: .55; }
-.vl-versions li { position: relative; display: grid; padding-top: 40px; gap: 2px; }
-.vl-versions li::before { position: absolute; top: 0; left: 0; width: 28px; aspect-ratio: 1; content: ""; background: radial-gradient(closest-side, var(--vl-void) 0 62%, var(--vl-lilac) 66%); clip-path: var(--shape-cookie9); }
-.vl-versions li.is-now::before { background: var(--vl-teal); clip-path: var(--shape-sunny); animation: spin 24s linear infinite; }
-.vl-versions b { color: var(--vl-lilac); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .95rem; }
-.vl-versions .is-now b { color: var(--vl-teal); }
-.vl-versions span { color: var(--muted); font-size: .88rem; }
+/* Heading on the left, the short intro on the right. */
+.vl-showcase-head { display: grid; margin-bottom: 44px; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; gap: 32px; }
+.vl-showcase-head h2 { margin: 22px 0 0; font-size: clamp(3rem, 6vw, 5.6rem); line-height: .9; text-transform: uppercase; }
+.vl-showcase-head h2 em { color: var(--vl-teal); font-style: normal; }
+.vl-showcase-head p { margin: 0; color: var(--muted); }
+.vl-showcase-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); align-items: start; gap: 28px; }
+
+/* The playlist: one entry per showcase, newest first. The playing entry is lit in
+   teal with a spinning sunny; the others carry a small lilac cookie. */
+.vl-playlist { display: grid; padding: 18px; gap: 14px; border-radius: var(--shape-xl); background: color-mix(in srgb, var(--vl-violet) 7%, var(--md-sys-color-surface-container-low)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-lilac) 14%, transparent); }
+.vl-playlist-label { margin: 4px 6px 0; color: var(--vl-lilac); font-size: .74rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.vl-playlist ol { display: grid; margin: 0; padding: 0; gap: 6px; list-style: none; }
+.vl-playlist button {
+    display: grid;
+    width: 100%;
+    padding: 12px 14px;
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    border: 0;
+    border-radius: var(--shape-lg);
+    color: var(--ink);
+    background: transparent;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--effects-duration, .2s) var(--effects, ease), border-radius var(--spring-default-duration, .5s) var(--spring-default, ease);
+}
+.vl-playlist button:hover { background: color-mix(in srgb, var(--vl-lilac) 8%, transparent); }
+.vl-playlist button:focus-visible { outline: 2px solid var(--vl-teal); outline-offset: 2px; }
+.vl-playlist button[aria-pressed="true"] { border-radius: var(--shape-xl); background: color-mix(in srgb, var(--vl-teal) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-teal) 40%, transparent); }
+.vl-playlist button i { width: 22px; aspect-ratio: 1; justify-self: center; background: radial-gradient(closest-side, var(--vl-void) 0 58%, var(--vl-lilac) 63%); clip-path: var(--shape-cookie9); }
+.vl-playlist button[aria-pressed="true"] i { width: 26px; background: var(--vl-teal); clip-path: var(--shape-sunny); animation: spin 24s linear infinite; }
+.vl-playlist button span { display: grid; min-width: 0; gap: 1px; }
+.vl-playlist b { color: var(--vl-lilac); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; font-weight: 600; }
+.vl-playlist button[aria-pressed="true"] b { color: var(--vl-teal); }
+.vl-playlist strong { font-size: .98rem; line-height: 1.25; }
+.vl-playlist small { color: var(--muted); font-size: .8rem; }
+.vl-playlist .button { justify-self: start; }
 
 /* The figure holds the decorations (eclipse ring, gold shape) behind the window;
    the window itself is a shell-style frame with a title bar around the video. */
 .vl-player { position: relative; z-index: 0; margin: 0; }
 .vl-player-window { position: relative; padding: 8px; border-radius: var(--shape-xxl); background: color-mix(in srgb, var(--vl-violet) 10%, var(--md-sys-color-surface-container)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-lilac) 18%, transparent), 0 40px 90px -40px color-mix(in srgb, var(--vl-violet) 60%, transparent); }
 .vl-player::before {
-    /* the eclipse ring, peeking out behind the window's top-right corner */
+    /* the eclipse ring, peeking out behind the window's left edge (the playlist sits on the right) */
     position: absolute;
     z-index: -1;
-    top: -70px;
-    right: -60px;
-    width: 220px;
+    top: 26%;
+    left: -84px;
+    width: 180px;
     aspect-ratio: 1;
     content: "";
     background: radial-gradient(closest-side, var(--vl-void) 0 90%, var(--vl-teal) 92% 97%, transparent 98.5%);
@@ -190,8 +219,8 @@
     /* a gold cookie, like the floating shapes of the "Drift" wallpaper */
     position: absolute;
     z-index: -1;
-    bottom: -26px;
-    left: -26px;
+    bottom: -28px;
+    left: 18%;
     width: 64px;
     aspect-ratio: 1;
     content: "";
@@ -212,14 +241,17 @@
 @media (max-width: 920px) {
     .voidline-wordmark { margin-top: 0; }
     /* Narrow screens: the ring would push past the edge, so it shrinks and moves in. */
-    .vl-player::before { top: -40px; right: -10px; width: 130px; }
-    .vl-player::after { left: -6px; width: 44px; }
+    .vl-player::before { top: -30px; left: -20px; width: 110px; }
+    .vl-player::after { left: auto; right: 10px; width: 44px; }
+    /* The playlist moves under the video. */
+    .vl-showcase-head,
+    .vl-showcase-layout { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .voidline-sky i,
     .voidline-hero-shot.is-laptop::before,
-    .vl-versions li.is-now::before,
+    .vl-playlist button[aria-pressed="true"] i,
     .vl-player::before,
     .vl-player::after { animation: none; }
 }

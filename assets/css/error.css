@@ -191,7 +191,8 @@
 .error-routes-heading p { margin: 0; color: var(--muted); font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; }
 
 /* Four route cards. Each has its own colour (--route) for the cookie icon and arrow. */
-.error-route-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+/* Home and the four projects in one row. */
+.error-route-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .error-route {
     --route: var(--md-sys-color-primary);
     display: grid;
@@ -211,6 +212,7 @@
 .route-voidline { --route: #5dd8e2; }
 .route-luna { --route: #ff85d2; }
 .route-realms { --route: #e8c173; }
+.route-bigify { --route: #c9bcff; }
 /* Cookie icon with the route's number in it. */
 .error-route-icon {
     display: grid;
@@ -495,7 +497,9 @@
 
 /* ─── Responsive ────────────────────────────────────────────────────────────── */
 @media (max-width: 1120px) {
+    /* Two columns: Home runs across the top, the four projects sit in pairs below. */
     .error-route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .error-route-grid > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 920px) {
     .error-stage { min-height: 0; grid-template-columns: 1fr; }

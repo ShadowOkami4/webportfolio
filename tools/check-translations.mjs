@@ -4,7 +4,7 @@
 //   node tools/check-translations.mjs [--write]
 import { readFileSync, writeFileSync } from "node:fs";
 
-const PAGES = ["index.html", "404.html", "403.html", "500.html", "503.html", "pages/voidline.html", "pages/lunaecho.html", "pages/lunaecho-terms.html", "pages/lunaecho-privacy.html", "pages/mirrorgate.html", "pages/mirrorgate-terms.html", "pages/impressum.html"];
+const PAGES = ["index.html", "404.html", "403.html", "500.html", "503.html", "pages/voidline.html", "pages/bigify.html", "pages/lunaecho.html", "pages/lunaecho-terms.html", "pages/lunaecho-privacy.html", "pages/mirrorgate.html", "pages/mirrorgate-terms.html", "pages/impressum.html"];
 // Keys looked up from JavaScript rather than from page text.
 const USED_IN_CODE = ["Copy", "Copied", "Select text"];
 const DICTIONARY = new URL("../assets/js/translations.js", import.meta.url);
@@ -26,7 +26,8 @@ for (const page of PAGES) {
         if (text) used.add(text);
     }
     // Translated attributes and the document title.
-    for (const [, value] of html.matchAll(/\s(?:aria-label|alt|title|content)="([^"]*)"/g)) used.add(decode(value).trim());
+    // data-label and data-alt are read by page scripts (voidline-showcase.js, bigify.js), which translate them.
+    for (const [, value] of html.matchAll(/\s(?:aria-label|alt|title|content|data-label|data-alt)="([^"]*)"/g)) used.add(decode(value).trim());
 }
 
 const source = readFileSync(DICTIONARY, "utf8");

@@ -1,0 +1,256 @@
+/* Bigify page layer: the living-room look of the app on top of the shared site design.
+   Loaded only by pages/bigify.html, after projects.css. Colours come from the
+   `.bigify-page` scheme in tokens.css (the app's brand seed #7c5cff, electric violet);
+   the extra colours below are the face-button colours and the "album art" glow.
+   What stays Okami: the header, the footer, the section labels and the M3 shapes.
+   What is Bigify's own: wide rounded headings instead of the condensed cut, the TV,
+   the thick white focus ring of a 10-foot UI and the wavy progress line. */
+
+.bigify-page {
+    --bf-violet: #7c5cff;
+    --bf-lilac: #c9bcff;
+    --bf-pale: #e9e1ff;
+    --bf-deep: #2a1a73;
+    /* The sample album art's colours, used for the drifting glow. */
+    --bf-red: #e8503a;
+    --bf-yellow: #f5c518;
+    --bf-blue: #1e3a6e;
+    /* Face buttons: four calm colours, none of them a console maker's own scheme. */
+    --bf-a: #8fe3b0;
+    --bf-b: #ff9db0;
+    --bf-x: #9fc2ff;
+    --bf-y: #ffd98a;
+}
+/* Inside the page, headings use Roboto Flex at full width and extra weight: the app's
+   round, friendly display voice. Header and footer keep the condensed Okami cut. */
+.bigify-page main { --display-stretch: 100%; --display-weight: 800; }
+.bigify-page main :is(h1, h2) { letter-spacing: -.025em; }
+
+.bf-icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* The 10-foot focus ring: a thick white ring with a gap, the way Bigify marks focus on a TV.
+   Used for hover and keyboard focus on every button and link on this page. */
+.bigify-page main :is(.button, .bf-rail button, .detail-breadcrumb):is(:hover, :focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+.bigify-page .button { transition: transform var(--spring-fast-duration) var(--spring-fast), outline-offset var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects); }
+.bigify-page .button:hover { transform: scale(1.04); }
+/* The filled button is the app's pale-violet pill with dark violet text. */
+.bigify-page main .button:not(.button-ghost) { color: var(--bf-deep); background: var(--bf-lilac); }
+.bigify-page main .button:not(.button-ghost):hover { background: var(--bf-pale); }
+
+/* ─── Living-room glow ───────────────────────────────────────────────────── */
+
+/* Three blurred colour fields behind everything. They drift slowly and shift hue,
+   like Bigify's backdrop taking its colours from the current album art. */
+.bf-ambient { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.bf-ambient i { position: absolute; width: 60vmax; aspect-ratio: 1; border-radius: 50%; filter: blur(90px); opacity: .22; animation: bf-drift 38s ease-in-out infinite alternate; }
+.bf-ambient i:nth-child(1) { top: -25vmax; left: -15vmax; background: var(--bf-red); }
+.bf-ambient i:nth-child(2) { right: -20vmax; bottom: -30vmax; background: var(--bf-yellow); opacity: .14; animation-delay: -12s; }
+.bf-ambient i:nth-child(3) { top: 20%; left: 35%; width: 45vmax; background: var(--bf-violet); animation-delay: -24s; }
+@keyframes bf-drift {
+    0% { translate: 0 0; filter: blur(90px) hue-rotate(0deg); }
+    50% { translate: 6vmax 4vmax; filter: blur(90px) hue-rotate(40deg); }
+    100% { translate: -4vmax 8vmax; filter: blur(90px) hue-rotate(-30deg); }
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+
+.bf-hero {
+    position: relative;
+    display: grid;
+    width: var(--page);
+    margin: 0 auto;
+    padding: 56px 0 72px;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(36px, 5vw, 72px);
+}
+.bf-hero-copy { min-width: 0; }
+
+/* "Public beta · 0.1.5" in the shape of the app's "Playing on Bigify" chip. */
+.bf-chip { display: inline-flex; margin: 0 0 22px; padding: 8px 16px 8px 12px; align-items: center; gap: 10px; border-radius: var(--shape-full); color: var(--bf-pale); background: color-mix(in srgb, var(--bf-violet) 55%, transparent); font-size: .9rem; font-weight: 700; }
+/* The little equalizer: three bars bouncing at different speeds. */
+.bf-eq { display: inline-flex; height: 14px; align-items: flex-end; gap: 2px; }
+.bf-eq i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: bf-eq 1s ease-in-out infinite alternate; }
+.bf-eq i:nth-child(1) { animation-duration: .8s; }
+.bf-eq i:nth-child(2) { animation-duration: .55s; animation-delay: -.2s; }
+.bf-eq i:nth-child(3) { animation-duration: .7s; animation-delay: -.4s; }
+@keyframes bf-eq { from { scale: 1 .3; } to { scale: 1 1; } }
+
+/* Logo and name side by side. The logo keeps its own proportions (never squashed). */
+.bf-lockup { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); }
+.bf-lockup img { width: clamp(76px, 9vw, 118px); height: auto; aspect-ratio: 1; flex: none; filter: drop-shadow(0 18px 40px rgb(124 92 255 / .55)); }
+.bf-lockup h1 { margin: 0; font-size: clamp(4rem, 9vw, 8rem); line-height: .9; }
+.bf-lead { max-width: 34rem; margin: 26px 0 0; color: var(--ink-soft); font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+
+/* The beta notice: honest and friendly, in a soft tonal card. */
+.bf-beta { display: flex; max-width: 34rem; margin-top: 24px; padding: 16px 20px; align-items: center; gap: 16px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container); }
+.bf-beta p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+.bf-beta strong { color: var(--md-sys-color-on-surface); }
+.bf-beta-icon,
+.bf-feature-icon { display: grid; width: 48px; height: 48px; flex: none; place-items: center; color: var(--bf-deep); background: var(--bf-lilac); clip-path: var(--shape-cookie9); }
+.bf-beta-icon svg,
+.bf-feature-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bf-hero .detail-actions { margin-top: 30px; }
+
+/* The TV: a dark bezel around the screenshot, a soft glow and a small stand. */
+.bf-tv { position: relative; margin: 0; }
+.bf-tv-screen { position: relative; padding: 10px; border-radius: 26px; background: linear-gradient(180deg, #24212e, #121019); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), 0 50px 90px -40px rgb(124 92 255 / .7), 0 30px 60px -30px rgb(0 0 0 / .8); }
+.bf-tv-screen img { display: block; width: 100%; height: auto; border-radius: 16px; }
+/* The wavy progress line from the app, scrolling slowly under the TV like a playing track. */
+.bf-wave { display: block; width: 70%; height: 18px; margin: 22px auto 0; overflow: visible; }
+.bf-wave path { fill: none; stroke: var(--bf-lilac); stroke-width: 4; stroke-linecap: round; animation: bf-wave 3s linear infinite; }
+@keyframes bf-wave { from { translate: 0 0; } to { translate: -40px 0; } }
+.bf-tv figcaption { margin-top: 10px; color: var(--muted); font-size: .78rem; text-align: center; }
+
+/* Project facts: four tonal tiles under the hero, the first one in the brand violet. */
+.bf-facts { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.bf-facts > div { display: grid; padding: 20px 22px; gap: 6px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container); }
+.bf-facts > div:first-child { color: var(--bf-deep); background: var(--bf-lilac); }
+.bf-facts span { color: var(--muted); font-size: .74rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.bf-facts > div:first-child span { color: color-mix(in srgb, var(--bf-deep) 70%, transparent); }
+.bf-facts strong { font-size: 1.35rem; font-weight: 800; line-height: 1.1; }
+
+/* ─── Shared section look ───────────────────────────────────────────────── */
+
+.bf-section .detail-section-head h2 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1; }
+.bf-kicker { margin: 0; color: var(--md-sys-color-primary); font-size: .74rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ─── Screens: the app's nav rail beside a big screen ───────────────────── */
+
+.bf-gallery { display: grid; padding: 14px; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; border-radius: 36px; background: linear-gradient(180deg, #211e2b, #13111a); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07), 0 50px 100px -50px rgb(124 92 255 / .6); }
+/* The rail: icon over label, the selected entry gets the app's pill indicator. */
+.bf-rail { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.bf-rail button {
+    display: grid;
+    padding: 12px 6px;
+    justify-items: center;
+    gap: 6px;
+    border: 0;
+    border-radius: var(--shape-xl);
+    color: var(--ink-soft);
+    background: transparent;
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background var(--effects-duration) var(--effects), color var(--effects-duration) var(--effects), border-radius var(--spring-default-duration) var(--spring-default);
+}
+.bf-rail button svg { width: 52px; height: 30px; padding: 3px 14px; border-radius: var(--shape-full); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: background var(--effects-duration) var(--effects); }
+.bf-rail button:hover { color: var(--md-sys-color-on-surface); }
+.bf-rail button[aria-pressed="true"] { color: var(--md-sys-color-on-surface); }
+.bf-rail button[aria-pressed="true"] svg { color: var(--bf-deep); background: var(--bf-lilac); }
+.bf-gallery-screen { overflow: hidden; border-radius: 24px; background: #000; }
+.bf-gallery-screen img { display: block; width: 100%; height: auto; transition: opacity .18s ease; }
+.bf-gallery-screen img.is-swapping { opacity: 0; }
+
+/* ─── Features: three tonal cards ───────────────────────────────────────── */
+
+.bf-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bf-feature { padding: clamp(24px, 2.6vw, 32px); border-radius: 32px; background: var(--md-sys-color-surface-container-low); transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects); }
+.bf-feature:hover { border-radius: 48px; background: var(--md-sys-color-surface-container); }
+/* Each card's icon tile in another shape and colour, like album art changing the scheme. */
+.bf-feature:nth-child(2) .bf-feature-icon { background: var(--bf-y); clip-path: var(--shape-clover); }
+.bf-feature:nth-child(3) .bf-feature-icon { background: var(--bf-a); clip-path: var(--shape-sunny); }
+.bf-feature .bf-kicker { margin-top: 24px; }
+.bf-feature h3 { margin: 6px 0 18px; font-size: clamp(1.5rem, 2.1vw, 1.9rem); font-weight: 800; line-height: 1.08; }
+.bf-feature ul { display: grid; margin: 0; padding: 0; gap: 12px; list-style: none; }
+.bf-feature li { position: relative; padding-left: 20px; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
+.bf-feature li::before { position: absolute; top: .55em; left: 0; width: 8px; height: 8px; border-radius: 50%; content: ""; background: var(--bf-lilac); }
+.bf-feature li strong { color: var(--md-sys-color-on-surface); }
+
+/* ─── Controls: face buttons and the button map ─────────────────────────── */
+
+.bf-controls { display: grid; grid-template-columns: minmax(220px, .5fr) minmax(0, 1.5fr); align-items: center; gap: clamp(28px, 4vw, 56px); }
+/* The four face buttons as a diamond on a soft cookie, each one pressable on hover. */
+.bf-pad { position: relative; display: grid; width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; }
+.bf-pad::before { position: absolute; inset: 0; z-index: -1; content: ""; background: var(--md-sys-color-surface-container); clip-path: var(--shape-cookie12); animation: spin 80s linear infinite; }
+.bf-pad span { display: grid; width: 74%; aspect-ratio: 1; place-items: center; border-radius: 50%; color: #16121f; font-size: 1.5rem; font-weight: 900; box-shadow: inset 0 -5px 0 rgb(0 0 0 / .18), 0 10px 22px -10px rgb(0 0 0 / .7); transition: translate var(--spring-fast-duration) var(--spring-fast), box-shadow var(--spring-fast-duration) var(--spring-fast); }
+.bf-pad span:hover { translate: 0 3px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .18), 0 4px 10px -6px rgb(0 0 0 / .7); }
+.bf-pad-y { grid-area: 1 / 2; background: var(--bf-y); }
+.bf-pad-x { grid-area: 2 / 1; background: var(--bf-x); }
+.bf-pad-b { grid-area: 2 / 3; background: var(--bf-b); }
+.bf-pad-a { grid-area: 3 / 2; background: var(--bf-a); }
+
+/* The map: rows of controller buttons, the action, and the keyboard keys. */
+.bf-map { display: grid; overflow: hidden; border-radius: 28px; background: var(--md-sys-color-surface-container-low); }
+.bf-map-row { display: grid; padding: 14px 22px; grid-template-columns: minmax(130px, .8fr) minmax(0, 1.2fr) minmax(150px, 1fr); align-items: center; gap: 16px; border-top: 1px solid rgb(255 255 255 / .05); }
+.bf-map-row > span:nth-child(2) { color: var(--md-sys-color-on-surface); font-weight: 600; }
+.bf-map-row > span:not(:nth-child(2)) { display: flex; flex-wrap: wrap; gap: 6px; }
+.bf-map-head { border-top: 0; color: var(--muted); background: var(--md-sys-color-surface-container); font-size: .74rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.bf-map-head > span:nth-child(2) { color: var(--muted); font-weight: 650; }
+.bf-map kbd { display: inline-grid; min-width: 34px; height: 30px; padding: 0 9px; place-items: center; border-radius: var(--shape-full); color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container-highest); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25); font: 700 .78rem/1 var(--font); }
+.bf-map kbd:is(.bf-key-a, .bf-key-b, .bf-key-x, .bf-key-y) { width: 30px; min-width: 0; padding: 0; color: #16121f; }
+.bf-map .bf-key-a { background: var(--bf-a); }
+.bf-map .bf-key-b { background: var(--bf-b); }
+.bf-map .bf-key-x { background: var(--bf-x); }
+.bf-map .bf-key-y { background: var(--bf-y); }
+
+/* ─── Install ────────────────────────────────────────────────────────────── */
+
+.bf-install { display: grid; grid-template-columns: minmax(240px, .38fr) minmax(0, 1fr); align-items: start; gap: 18px; }
+.bf-needs { position: sticky; top: 110px; display: grid; padding: 28px; justify-items: start; gap: 10px; border-radius: 32px; color: var(--bf-deep); background: var(--bf-lilac); }
+.bf-needs .bf-kicker { color: color-mix(in srgb, var(--bf-deep) 70%, transparent); }
+.bf-needs h3 { margin: 0; font-size: 2rem; font-weight: 800; }
+.bf-needs ul { display: grid; margin: 4px 0 12px; padding: 0; gap: 8px; list-style: none; font-weight: 600; }
+.bf-needs li { position: relative; padding-left: 22px; }
+.bf-needs li::before { position: absolute; top: .35em; left: 0; width: 12px; height: 12px; content: ""; background: var(--bf-deep); clip-path: var(--shape-cookie4); }
+.bigify-page .bf-needs .button-ghost { color: var(--bf-pale); background: var(--bf-deep); }
+.bigify-page .bf-needs .button-ghost:hover { outline-color: var(--bf-deep); }
+.bf-steps { display: grid; gap: 12px; }
+.bigify-page .install-step { border-radius: 28px; }
+.bigify-page .install-step h3 { font-weight: 800; }
+.bigify-page .install-step p { margin: 0 0 16px; color: var(--ink-soft); }
+.bigify-page .install-step p:last-child { margin-bottom: 0; }
+.bigify-page .install-step code:not(.code-box code) { padding: 2px 8px; border-radius: var(--shape-sm); color: var(--bf-lilac); background: var(--md-sys-color-surface-container-highest); font-size: .85em; }
+
+/* ─── Good to know ───────────────────────────────────────────────────────── */
+
+.bf-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.bf-note { padding: 28px; border-radius: 32px; background: var(--md-sys-color-surface-container-low); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .04); }
+.bf-note h3 { margin: 22px 0 8px; font-size: 1.5rem; font-weight: 800; }
+.bf-note p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+.bf-note:nth-child(2) .bf-feature-icon { background: var(--bf-x); clip-path: var(--shape-cookie6); }
+.bf-note:nth-child(3) .bf-feature-icon { background: var(--bf-b); clip-path: var(--shape-clover); }
+
+/* Closing banner: the brand violet with the play-screen glyph's colours. */
+.bigify-page .bf-cta { background: radial-gradient(70% 120% at 100% 100%, rgb(124 92 255 / .45), transparent 60%), radial-gradient(50% 80% at 0% 0%, rgb(232 80 58 / .16), transparent 60%), var(--md-sys-color-surface-container); }
+.bigify-page .bf-cta::after { background: rgb(201 188 255 / .14); clip-path: var(--shape-sunny); }
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 1120px) {
+    .bf-features,
+    .bf-notes { grid-template-columns: 1fr; max-width: 680px; }
+    .bf-controls { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 920px) {
+    .bf-hero { padding-top: 36px; grid-template-columns: 1fr; }
+    .bf-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bf-install { grid-template-columns: 1fr; }
+    .bf-needs { position: static; }
+    /* The rail turns into a row of tabs above the screen. */
+    .bf-gallery { grid-template-columns: 1fr; }
+    .bf-rail { flex-direction: row; overflow-x: auto; justify-content: flex-start; }
+    .bf-rail button { min-width: 76px; }
+}
+
+@media (max-width: 680px) {
+    .bf-lockup h1 { font-size: clamp(3.2rem, 15vw, 4.4rem); }
+    .bf-gallery { padding: 8px; border-radius: 24px; }
+    .bf-gallery-screen { border-radius: 16px; }
+    .bf-map-row { padding: 14px 16px; grid-template-columns: 1fr; gap: 8px; }
+    .bf-map-head { display: none; }
+    .bf-pad { width: min(100%, 220px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-ambient i,
+    .bf-eq i,
+    .bf-wave path,
+    .bf-pad::before { animation: none !important; }
+    .bigify-page .button:hover { transform: none; }
+}

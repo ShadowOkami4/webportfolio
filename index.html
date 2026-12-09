@@ -24,11 +24,11 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=1">
     <link rel="icon" type="image/png" href="assets/images/okami-logo-v4.png?v=2">
     <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/tokens.css?v=3">
+    <link rel="stylesheet" href="assets/css/tokens.css?v=4">
     <link rel="stylesheet" href="assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="assets/css/base.css?v=9">
     <!-- home.css: the homepage in the stream kit's 2026/27 look. Bump ?v= after every change. -->
-    <link rel="stylesheet" href="assets/css/home.css?v=24">
+    <link rel="stylesheet" href="assets/css/home.css?v=25">
     <link rel="stylesheet" href="assets/css/motion.css?v=9">
     <script src="assets/js/head.js?v=2"></script>
 </head>
@@ -80,7 +80,7 @@
                     <p class="eyebrow">Okami · hobby developer · Germany</p>
                     <!-- Line 1 is light ink, the <span> is the lilac second line, like "Starting soon. / Pull up a chair." -->
                     <h1 id="hero-title">Half finished,<br><span>fully loved.</span></h1>
-                    <p class="hero-lead">Experiments that grew into real projects: a Linux desktop, a Discord bot and a whole D&amp;D world.</p>
+                    <p class="hero-lead">Experiments that grew into real projects: a Linux desktop, a TV music player, a Discord bot and a whole D&amp;D world.</p>
                     <div class="hero-actions">
                         <a class="round-link" href="#work">
                             <span>See what I’m building</span>
@@ -216,6 +216,9 @@
                 <a class="status-pill status-realms" href="/Mirrored_Realms">
                     <i aria-hidden="true"></i><strong>The Mirrored Realms</strong><span data-no-translate>5.5e</span><b data-no-translate>OK</b>
                 </a>
+                <a class="status-pill status-bigify" href="/Bigify">
+                    <i aria-hidden="true"></i><strong data-no-translate>Bigify</strong><span data-no-translate>0.1.5</span><b data-no-translate>BETA</b>
+                </a>
                 <a class="status-pill status-next" href="#contact">
                     <i aria-hidden="true"></i><strong>Your idea?</strong><span data-no-translate>—</span><b data-no-translate>WAIT</b>
                 </a>
@@ -284,6 +287,31 @@
                     <p>The Mirrored Realms is an open-source D&amp;D 5.5e setting disguised as an Obsidian vault, where broken time, royal lies, and watchful reflections all lead somewhere deeper.</p>
                     <p class="project-extra">Written for Game Masters, with statblocks for Atlas VTT and its own silver theme, Mirrored Pages. Knock on the mirror when you get there.</p>
                     <div class="tag-list"><span>D&amp;D 5.5e</span><span>Obsidian</span><span>Atlas VTT</span><span>Worldbuilding</span></div>
+                </div>
+            </article>
+
+            <!-- Bigify: a TV with the Now Playing screen in the living-room glow, the logo and a beta chip. -->
+            <article class="project project-bigify reveal">
+                <a class="project-media bigify-media" href="/Bigify" aria-label="View the Bigify project">
+                    <div class="bigify-card-art" aria-hidden="true">
+                        <span class="bigify-card-glow"><i></i><i></i><i></i></span>
+                        <span class="bigify-card-lockup">
+                            <img src="assets/images/bigify-logo.svg" alt="" width="64" height="64">
+                            <span><small>Spotify Connect for the TV</small><strong>Bigify</strong></span>
+                        </span>
+                        <span class="bigify-card-tv"><img src="assets/images/bigify-now-playing.webp" alt="" width="1920" height="1080" loading="lazy"></span>
+                    </div>
+                    <span class="project-status">0.1.5 · public beta</span>
+                    <span class="project-open">Take a look <b aria-hidden="true">↗</b></span>
+                </a>
+                <div class="project-info">
+                    <div class="project-head">
+                        <span class="project-number" aria-hidden="true">04</span>
+                        <p class="project-type">Linux app / 10-foot Spotify player</p>
+                    </div>
+                    <h3>Bigify</h3>
+                    <p>A Spotify Connect player for the living room: big type, big artwork and a controller instead of a mouse. Made for Linux TVs, Steam Machines and the Steam Deck. Still in beta.</p>
+                    <div class="tag-list"><span>Rust</span><span>Qt Quick</span><span>Steam Deck</span><span>Open source</span></div>
                 </div>
             </article>
         </section>
@@ -411,6 +439,7 @@
                     <a href="/Voidline" data-no-translate>Voidline</a>
                     <a href="/LunaEcho" data-no-translate>LunaEcho</a>
                     <a href="/Mirrored_Realms">The Mirrored Realms</a>
+                    <a href="/Bigify" data-no-translate>Bigify</a>
                 </div>
                 <div class="footer-column">
                     <p class="footer-column-label">Elsewhere</p>
@@ -450,7 +479,7 @@
     </footer>
 
     <!-- translations.js: German text for every English string. New homepage strings sit in its `home` block. -->
-    <script src="assets/js/translations.js?v=62"></script>
+    <script src="assets/js/translations.js?v=63"></script>
     <script src="assets/js/script.js?v=13"></script>
     <script src="assets/js/motion.js?v=5"></script>
 </body>

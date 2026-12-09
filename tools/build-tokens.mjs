@@ -16,6 +16,7 @@ const AREAS = [
   { selector: ":root", name: "Okami (home, 404)", seed: "#a568ff" },
   { selector: ".voidline-page", name: "Voidline", seed: "#8e6bff", tertiary: "#5ed3dc" },
   { selector: ".luna-page, .luna-legal-page", name: "LunaEcho", seed: "#ff85d2", tertiary: "#d29bff", neutral: "#2b2466" },
+  { selector: ".bigify-page", name: "Bigify (the app's brand seed: electric violet, never Spotify green)", seed: "#7c5cff", tertiary: "#ffb3c8" },
   { selector: ".mirrorgate-page", name: "The Mirrored Realms (Mirrored Pages: brushed silver on slate glass)", seed: "#9fb0c6", tertiary: "#b39af0" },
 ];
 

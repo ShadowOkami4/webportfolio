@@ -71,7 +71,7 @@ const v = (asset) => {
     return match[1];
 };
 // error.css is only used here, so its version is kept here.
-const ERROR_CSS_VERSION = 4;
+const ERROR_CSS_VERSION = 5;
 
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const GITHUB_ICON = '<svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3M15 21.5v-3.9c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.9 5.4 3.2 5.4 3.2a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.6c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2v3.9"/></svg>';
@@ -162,7 +162,7 @@ const page = (code, e) => `<!DOCTYPE html>
             </div>
         </section>
 
-        <!-- ═══ Known paths ═══ Home and the three projects, each in its own colour (error.css). -->
+        <!-- ═══ Known paths ═══ Home and the four projects, each in its own colour (error.css). -->
         <section class="error-routes" aria-labelledby="routes-title">
             <header class="error-routes-heading reveal">
                 <h2 id="routes-title">Pick another door.</h2>
@@ -189,6 +189,11 @@ const page = (code, e) => `<!DOCTYPE html>
                     <small>An open-source D&amp;D 5.5e world setting.</small>
                     <b>Open project <span aria-hidden="true">→</span></b>
                 </a>
+                <a class="error-route route-bigify reveal" href="/Bigify">
+                    <span class="error-route-icon" aria-hidden="true" data-no-translate>04</span><strong data-no-translate>Bigify</strong>
+                    <small>A Spotify Connect player for the TV.</small>
+                    <b>Open project <span aria-hidden="true">→</span></b>
+                </a>
             </div>
         </section>
     </main>
@@ -208,6 +213,7 @@ const page = (code, e) => `<!DOCTYPE html>
                     <a href="/Voidline" data-no-translate>Voidline</a>
                     <a href="/LunaEcho" data-no-translate>LunaEcho</a>
                     <a href="/Mirrored_Realms">The Mirrored Realms</a>
+                    <a href="/Bigify" data-no-translate>Bigify</a>
                 </div>
                 <div class="footer-column">
                     <p class="footer-column-label">Elsewhere</p>
