@@ -475,6 +475,8 @@
 /* Rates fall from pink to sky blue as the community grows. The tiers the
    calculator's member count reaches light up. */
 .le-rate-table { min-width: 0 !important; }
+.le-pricing-lead { max-width: 62ch; margin: 10px 0 0; color: var(--ink-soft); line-height: 1.6; }
+.le-example-table caption { padding: 0 0 10px; caption-side: bottom; color: var(--muted); font-size: .8rem; text-align: left; }
 .le-rate-table tbody tr { --tier: var(--ink-soft); }
 .le-rate-table tbody tr:nth-child(2) { --tier: var(--le-pink); }
 .le-rate-table tbody tr:nth-child(3) { --tier: var(--le-lavender); }
@@ -785,6 +787,7 @@
 .le-stage-top strong { color: var(--stage); }
 .le-stage-now { position: absolute; top: -36px; left: 50px; padding: 4px 10px; border-radius: var(--shape-full); color: #1a1238; background: var(--le-gradient); }
 .le-stage-now.le-stage-done { color: var(--stage); background: color-mix(in srgb, var(--stage) 14%, transparent); }
+.le-stage-now.le-stage-planned { color: var(--stage); background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stage) 45%, transparent); }
 .le-stage h3 { margin: 30px 0 10px; font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1; }
 .le-stage ul { margin: 0; padding-left: 0; list-style: none; }
 .le-stage li { position: relative; padding-left: 16px; color: var(--muted); font-size: .88rem; }
