@@ -129,6 +129,7 @@
         '0.4.0 · out now': '0.4.0 · jetzt verfügbar',
         'Linux desktop shell / Hyprland & Niri': 'Linux-Desktopshell / Hyprland & Niri',
         'Tabletop / open-source setting': 'Tabletop / Open-Source-Setting',
+        'Discord / version 1.0': 'Discord / Version 1.0',
         'Open-source world setting': 'Open-Source-Weltensetting',
         'Got a question?': 'Eine Frage?',
         'Or a weird idea?': 'Oder eine verrückte Idee?',
