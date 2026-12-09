@@ -8,7 +8,8 @@ const ROOT = __dirname;
 const REAL_ROOT = fs.realpathSync(ROOT);
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 8080);
-const NOT_FOUND_PAGE = path.join(ROOT, '404.html');
+// Error pages (built by tools/build-error-pages.mjs), shown like nginx does in production.
+const ERROR_PAGES = new Map([403, 404, 500, 503].map((code) => [code, path.join(ROOT, `${code}.html`)]));
 const ROUTE_ALIASES = new Map([
     ['/LunaEcho', 'pages/lunaecho.html'],
     ['/LunaEcho/Privacy', 'pages/lunaecho-privacy.html'],
@@ -128,10 +129,12 @@ function sendText(req, res, status, message, extraHeaders = {}) {
     res.end(req.method === 'HEAD' ? undefined : body);
 }
 
-async function sendNotFoundPage(req, res) {
+async function sendErrorPage(req, res, status) {
+    const page = ERROR_PAGES.get(status);
+    const fallback = { 403: 'Forbidden', 404: 'Not Found', 500: 'Internal Server Error', 503: 'Service Unavailable' }[status] || 'Error';
     try {
-        const body = await fs.promises.readFile(NOT_FOUND_PAGE);
-        res.writeHead(404, {
+        const body = await fs.promises.readFile(page);
+        res.writeHead(status, {
             ...SECURITY_HEADERS,
             'Cache-Control': 'no-store',
             'Content-Length': body.length,
@@ -139,7 +142,7 @@ async function sendNotFoundPage(req, res) {
         });
         res.end(req.method === 'HEAD' ? undefined : body);
     } catch {
-        sendText(req, res, 404, 'Not Found');
+        sendText(req, res, status, fallback);
     }
 }
 
@@ -161,6 +164,13 @@ async function handleRequest(req, res) {
         const normalizedPath = requestUrl.pathname.length > 1
             ? requestUrl.pathname.replace(/\/+$/, '')
             : requestUrl.pathname;
+        // Local preview only (nginx has no such address): /_errors/403, /_errors/500 … show an error page.
+        const previewMatch = normalizedPath.match(/^\/_errors\/(\d{3})$/);
+        if (previewMatch && ERROR_PAGES.has(Number(previewMatch[1]))) {
+            await sendErrorPage(req, res, Number(previewMatch[1]));
+            return;
+        }
+
         const redirectTarget = ROUTE_REDIRECTS.get(normalizedPath);
         if (redirectTarget) {
             sendText(req, res, 308, 'Permanent Redirect', { Location: redirectTarget });
@@ -169,8 +179,8 @@ async function handleRequest(req, res) {
 
         const file = await findPublicFile(requestUrl.pathname);
         if (file.status !== 200) {
-            if (file.status === 404) {
-                await sendNotFoundPage(req, res);
+            if (file.status === 404 || file.status === 403) {
+                await sendErrorPage(req, res, file.status);
                 return;
             }
             const message = file.status === 403 ? 'Forbidden' : file.status === 400 ? 'Bad Request' : 'Not Found';
@@ -197,7 +207,7 @@ async function handleRequest(req, res) {
         stream.pipe(res);
     } catch (error) {
         console.error('Request failed:', error.message);
-        if (!res.headersSent) sendText(req, res, 500, 'Internal Server Error');
+        if (!res.headersSent) await sendErrorPage(req, res, 500);
         else res.destroy();
     }
 }

@@ -124,11 +124,58 @@
     const header = document.querySelector('.site-header');
     let scrollFrame = 0;
 
+    // Scroll progress outline: a rounded rectangle traced around the top bar (styled in base.css).
+    // The stroke is one long dash; pathLength="100" lets the dash offset be a plain percentage.
+    // The rectangle is re-measured whenever the bar changes size (window width, mobile layout).
+    const svgNS = 'http://www.w3.org/2000/svg';
+    let progressOutline = null;
+    let progressRect = null;
+    if (header) {
+        progressOutline = document.createElementNS(svgNS, 'svg');
+        progressOutline.setAttribute('class', 'bar-progress is-empty');
+        progressOutline.setAttribute('aria-hidden', 'true');
+        const defs = document.createElementNS(svgNS, 'defs');
+        const gradient = document.createElementNS(svgNS, 'linearGradient');
+        gradient.id = 'bar-progress-gradient';
+        // The gradient runs left → right across the bar; its colours are set in base.css.
+        ['0', '0.55', '1'].forEach((offset) => {
+            const stop = document.createElementNS(svgNS, 'stop');
+            stop.setAttribute('offset', offset);
+            gradient.append(stop);
+        });
+        defs.append(gradient);
+        progressRect = document.createElementNS(svgNS, 'rect');
+        progressRect.setAttribute('pathLength', '100');
+        progressRect.setAttribute('stroke-dasharray', '100 100');
+        progressRect.setAttribute('stroke-dashoffset', '100');
+        progressOutline.append(defs, progressRect);
+        header.prepend(progressOutline);
+
+        const fitOutline = () => {
+            const { width, height } = header.getBoundingClientRect();
+            const inset = 1; // half the stroke width, so the line sits exactly on the bar's edge
+            const radius = Math.min(parseFloat(getComputedStyle(header).borderTopLeftRadius) || 0, height / 2);
+            progressRect.setAttribute('x', inset);
+            progressRect.setAttribute('y', inset);
+            progressRect.setAttribute('width', Math.max(0, width - inset * 2));
+            progressRect.setAttribute('height', Math.max(0, height - inset * 2));
+            progressRect.setAttribute('rx', Math.max(0, radius - inset));
+        };
+        fitOutline();
+        if ('ResizeObserver' in window) new ResizeObserver(fitOutline).observe(header);
+        else window.addEventListener('resize', fitOutline);
+    }
+
     const updateScrollState = () => {
         scrollFrame = 0;
         const scrollRange = Math.max(1, root.scrollHeight - window.innerHeight);
-        root.style.setProperty('--scroll-progress', String(Math.min(1, window.scrollY / scrollRange)));
+        const progress = Math.min(1, window.scrollY / scrollRange);
+        root.style.setProperty('--scroll-progress', String(progress));
         header?.classList.toggle('is-scrolled', window.scrollY > 40);
+        if (progressRect) {
+            progressRect.setAttribute('stroke-dashoffset', String(100 - progress * 100));
+            progressOutline.classList.toggle('is-empty', progress < 0.002);
+        }
     };
 
     window.addEventListener('scroll', () => {
@@ -168,6 +215,9 @@
         const stateOutput = clock.querySelector('[data-clock-state]');
         const noteOutput = clock.querySelector('[data-clock-note]');
         const pad = (hour) => `${String(hour).padStart(2, '0')}:00`;
+        // The dial's arc (home.css) is drawn from these two numbers.
+        clock.style.setProperty('--reply-from', String(from));
+        clock.style.setProperty('--reply-until', String(until));
         const berlinParts = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Europe/Berlin', hourCycle: 'h23',
             year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
@@ -180,6 +230,8 @@
             const available = part.hour >= from && part.hour < until;
 
             timeOutput.textContent = `${String(part.hour).padStart(2, '0')}:${String(part.minute).padStart(2, '0')}`;
+            // Dial hand: hours since midnight (fractional), one turn = 24 hours.
+            clock.style.setProperty('--clock-hour', String(part.hour + part.minute / 60));
             clock.classList.toggle('is-available', available);
 
             if (available) {
@@ -207,6 +259,11 @@
             window.setInterval(render, 60000);
         }, 60000 - (Date.now() % 60000) + 50);
         window.addEventListener('site-language-change', render);
+    });
+
+    // Error pages: show the address the visitor asked for in the terminal (textContent, so it is never run as HTML).
+    document.querySelectorAll('[data-error-path]').forEach((element) => {
+        element.textContent = decodeURI(window.location.pathname + window.location.search);
     });
 
     document.querySelectorAll('[data-year]').forEach((element) => {

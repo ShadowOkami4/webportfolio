@@ -1,0 +1,511 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   Error pages (404, 403, 500, 503)
+   ───────────────────────────────────────────────────────────────────────────────
+   All four pages are written by tools/build-error-pages.mjs from one template –
+   change texts there, then run `npm run build:errors`. This file only styles them.
+
+   The look borrows the stream's "technical difficulties" scenes: a status pill,
+   huge two-tone display type, a boot-screen terminal that shows the error code
+   and the address you tried, and the known paths as coloured route cards.
+
+   Each page picks its own accent with a body class:
+     .error-404 lilac (the site's primary) · .error-403 magenta
+     .error-500 gold · .error-503 cyan
+   Everything else comes from base.css and tokens.css.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Accent per error code ─────────────────────────────────────────────────── */
+.error-page {
+    --error-accent: var(--md-sys-color-primary);
+    --error-on-accent: #1d0f2c;            /* dark text on the accent (pills, code block) */
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+    min-height: 100svh;
+}
+.error-403 { --error-accent: #ff6fb5; }   /* magenta – "no access" */
+.error-500 { --error-accent: #e8c173; }   /* gold – "technical difficulties" */
+.error-503 { --error-accent: #5dd8e2; }   /* cyan – "be right back" */
+
+/* The top-bar progress outline follows the page's accent. */
+.error-page {
+    --bar-line-start: var(--error-accent);
+    --bar-line-end: var(--md-sys-color-primary);
+}
+
+.error-main { width: var(--page); margin: 0 auto; }
+
+/* ─── Stage: text left, terminal "monitor" right ─────────────────────────────── */
+.error-stage {
+    display: grid;
+    min-height: calc(100svh - 120px);
+    padding: clamp(48px, 7vw, 96px) 0 72px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, .8fr);
+    align-items: center;
+    gap: clamp(40px, 7vw, 104px);
+}
+.error-copy { position: relative; z-index: 2; min-width: 0; }
+
+/* Status pill: blinking dot + "ERROR 404 · NOT FOUND", like the stream's live pills. */
+.error-status {
+    display: inline-flex;
+    margin: 0;
+    padding: 8px 16px 8px 12px;
+    align-items: center;
+    gap: 10px;
+    border-radius: var(--shape-full);
+    color: var(--error-accent);
+    background: color-mix(in srgb, var(--error-accent) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--error-accent) 30%, transparent);
+    font-family: var(--mono);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+}
+.error-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 12px currentColor;
+    animation: error-blink 1.6s steps(2, jump-none) infinite;
+}
+
+/* Headline: huge condensed type, second line in the accent colour. */
+.error-copy h1 {
+    margin: 22px 0 26px;
+    font-size: clamp(3.4rem, 7.4vw, 7.2rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: .9;
+    letter-spacing: -.005em;
+    text-wrap: balance;
+}
+.error-copy h1 span { display: block; color: var(--error-accent); }
+.error-lead {
+    max-width: 600px;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.6;
+}
+.error-actions { display: flex; margin-top: 32px; flex-wrap: wrap; gap: 10px; }
+
+/* ─── Terminal monitor ──────────────────────────────────────────────────────── */
+/* A window like the stream's boot screen. The big code sits on a slowly turning
+   cookie shape; a scan line sweeps over it now and then. */
+.error-screen {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--shape-xl);
+    background: var(--md-sys-color-surface-container-lowest);
+    box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / .07),
+        0 30px 70px rgb(0 0 0 / .45);
+    transition: border-radius var(--spring-default-duration) var(--spring-default);
+}
+.error-screen:hover { border-radius: var(--shape-xxl); }
+
+/* Window bar: three dots and the prompt name. */
+.error-screen-bar {
+    display: flex;
+    padding: 14px 18px;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: .76rem;
+}
+.error-screen-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--md-sys-color-surface-container-highest); }
+.error-screen-bar i:first-child { background: var(--error-accent); }
+.error-screen-bar span { margin-left: 8px; }
+
+/* The big code with its cookie. */
+.error-code {
+    position: relative;
+    display: grid;
+    min-height: 260px;
+    place-items: center;
+    isolation: isolate;
+}
+.error-code::before {
+    position: absolute;
+    z-index: -1;
+    width: min(230px, 62%);
+    aspect-ratio: 1;
+    content: "";
+    background: linear-gradient(140deg, color-mix(in srgb, var(--error-accent) 70%, var(--md-sys-color-primary-container)), var(--md-sys-color-primary-container));
+    clip-path: var(--shape-cookie9);
+    opacity: .9;
+    animation: spin 48s linear infinite;
+}
+.error-code strong {
+    color: var(--ink);
+    font-size: clamp(6.5rem, 12vw, 10.5rem);
+    font-stretch: 30%;
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: .01em;
+    text-shadow: 0 10px 40px rgb(0 0 0 / .45);
+}
+/* Scan line: a thin bright bar that sweeps down the code every few seconds. */
+.error-code::after {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    content: "";
+    background: linear-gradient(90deg, transparent, var(--error-accent), transparent);
+    animation: error-scan 5.5s ease-in-out infinite;
+}
+
+/* Log lines under the code. The address line is filled in by script.js. */
+.error-log {
+    display: grid;
+    margin: 0;
+    padding: 18px 22px 22px;
+    gap: 6px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: .84rem;
+    line-height: 1.55;
+    list-style: none;
+}
+.error-log li { display: flex; min-width: 0; gap: 10px; color: var(--ink-soft); }
+.error-log b { flex: none; color: var(--muted); font-weight: 400; }
+.error-log code { overflow: hidden; min-width: 0; color: var(--ink); font: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.error-log .is-error { color: var(--error-accent); }
+.error-log .is-error b { color: var(--error-accent); }
+/* Blinking caret at the end of the last line. */
+.error-caret { display: inline-block; width: .6em; height: 1.1em; margin-left: 2px; vertical-align: -.2em; background: var(--error-accent); animation: error-blink 1.1s steps(2, jump-none) infinite; }
+
+/* ─── Known paths ───────────────────────────────────────────────────────────── */
+.error-routes { padding: 8px 0 40px; }
+.error-routes-heading { display: flex; margin-bottom: 22px; align-items: end; justify-content: space-between; gap: 24px; }
+.error-routes-heading h2 {
+    margin: 0;
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: 1;
+}
+.error-routes-heading p { margin: 0; color: var(--muted); font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; }
+
+/* Four route cards. Each has its own colour (--route) for the cookie icon and arrow. */
+.error-route-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.error-route {
+    --route: var(--md-sys-color-primary);
+    display: grid;
+    min-height: 200px;
+    padding: 22px;
+    align-content: start;
+    grid-template-columns: auto 1fr;
+    gap: 0 14px;
+    border-radius: var(--shape-xl);
+    background: var(--md-sys-color-surface-container);
+    transition:
+        border-radius var(--spring-default-duration) var(--spring-default),
+        background var(--effects-duration) var(--effects),
+        transform var(--spring-fast-duration) var(--spring-fast);
+}
+.error-route:hover { border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-high); transform: translateY(-3px); }
+.route-voidline { --route: #5dd8e2; }
+.route-luna { --route: #ff85d2; }
+.route-realms { --route: #e8c173; }
+/* Cookie icon with the route's number in it. */
+.error-route-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    color: var(--error-on-accent);
+    background: var(--route);
+    clip-path: var(--shape-cookie4);
+    font-family: var(--mono);
+    font-size: .78rem;
+    font-weight: 700;
+    transition: clip-path var(--spring-default-duration) var(--spring-default), rotate var(--spring-slow-duration) var(--spring-slow);
+}
+.error-route:hover .error-route-icon { clip-path: var(--shape-sunny); rotate: 45deg; }
+.error-route strong {
+    align-self: center;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-stretch: var(--display-stretch);
+    font-weight: 800;
+    line-height: 1.05;
+}
+.error-route small { grid-column: 1 / -1; margin-top: 16px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.error-route b {
+    grid-column: 1 / -1;
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--route);
+    font-size: .88rem;
+    font-weight: 700;
+}
+.error-route b span { display: inline-block; transition: translate var(--spring-fast-duration) var(--spring-fast); }
+.error-route:hover b span { translate: 4px 0; }
+
+/* ─── Glitch effects ─────────────────────────────────────────────────────────
+   Like a stream feed that keeps dropping out. All of it stops for visitors who ask
+   for less motion (see the end of this file).
+   1. RGB split: two copies of the code (from data-glitch) in magenta and cyan sit behind
+      it and jump apart in thin slices every few seconds.
+   2. Tear lines: three thin bars that flash across the terminal at different moments.
+   3. CRT lines: fine horizontal lines over the whole terminal, plus a faint flicker.
+   4. The headline and the status pill jolt sideways for a split second now and then. */
+
+/* 1 · RGB split on the big code */
+.error-code strong { position: relative; display: inline-block; }
+.error-code strong::before,
+.error-code strong::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: attr(data-glitch);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    text-shadow: none;
+}
+.error-code strong::before { color: #ff3d9a; animation: error-split-a 3.2s steps(1, end) infinite; }
+.error-code strong::after { color: #3de4ff; animation: error-split-b 3.2s steps(1, end) infinite; }
+/* The code itself twitches once per cycle, in step with the split. */
+.error-code strong { animation: error-twitch 3.2s steps(1, end) infinite; }
+
+/* 2 · Tear lines across the terminal */
+.error-tear {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--error-accent) 20%, #fff 50%, var(--error-accent) 80%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+.error-tear-1 { top: 28%; animation: error-tear 4.3s steps(1, end) infinite; }
+.error-tear-2 { top: 47%; height: 6px; animation: error-tear 5.9s steps(1, end) 1.2s infinite; }
+.error-tear-3 { top: 63%; height: 2px; animation: error-tear 3.7s steps(1, end) 2.1s infinite; }
+
+/* 3 · CRT lines and flicker over the terminal window */
+.error-screen::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: repeating-linear-gradient(180deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+    animation: error-flicker 6s steps(1, end) infinite;
+}
+
+/* 4 · Headline and status pill jolt */
+.error-glitch-title { animation: error-jolt 5s steps(1, end) infinite; }
+.error-glitch-title span { animation: error-jolt-accent 5s steps(1, end) infinite; }
+.error-status { animation: error-jolt 7s steps(1, end) 1.5s infinite; }
+
+@keyframes error-split-a {
+    0%, 62%, 100% { transform: none; clip-path: inset(0); opacity: .0; }
+    64% { transform: translate(-6px, 1px); clip-path: inset(12% 0 58% 0); opacity: .95; }
+    67% { transform: translate(5px, -2px); clip-path: inset(55% 0 18% 0); opacity: .95; }
+    70% { transform: translate(-3px, 0); clip-path: inset(30% 0 40% 0); opacity: .95; }
+    73% { transform: translate(-2px, 0); clip-path: inset(0); opacity: .7; }
+    76% { opacity: 0; }
+}
+@keyframes error-split-b {
+    0%, 62%, 100% { transform: none; clip-path: inset(0); opacity: 0; }
+    64% { transform: translate(6px, -1px); clip-path: inset(48% 0 22% 0); opacity: .95; }
+    67% { transform: translate(-5px, 2px); clip-path: inset(8% 0 66% 0); opacity: .95; }
+    70% { transform: translate(4px, 0); clip-path: inset(70% 0 6% 0); opacity: .95; }
+    73% { transform: translate(2px, 0); clip-path: inset(0); opacity: .7; }
+    76% { opacity: 0; }
+}
+@keyframes error-twitch {
+    0%, 63%, 100% { transform: none; }
+    65% { transform: translate(3px, 0) skewX(-6deg); }
+    68% { transform: translate(-2px, 0); }
+    71% { transform: translate(1px, 0) skewX(3deg); }
+    74% { transform: none; }
+}
+@keyframes error-tear {
+    0%, 88%, 100% { opacity: 0; transform: translateX(0); }
+    90% { opacity: .9; transform: translateX(-12%); }
+    93% { opacity: .5; transform: translateX(9%); }
+    95% { opacity: .9; transform: translateX(-4%); }
+}
+@keyframes error-flicker {
+    0%, 100% { opacity: 1; }
+    41% { opacity: .55; }
+    42% { opacity: 1; }
+    77% { opacity: .7; }
+    78% { opacity: 1; }
+}
+@keyframes error-jolt {
+    0%, 86%, 100% { transform: none; }
+    87% { transform: translateX(-4px); }
+    88% { transform: translateX(5px) skewX(-4deg); }
+    89% { transform: translateX(-2px); }
+    90% { transform: none; }
+}
+@keyframes error-jolt-accent {
+    0%, 86%, 100% { text-shadow: none; }
+    87% { text-shadow: -3px 0 #ff3d9a, 3px 0 #3de4ff; }
+    89% { text-shadow: 2px 0 #ff3d9a, -2px 0 #3de4ff; }
+    90% { text-shadow: none; }
+}
+
+/* ─── Whole-page glitches ─────────────────────────────────────────────────────
+   The whole page should feel like an unstable feed, not just the text:
+   · .error-signal: a fixed layer over everything (clicks go through it) with
+       - grain: SVG noise (data: URL, allowed by the site's CSP) that jumps around,
+       - lines: fine scan lines with a slow rolling bar,
+       - bands: thin strips that jump to new heights and bend the colours of the page
+         under them (backdrop-filter), like a broken video signal,
+       - dropout: a split-second dark flash with a coloured edge.
+   · The top bar, every section, the route cards and the footer each jolt sideways
+     on their own rhythm, and the page's colours spike for a moment now and then.
+   Timings are deliberately uneven (prime-ish durations) so it never looks like a loop. */
+.error-signal { position: fixed; inset: 0; z-index: 150; overflow: hidden; pointer-events: none; }
+.error-grain {
+    position: absolute;
+    inset: -50%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: .07;
+    animation: error-grain .9s steps(6, end) infinite;
+}
+.error-lines {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, transparent 0 46%, rgb(255 255 255 / .035) 50%, transparent 54% 100%),
+        repeating-linear-gradient(180deg, rgb(255 255 255 / .025) 0 1px, transparent 1px 4px);
+    background-size: 100% 220%, 100% 100%;
+    animation: error-roll 7s linear infinite;
+}
+.error-band {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 14px;
+    opacity: 0;
+    /* A tinted strip with bright edges; the backdrop-filter bends whatever page content is under it. */
+    background:
+        linear-gradient(180deg, color-mix(in srgb, var(--error-accent) 70%, transparent) 0 1px, transparent 1px calc(100% - 1px), rgb(61 228 255 / .6) calc(100% - 1px)),
+        color-mix(in srgb, var(--error-accent) 22%, transparent);
+    -webkit-backdrop-filter: hue-rotate(150deg) saturate(2.4) brightness(1.6);
+    backdrop-filter: hue-rotate(150deg) saturate(2.4) brightness(1.6);
+}
+.error-band-1 { animation: error-band-a 3.7s steps(1, end) infinite; }
+.error-band-2 { height: 40px; -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); animation: error-band-b 6.1s steps(1, end) 1.3s infinite; }
+.error-band-3 { height: 6px; background: color-mix(in srgb, #3de4ff 55%, transparent); animation: error-band-c 4.9s steps(1, end) .6s infinite; }
+.error-band-4 { height: 24px; -webkit-backdrop-filter: blur(3px) saturate(3); backdrop-filter: blur(3px) saturate(3); animation: error-band-a 8.3s steps(1, end) 3.1s infinite reverse; }
+.error-dropout {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(180deg, transparent 0 62%, color-mix(in srgb, var(--error-accent) 40%, transparent) 62.4%, rgb(0 0 0 / .85) 63% 100%), rgb(0 0 0 / .55);
+    animation: error-dropout 9.7s steps(1, end) 2.4s infinite;
+}
+
+/* Every block on the page jolts on its own rhythm. `transform` is used here; the top bar's
+   drop-in uses `translate`, so both animations can run on it together. */
+.error-page .site-header { animation: bar-in 900ms var(--spring-default) 60ms backwards, error-shift 6.7s steps(1, end) 2s infinite; }
+.error-stage { animation: error-shift 5.3s steps(1, end) .8s infinite; }
+.error-routes { animation: error-shift-alt 7.9s steps(1, end) 1.7s infinite; }
+.error-route:nth-child(1) { animation: error-shift 4.1s steps(1, end) .3s infinite; }
+.error-route:nth-child(2) { animation: error-shift-alt 5.9s steps(1, end) 2.6s infinite; }
+.error-route:nth-child(3) { animation: error-shift 6.3s steps(1, end) 1.1s infinite; }
+.error-route:nth-child(4) { animation: error-shift-alt 4.7s steps(1, end) 3.4s infinite; }
+.error-page .site-footer { animation: error-shift-alt 8.9s steps(1, end) 4s infinite; }
+.error-page .footer-wordmark { animation: error-jolt-accent 4.3s steps(1, end) infinite; }
+/* Colour spikes: the whole page shifts hue and contrast for a frame or two. */
+.error-page main { animation: error-colour 6.9s steps(1, end) 1.9s infinite; }
+
+@keyframes error-grain {
+    0% { transform: translate(0, 0); } 17% { transform: translate(-6%, 4%); } 33% { transform: translate(5%, -7%); }
+    50% { transform: translate(-3%, -4%); } 67% { transform: translate(7%, 3%); } 83% { transform: translate(-5%, 6%); }
+}
+@keyframes error-roll { from { background-position: 0 100%, 0 0; } to { background-position: 0 -120%, 0 0; } }
+@keyframes error-band-a {
+    0%, 100% { opacity: 0; top: 12%; }
+    8% { opacity: 1; top: 12%; } 11% { opacity: 1; top: 58%; } 13% { opacity: 0; }
+    54% { opacity: 1; top: 31%; } 56% { opacity: 1; top: 33%; } 58% { opacity: 0; }
+    81% { opacity: 1; top: 77%; } 83% { opacity: 0; }
+}
+@keyframes error-band-b {
+    0%, 100% { opacity: 0; top: 40%; }
+    21% { opacity: .9; top: 22%; } 23% { opacity: .9; top: 24%; } 24% { opacity: 0; }
+    66% { opacity: .9; top: 68%; } 67% { opacity: .9; top: 45%; } 69% { opacity: 0; }
+}
+@keyframes error-band-c {
+    0%, 100% { opacity: 0; top: 70%; }
+    14% { opacity: 1; top: 8%; } 16% { opacity: 0; }
+    37% { opacity: 1; top: 49%; } 38% { opacity: 1; top: 52%; } 40% { opacity: 0; }
+    72% { opacity: 1; top: 88%; } 74% { opacity: 0; }
+}
+@keyframes error-dropout { 0%, 100% { opacity: 0; } 50% { opacity: 1; } 51% { opacity: .4; } 52% { opacity: 1; } 53% { opacity: 0; } }
+@keyframes error-shift {
+    0%, 100% { transform: none; }
+    70% { transform: translateX(-7px); }
+    71% { transform: translateX(9px) skewX(-2deg); }
+    72% { transform: translateX(-3px); }
+    73% { transform: none; }
+}
+@keyframes error-shift-alt {
+    0%, 100% { transform: none; clip-path: none; }
+    40% { transform: translateX(10px); clip-path: inset(0 0 45% 0); }
+    41% { transform: translateX(-6px); clip-path: inset(30% 0 0 0); }
+    42% { transform: translateX(2px); clip-path: none; }
+    43% { transform: none; }
+}
+@keyframes error-colour {
+    0%, 100% { filter: none; }
+    60% { filter: hue-rotate(70deg) contrast(1.4) saturate(1.6); }
+    61% { filter: hue-rotate(-50deg) brightness(1.3); }
+    62% { filter: none; }
+}
+
+/* ─── Motion ────────────────────────────────────────────────────────────────── */
+@keyframes error-blink { 50% { opacity: 0; } }
+@keyframes error-scan {
+    0%, 20% { opacity: 0; transform: translateY(30px); }
+    35%, 65% { opacity: .85; }
+    80%, 100% { opacity: 0; transform: translateY(230px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .error-status-dot,
+    .error-caret,
+    .error-code::before,
+    .error-code::after,
+    .error-code strong,
+    .error-code strong::before,
+    .error-code strong::after,
+    .error-tear,
+    .error-screen::after,
+    .error-glitch-title,
+    .error-glitch-title span,
+    .error-status,
+    .error-page .site-header,
+    .error-stage,
+    .error-routes,
+    .error-route,
+    .error-page .site-footer,
+    .error-page .footer-wordmark,
+    .error-page main { animation: none !important; }
+    .error-tear,
+    .error-signal { display: none; }
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 1120px) {
+    .error-route-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 920px) {
+    .error-stage { min-height: 0; grid-template-columns: 1fr; }
+    .error-screen { width: min(100%, 560px); }
+}
+@media (max-width: 680px) {
+    .error-stage { padding-top: 36px; gap: 36px; }
+    .error-copy h1 { font-size: clamp(3rem, 15vw, 4.4rem); }
+    .error-code { min-height: 200px; }
+    .error-routes-heading { display: grid; }
+    .error-route-grid { grid-template-columns: 1fr; }
+    .error-route { min-height: 0; }
+}

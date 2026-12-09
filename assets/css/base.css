@@ -293,23 +293,34 @@ h1, h2, h3 { text-wrap: balance; }
 /* The bar drops in from above once, when a page opens. */
 .site-header { animation: bar-in 900ms var(--spring-default) 60ms backwards; }
 @keyframes bar-in { from { opacity: 0; translate: 0 -24px; } }
-/* Scroll progress: a thin colour line along the bottom of the bar that fills up as you scroll.
-   --scroll-progress (0 → 1) is set on <html> by script.js. The colours come from the page's own
-   tokens, so every project page gets its own line; a page can set --bar-line to change it
-   (the homepage uses the stream's magenta → purple → cyan). */
-.site-header::after {
+/* Scroll progress: a colour line that runs around the rounded bar as you scroll – along the top,
+   round the right end, back along the bottom and up the left end – so it follows the bar's shape
+   instead of sitting there as a stiff straight line. script.js draws it: it adds an <svg> with a
+   rounded <rect> the size of the bar and shortens the stroke's gap (stroke-dashoffset) as you scroll.
+   The colours come from the page's own tokens, so every project page gets its own line; a page can
+   set --bar-line-start / --bar-line-mid / --bar-line-end to change them (the homepage uses the
+   stream's magenta → purple → cyan). */
+.bar-progress {
     position: absolute;
-    right: 32px;
-    bottom: 0;
-    left: 32px;
-    height: 2px;
-    border-radius: 2px;
-    content: "";
-    background: var(--bar-line, linear-gradient(90deg, var(--md-sys-color-tertiary), var(--md-sys-color-primary-container) 55%, var(--md-sys-color-primary)));
-    transform: scaleX(var(--scroll-progress, 0));
-    transform-origin: left center;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     pointer-events: none;
 }
+.bar-progress rect {
+    fill: none;
+    stroke: url(#bar-progress-gradient);
+    stroke-width: 2;
+    stroke-linecap: round;
+    /* Hidden while the stroke is still zero long, so no dot shows at the top of the page. */
+    transition: opacity 300ms var(--effects);
+}
+.bar-progress.is-empty rect { opacity: 0; }
+.bar-progress stop:nth-child(1) { stop-color: var(--bar-line-start, var(--md-sys-color-tertiary)); }
+.bar-progress stop:nth-child(2) { stop-color: var(--bar-line-mid, var(--md-sys-color-primary-container)); }
+.bar-progress stop:nth-child(3) { stop-color: var(--bar-line-end, var(--md-sys-color-primary)); }
 
 .brand { display: inline-flex; min-width: max-content; min-height: 46px; padding-right: 10px; align-items: center; gap: 10px; }
 .brand-mark { position: relative; display: grid; width: 44px; height: 44px; place-items: center; }

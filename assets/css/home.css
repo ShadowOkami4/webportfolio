@@ -675,100 +675,281 @@
 .contact-top { display: grid; margin-bottom: 36px; grid-template-columns: 170px minmax(0, 1fr) minmax(260px, .42fr); align-items: end; gap: 28px; }
 .contact-top > p { margin: 0; color: var(--ink-soft); }
 
-/* The email card: the big purple container with a pink glow in the corner. */
-.contact-primary {
-    display: grid;
-    min-height: 260px;
-    padding: clamp(28px, 4vw, 48px);
-    grid-template-columns: minmax(0, 1fr) minmax(300px, .6fr);
-    grid-template-rows: auto 1fr;
-    align-items: end;
-    gap: 24px clamp(40px, 7vw, 100px);
+/* Mail window (wide) and clock (narrow) side by side. */
+.contact-desk { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .8fr); gap: 12px; }
+
+/* ─── Mail window ───
+   Built like the stream's boot-screen window: a bar with three dots, then "To" and "Subject" rows
+   like a mail app, the big two-line message and a send button. The whole window is the link. */
+.contact-compose {
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    flex-direction: column;
     border-radius: var(--shape-xxl);
     color: var(--md-sys-color-on-primary-container);
     background:
-        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--md-sys-color-tertiary) 35%, transparent), transparent 45%),
+        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--accent-magenta) 32%, transparent), transparent 46%),
         var(--md-sys-color-primary-container);
     transition: border-radius var(--spring-default-duration) var(--spring-default);
 }
-.contact-primary:hover { border-radius: var(--shape-xl-inc); }
-.contact-primary .contact-eyebrow { grid-column: 1 / -1; align-self: start; color: inherit; opacity: .8; }
-.contact-primary-copy { display: grid; max-width: 640px; }
-.contact-primary-copy strong { font-size: clamp(2.6rem, 5.6vw, 5.4rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); letter-spacing: -.005em; line-height: .95; }
-.contact-primary-copy > span { max-width: 460px; margin-top: 14px; font-size: 1.05rem; }
-.contact-email {
+.contact-compose:hover { border-radius: var(--shape-xl-inc); }
+.contact-compose-bar {
     display: flex;
-    min-height: 64px;
-    padding: 0 24px;
+    padding: 16px 24px;
     align-items: center;
-    justify-content: space-between;
+    gap: 7px;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    font-family: var(--mono);
+    font-size: .76rem;
+}
+.contact-compose-bar i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, currentColor 28%, transparent); }
+.contact-compose-bar i:first-child { background: var(--accent-magenta); }
+.contact-compose-bar > span { margin-left: 8px; opacity: .8; }
+/* "To" / "Subject" rows: a mono key on the left, the value next to it, hairline underneath. */
+.contact-compose-field {
+    display: flex;
+    min-width: 0;
+    padding: 12px 24px;
+    gap: 14px;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+.contact-compose-key { flex: none; width: 64px; font-family: var(--mono); font-size: .78rem; font-weight: 400; line-height: 1.9; opacity: .7; }
+.contact-compose-body { display: grid; padding: clamp(24px, 3.4vw, 40px) 24px 10px; }
+.contact-compose-body strong { font-size: clamp(2.6rem, 5.4vw, 5rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); letter-spacing: -.005em; line-height: .95; }
+.contact-compose-body > span { max-width: 460px; margin-top: 14px; font-size: 1.05rem; }
+/* Send button: a dark pill in the bottom-right corner; the paper plane flies a bit on hover. */
+.contact-compose-send {
+    display: inline-flex;
+    min-height: 56px;
+    margin: auto 24px 24px auto;
+    padding: 0 22px 0 24px;
+    align-items: center;
     gap: 12px;
     border-radius: var(--shape-full);
     color: var(--md-sys-color-primary-container);
     background: var(--md-sys-color-on-primary-container);
-    font-weight: 700;
-    overflow-wrap: anywhere;
+    font-weight: 750;
     transition: border-radius var(--spring-fast-duration) var(--spring-fast);
 }
-.contact-primary:hover .contact-email svg { transform: translateX(4px); }
+.contact-compose:hover .contact-compose-send { border-radius: var(--shape-lg); }
+.contact-compose-send svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate var(--spring-fast-duration) var(--spring-fast); }
+.contact-compose:hover .contact-compose-send svg { translate: 3px -3px; }
 
 /* ─── Time in Germany ───
-   The scene's countdown pill again: spinning cookie (grey when Okami is probably offline,
-   green and turning when he usually answers), tall numerals, then the status text.
-   script.js sets .is-available and fills in the texts. */
+   A 24-hour dial: midnight at the top, noon at the bottom. The arc shows the hours in which
+   Okami usually answers (--reply-from → --reply-until), the dot is the current time
+   (--clock-hour). script.js sets the three numbers, .is-available and the texts.
+   The arc and dot are grey when he is probably offline and green while he usually answers. */
 .contact-clock {
-    display: grid;
-    margin-top: 12px;
-    padding: 12px clamp(22px, 3vw, 36px) 12px 12px;
-    grid-template-columns: auto auto minmax(0, 1fr);
+    --dial-on: var(--md-sys-color-outline);
+    display: flex;
+    min-width: 0;
+    padding: clamp(24px, 3vw, 34px);
+    flex-direction: column;
     align-items: center;
-    gap: 14px clamp(18px, 3vw, 32px);
-    border-radius: var(--shape-full);
+    gap: 22px;
+    border-radius: var(--shape-xxl);
     background: var(--md-sys-color-surface-container);
+    text-align: center;
 }
-.contact-clock-dot {
-    display: grid;
-    width: 76px;
-    height: 76px;
-    place-items: center;
-    background: var(--md-sys-color-outline);
-    clip-path: var(--shape-cookie12);
+.contact-clock.is-available { --dial-on: var(--accent-live); }
+.contact-dial { position: relative; display: grid; width: min(100%, 230px); aspect-ratio: 1; place-items: center; }
+/* Ring: a conic gradient cut to a ring with a radial mask. 1 hour = 15deg. */
+.contact-dial-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from calc(var(--reply-from, 10) * 15deg),
+        var(--dial-on) 0deg calc((var(--reply-until, 22) - var(--reply-from, 10)) * 15deg),
+        var(--md-sys-color-surface-container-highest) 0deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
     transition: background var(--effects-duration) var(--effects);
 }
-.contact-clock-dot::after { width: 16px; height: 16px; border-radius: 50%; content: ""; background: var(--md-sys-color-surface-container); }
-.contact-clock.is-available .contact-clock-dot { background: var(--accent-live); animation: spin 20s linear infinite; }
-.contact-clock-time { display: grid; }
-.contact-clock-label { color: var(--md-sys-color-primary); font-size: .74rem; font-stretch: 151%; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.contact-clock-time strong { margin-top: 2px; font-size: clamp(2.8rem, 4.4vw, 3.8rem); font-stretch: 30%; font-weight: 820; font-variant-numeric: tabular-nums lining-nums; line-height: 1; }
-.contact-clock-status { display: grid; gap: 4px; padding-left: clamp(18px, 3vw, 32px); border-left: 1px solid var(--line); }
+/* The hand is a full-size layer turned to the current hour; its dot sits on the ring at the top. */
+.contact-dial-hand { position: absolute; inset: 0; rotate: calc(var(--clock-hour, 0) * 15deg); transition: rotate var(--spring-slow-duration) var(--spring-slow); }
+.contact-dial-hand::before {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    content: "";
+    background: var(--ink);
+    clip-path: var(--shape-cookie6);
+    box-shadow: 0 0 0 4px var(--md-sys-color-surface-container);
+}
+.contact-clock.is-available .contact-dial-hand::before { background: var(--accent-live); }
+/* Hour marks inside the ring. */
+.contact-dial-tick { position: absolute; color: var(--muted); font-family: var(--mono); font-size: .7rem; }
+.tick-0 { top: 18px; }
+.tick-6 { right: 20px; }
+.tick-12 { bottom: 18px; }
+.tick-18 { left: 20px; }
+.contact-clock-time { display: grid; justify-items: center; }
+.contact-clock-label { color: var(--md-sys-color-primary); font-size: .7rem; font-stretch: 151%; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.contact-clock-time strong { margin-top: 4px; font-size: clamp(3rem, 4.6vw, 3.9rem); font-stretch: 30%; font-weight: 820; font-variant-numeric: tabular-nums lining-nums; line-height: 1; }
+.contact-clock-status { display: grid; gap: 4px; }
 .contact-clock-status strong { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
-.contact-clock-status span { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.contact-clock-status span { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.contact-clock-legend { display: inline-flex; margin-top: auto; align-items: center; gap: 8px; color: var(--muted); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.contact-clock-legend i { width: 18px; height: 6px; border-radius: 3px; background: var(--dial-on); }
+
+/* ─── Discord ───
+   Okami answers faster on Discord, so it gets its own wide card under the mail window and clock:
+   copy and the invite button on the left, a little chat window on the right (decoration only).
+   Uses the site's Discord colour (cyan, --accent-voidline) so it matches the Discord channel card. */
+.contact-discord {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    margin-top: 12px;
+    padding: clamp(26px, 3.6vw, 44px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+    align-items: center;
+    gap: 28px clamp(28px, 5vw, 64px);
+    border-radius: var(--shape-xxl);
+    background:
+        radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, var(--accent-voidline) 20%, transparent), transparent 60%),
+        var(--md-sys-color-surface-container);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-voidline) 22%, transparent);
+    transition: border-radius var(--spring-default-duration) var(--spring-default);
+}
+.contact-discord:hover { border-radius: var(--shape-xl-inc); }
+/* A big turning clover in the corner, cut off by the card's edge. */
+.contact-discord::before {
+    position: absolute;
+    top: -90px;
+    right: -90px;
+    width: 260px;
+    height: 260px;
+    content: "";
+    background: color-mix(in srgb, var(--accent-voidline) 10%, transparent);
+    clip-path: var(--shape-clover);
+    animation: spin 50s linear infinite;
+    pointer-events: none;
+}
+.contact-discord-copy { position: relative; min-width: 0; }
+/* "Fastest reply" pill with a pulsing green dot. */
+.contact-discord-pill {
+    display: inline-flex;
+    margin: 0;
+    padding: 7px 14px 7px 11px;
+    align-items: center;
+    gap: 9px;
+    border-radius: var(--shape-full);
+    color: var(--accent-live);
+    background: color-mix(in srgb, var(--accent-live) 12%, transparent);
+    font-size: .74rem;
+    font-stretch: 151%;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.contact-discord-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: discord-pulse 2s ease-out infinite; }
+.contact-discord-copy h3 {
+    margin: 18px 0 16px;
+    font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: .95;
+}
+.contact-discord-copy h3 span { color: var(--accent-voidline); }
+.contact-discord-copy > p:not(.contact-discord-pill) { max-width: 520px; margin: 0; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6; }
+/* Invite button: a cyan pill with the Discord icon on a small cookie. */
+.contact-discord-join {
+    display: inline-flex;
+    min-height: 56px;
+    margin-top: 26px;
+    padding: 0 24px 0 8px;
+    align-items: center;
+    gap: 12px;
+    border-radius: var(--shape-full);
+    color: var(--on-accent);
+    background: var(--accent-voidline);
+    font-weight: 750;
+    transition: border-radius var(--spring-fast-duration) var(--spring-fast), transform var(--spring-fast-duration) var(--spring-fast);
+}
+.contact-discord-join:hover { border-radius: var(--shape-lg); }
+.contact-discord-join:active { transform: scale(.97); }
+.contact-discord-join-icon { display: grid; width: 40px; height: 40px; place-items: center; color: var(--accent-voidline); background: var(--on-accent); clip-path: var(--shape-cookie4); transition: clip-path var(--spring-default-duration) var(--spring-default); }
+.contact-discord-join:hover .contact-discord-join-icon { clip-path: var(--shape-sunny); }
+.contact-discord-join-icon svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The chat window: channel bar, two messages, typing indicator. */
+.contact-discord-chat {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    padding: 0 0 18px;
+    gap: 14px;
+    border-radius: var(--shape-xl);
+    background: var(--md-sys-color-surface-container-lowest);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 24px 50px rgb(0 0 0 / .35);
+    rotate: 1.5deg;
+    transition: rotate var(--spring-slow-duration) var(--spring-slow);
+}
+.contact-discord:hover .contact-discord-chat { rotate: 0deg; }
+.contact-discord-bar { display: flex; padding: 14px 18px; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.contact-discord-bar b { color: var(--muted); font-size: 1.2rem; font-weight: 500; }
+.contact-discord-message { display: grid; padding: 0 18px; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+.contact-discord-message p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
+.contact-discord-avatar { display: grid; width: 40px; height: 40px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--md-sys-color-primary-container); }
+.contact-discord-avatar img { width: 74%; height: 74%; object-fit: contain; }
+/* Okami's real Discord profile picture: square, shown round like on Discord (cropped by the circle, never stretched). */
+.avatar-okami img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-you { color: var(--on-accent); background: var(--accent-magenta); font-weight: 800; }
+.contact-discord-name { color: var(--ink) !important; font-weight: 700; }
+.contact-discord-name.name-okami { color: var(--accent-voidline) !important; }
+/* "Okami is typing …" with three bouncing dots. */
+.contact-discord-typing { display: flex; margin: 0; padding: 0 18px; align-items: center; gap: 10px; color: var(--muted); font-size: .82rem; }
+.contact-discord-typing-dots { display: inline-flex; gap: 4px; }
+.contact-discord-typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: discord-typing 1.2s ease-in-out infinite; }
+.contact-discord-typing-dots i:nth-child(2) { animation-delay: .15s; }
+.contact-discord-typing-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes discord-pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes discord-typing { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
 
 /* ─── Channel cards ───
-   Four tonal cards; the icon cookie has the channel's stream colour and morphs to sunny on hover. */
+   Four compact tonal cards in a row: the icon cookie (in the channel's stream colour, it morphs
+   to sunny on hover) sits next to the name, the description underneath, an arrow top-right. */
 .contact-channels { display: grid; margin-top: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .contact-channel {
     --chip: var(--md-sys-color-secondary-container);
     --chip-ink: var(--md-sys-color-on-secondary-container);
-    display: flex;
-    min-height: 240px;
-    padding: 26px;
-    flex-direction: column;
+    position: relative;
+    display: grid;
+    padding: 20px 22px 22px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    gap: 2px 14px;
     border-radius: var(--shape-xl);
     background: var(--md-sys-color-surface-container);
     transition:
         border-radius var(--spring-default-duration) var(--spring-default),
-        background var(--effects-duration) var(--effects);
+        background var(--effects-duration) var(--effects),
+        transform var(--spring-fast-duration) var(--spring-fast);
 }
-.contact-channel:hover { border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-high); }
+.contact-channel:hover { border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-high); transform: translateY(-3px); }
+/* Arrow in the top-right corner, in the channel's colour. */
+.contact-channel::after { position: absolute; top: 18px; right: 20px; color: var(--chip); content: "↗"; font-weight: 700; transition: translate var(--spring-fast-duration) var(--spring-fast); }
+.contact-channel:hover::after { translate: 2px -2px; }
 .channel-youtube { --chip: var(--md-sys-color-tertiary); --chip-ink: var(--on-accent); }
 .channel-github { --chip: var(--md-sys-color-primary); --chip-ink: var(--on-accent); }
 .channel-twitch { --chip: var(--md-sys-color-primary-container); --chip-ink: var(--on-accent); }
 .channel-discord { --chip: var(--accent-voidline); --chip-ink: var(--on-accent); }
+.channel-kofi { --chip: var(--accent-realms, #e8c173); --chip-ink: var(--on-accent); } /* gold: paid content */
 .contact-channel-icon {
     display: grid;
-    width: 52px;
-    height: 52px;
+    width: 46px;
+    height: 46px;
+    grid-row: span 2;
     place-items: center;
     color: var(--chip-ink);
     background: var(--chip);
@@ -776,24 +957,24 @@
     transition: clip-path var(--spring-default-duration) var(--spring-default);
 }
 .contact-channel:hover .contact-channel-icon { clip-path: var(--shape-sunny); }
-.contact-channel-icon svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.contact-channel-label { margin-top: auto; color: var(--md-sys-color-primary); font-size: .74rem; font-stretch: 151%; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.contact-channel strong { margin-top: 6px; font-size: 1.3rem; font-stretch: var(--display-stretch); font-weight: 800; line-height: 1.15; }
-.contact-channel > span:last-child { margin-top: 8px; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.contact-channel-icon svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.contact-channel-label { align-self: end; color: var(--chip); font-size: .72rem; font-stretch: 151%; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.contact-channel strong { padding-right: 18px; font-size: 1.15rem; font-stretch: var(--display-stretch); font-weight: 800; line-height: 1.2; }
+.contact-channel > span:last-child { grid-column: 1 / -1; margin-top: 14px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
 
 /* ═══ Top bar and footer ═════════════════════════════════════════════════════
    Both are shared by every page and live in base.css. The homepage only swaps the bar's
    scroll-progress line to the stream's magenta → purple → cyan. */
-.home-page { --bar-line: linear-gradient(90deg, var(--accent-magenta), var(--md-sys-color-primary-container) 55%, var(--accent-voidline)); }
+.home-page { --bar-line-start: var(--accent-magenta); --bar-line-mid: var(--md-sys-color-primary-container); --bar-line-end: var(--accent-voidline); }
 
 /* ═══ Reduced motion ═════════════════════════════════════════════════════════
    Everything that loops or types in stands still for visitors who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
+    .contact-discord::before, .contact-discord-dot, .contact-discord-typing-dots i { animation: none !important; }
     .hero-copy h1,
     .hero-spark,
     .hero-social,
     .terminal-caret,
-    .contact-clock.is-available .contact-clock-dot { animation: none !important; }
 }
 
 /* ═══ Responsive ═════════════════════════════════════════════════════════════ */
@@ -813,6 +994,13 @@
 @media (max-width: 1020px) {
     .about-layout { grid-template-columns: 1fr; }
     .terminal { max-width: 720px; }
+    .contact-discord { grid-template-columns: 1fr; }
+    .contact-discord-chat { max-width: 560px; }
+    /* Contact: mail window on top, clock under it with the dial beside the texts. */
+    .contact-desk { grid-template-columns: 1fr; }
+    .contact-clock { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 18px 32px; text-align: left; }
+    .contact-dial { grid-row: span 2; }
+    .contact-clock-legend { margin-top: 0; }
 }
 
 /* Tablets: the hero stacks, mark first (smaller), copy under it. */
@@ -834,8 +1022,6 @@
     .project-media { min-height: 340px; }
     /* Stacked: the LunaEcho card shows whole, in its own shape. */
     .project-media.luna-media { min-height: 0; aspect-ratio: 40 / 21; }
-    .contact-primary { min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto; }
-    .contact-primary .contact-eyebrow { grid-column: 1; }
 }
 
 /* Phones: one column everywhere, smaller pills, the terminal text a bit smaller. */
@@ -870,14 +1056,17 @@
     .void-card-lockup small, .void-card-styles { display: none; }
     .void-card-shot { top: 60%; left: 52%; width: 82%; }
     .mirror-card-wordmark strong { font-size: clamp(1.8rem, 9.5vw, 2.6rem); }
-    .contact-primary { padding: 26px 22px; border-radius: var(--shape-xl-inc); }
-    .contact-primary-copy strong { font-size: clamp(2.4rem, 12vw, 3.4rem); }
-    .contact-email { min-height: 56px; padding-inline: 18px; font-size: .88rem; }
     .contact-channels { grid-template-columns: 1fr; }
-    .contact-channel { min-height: 0; }
-    .contact-channel-label { margin-top: 20px; }
+    .contact-compose { border-radius: var(--shape-xl-inc); }
+    .contact-compose-bar, .contact-compose-field { padding-inline: 18px; }
+    .contact-compose-key { width: 52px; }
+    .contact-compose-body { padding-inline: 18px; }
+    .contact-compose-body strong { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+    .contact-compose-send { margin: 22px 18px 18px; justify-content: center; }
+    .contact-clock { display: flex; text-align: center; border-radius: var(--shape-xl-inc); }
+    .contact-dial { width: min(100%, 210px); }
+    .contact-discord { padding: 26px 18px 22px; border-radius: var(--shape-xl-inc); }
+    .contact-discord-join { width: 100%; }
+    .contact-discord-chat { rotate: 0deg; }
     /* The clock pill becomes a rounded card: shape + time on top, status underneath. */
-    .contact-clock { padding: 18px; grid-template-columns: auto minmax(0, 1fr); border-radius: var(--shape-xl-inc); }
-    .contact-clock-dot { width: 60px; height: 60px; }
-    .contact-clock-status { grid-column: 1 / -1; padding: 14px 0 0; border-top: 1px solid var(--line); border-left: 0; }
 }

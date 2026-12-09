@@ -8,7 +8,7 @@
     // ─── Ripple ──────────────────────────────────────────────────────────
     const RIPPLE_TARGETS = [
         '.button', '.round-link', '.button-ghost', '.site-nav a', '.language-option',
-        '.menu-toggle', '.contact-channel', '.contact-primary', '.project-open',
+        '.menu-toggle', '.contact-channel', '.contact-compose', '.project-open',
         '.footer-links a', '.footer-actions a', '.site-footer > a:last-child', '.copy-code', '.detail-breadcrumb'
     ].join(',');
 

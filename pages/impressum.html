@@ -18,12 +18,12 @@
     <link rel="preload" href="../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
-    <link rel="stylesheet" href="../assets/css/base.css?v=8">
-    <link rel="stylesheet" href="../assets/css/projects.css?v=7">
+    <link rel="stylesheet" href="../assets/css/base.css?v=9">
+    <link rel="stylesheet" href="../assets/css/projects.css?v=8">
     <link rel="stylesheet" href="../assets/css/motion.css?v=6">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
-<body class="detail-page legal-page">
+<body class="detail-page legal-page imprint-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-grid" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -37,61 +37,86 @@
             <span>Menu</span><span class="menu-lines" aria-hidden="true"></span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Legal navigation">
-            <a href="/LunaEcho/Terms"><span class="nav-num" aria-hidden="true" data-no-translate>01</span>Terms</a><a href="/LunaEcho/Privacy"><span class="nav-num" aria-hidden="true" data-no-translate>02</span>Privacy</a>
+            <a href="#provider"><span class="nav-num" aria-hidden="true" data-no-translate>01</span>Provider</a>
+            <a href="#contact"><span class="nav-num" aria-hidden="true" data-no-translate>02</span>Contact</a>
+            <a href="#disputes"><span class="nav-num" aria-hidden="true" data-no-translate>03</span>Disputes</a>
             <a class="nav-out" href="/">Home</a>
         </nav>
     </header>
 
-    <main class="legal-main" id="main">
-        <section class="legal-hero" aria-labelledby="legal-title">
+    <!-- ═══ Impressum ═══════════════════════════════════════════════════════════
+         Styled in projects.css (section "Impressum"). The legal wording is unchanged – only the
+         layout is new: a two-tone title, an ID card with the provider and contact details (sections
+         01 and 02), and the remaining sections as numbered rows. Keep the section ids: other pages
+         and the nav link to #provider, #contact, #responsible, #disputes and #liability. -->
+    <main class="legal-main imprint-main" id="main">
+        <section class="imprint-hero" aria-labelledby="legal-title">
             <div>
                 <a class="detail-breadcrumb reveal" href="/">&larr; Back home</a>
                 <p class="detail-badge reveal">Legal notice</p>
-                <h1 class="legal-title reveal" id="legal-title" aria-label="Impressum">Imp&shy;ressum<span>.</span></h1>
+                <h1 class="imprint-title reveal" id="legal-title"><span>Imp&shy;ressum.</span> <em>Who’s behind this site.</em></h1>
             </div>
-            <div class="legal-hero-copy reveal">
-                <p>Who runs shadowokami.com, LunaEcho Cloud, and LunaEcho Custom, and how to reach them.</p>
-            </div>
+            <p class="imprint-lead reveal">Who runs shadowokami.com, LunaEcho Cloud, and LunaEcho Custom, and how to reach them.</p>
         </section>
 
-        <div class="legal-layout legal-layout-single">
-            <article class="legal-document">
-                <section class="legal-section" id="provider">
-                    <p class="legal-section-number">01 / Information according to § 5 DDG</p>
-                    <h2>Provider</h2>
-                    <address class="legal-address">
-                        Lukas Gritzan<br>
-                        Bertlicher Straße 33<br>
-                        45896 Gelsenkirchen<br>
-                        Germany
-                    </address>
-                </section>
+        <!-- ID card: provider (left) and contact (right), with the logo on a turning cookie. -->
+        <div class="imprint-card reveal">
+            <span class="imprint-card-mark" aria-hidden="true"><img src="../assets/images/okami-logo-v4.png?v=2" alt="" width="88" height="96"></span>
 
-                <section class="legal-section legal-contact-section" id="contact">
-                    <p class="legal-section-number">02 / Contact</p>
-                    <h2>Contact</h2>
-                    <p>The fastest way to reach me is by email.</p>
-                    <a class="legal-email" href="mailto:service@shadowokami.de">service@shadowokami.de <span aria-hidden="true">&nearr;</span></a>
-                </section>
+            <section class="imprint-card-part" id="provider" aria-labelledby="provider-title">
+                <p class="imprint-label">01 / Information according to § 5 DDG</p>
+                <h2 id="provider-title">Provider</h2>
+                <address class="imprint-address">
+                    <strong data-no-translate>Lukas Gritzan</strong>
+                    <span data-no-translate>Bertlicher Straße 33</span>
+                    <span data-no-translate>45896 Gelsenkirchen</span>
+                    <span>Germany</span>
+                </address>
+            </section>
 
-                <section class="legal-section" id="responsible">
-                    <p class="legal-section-number">03 / Responsible for content according to § 18 (2) MStV</p>
-                    <h2>Responsible for content</h2>
+            <section class="imprint-card-part" id="contact" aria-labelledby="contact-title">
+                <p class="imprint-label">02 / Contact</p>
+                <h2 id="contact-title">Contact</h2>
+                <p>The fastest way to reach me is by email.</p>
+                <a class="imprint-email" href="mailto:service@shadowokami.de"><span data-no-translate>service@shadowokami.de</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+            </section>
+
+            <!-- Which services this notice covers, as chips. -->
+            <div class="imprint-covers">
+                <p>This notice covers</p>
+                <ul>
+                    <li data-no-translate>shadowokami.com</li>
+                    <li data-no-translate>LunaEcho Cloud</li>
+                    <li data-no-translate>LunaEcho Custom</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- The other sections as numbered rows: label on the left, text on the right. -->
+        <div class="imprint-rows">
+            <section class="imprint-row reveal" id="responsible" aria-labelledby="responsible-title">
+                <p class="imprint-label">03 / Responsible for content according to § 18 (2) MStV</p>
+                <div>
+                    <h2 id="responsible-title">Responsible for content</h2>
                     <p data-no-translate>Lukas Gritzan, Bertlicher Straße 33, 45896 Gelsenkirchen</p>
-                </section>
+                </div>
+            </section>
 
-                <section class="legal-section" id="disputes">
-                    <p class="legal-section-number">04 / Consumer dispute resolution</p>
-                    <h2>Disputes</h2>
+            <section class="imprint-row reveal" id="disputes" aria-labelledby="disputes-title">
+                <p class="imprint-label">04 / Consumer dispute resolution</p>
+                <div>
+                    <h2 id="disputes-title">Disputes</h2>
                     <p>I am neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board. If something goes wrong, please write to me first; most problems are solved quickly that way.</p>
-                </section>
+                </div>
+            </section>
 
-                <section class="legal-section" id="liability">
-                    <p class="legal-section-number">05 / Content and links</p>
-                    <h2>Content and links</h2>
+            <section class="imprint-row reveal" id="liability" aria-labelledby="liability-title">
+                <p class="imprint-label">05 / Content and links</p>
+                <div>
+                    <h2 id="liability-title">Content and links</h2>
                     <p>I write the content of these pages with care, but cannot guarantee that it is complete, correct, and current at all times. Links to other websites lead to content I do not control; I am not responsible for it. If I learn of unlawful content on a linked page, I remove the link.</p>
-                </section>
-            </article>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -158,8 +183,8 @@
 
         <p class="footer-wordmark" aria-hidden="true">OKAMI</p>
     </footer>
-    <script src="../assets/js/translations.js?v=51"></script>
-    <script src="../assets/js/script.js?v=12"></script>
-    <script src="../assets/js/motion.js?v=4"></script>
+    <script src="../assets/js/translations.js?v=54"></script>
+    <script src="../assets/js/script.js?v=13"></script>
+    <script src="../assets/js/motion.js?v=5"></script>
 </body>
 </html>

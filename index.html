@@ -26,9 +26,9 @@
     <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/tokens.css?v=3">
     <link rel="stylesheet" href="assets/css/shapes.css?v=3">
-    <link rel="stylesheet" href="assets/css/base.css?v=8">
+    <link rel="stylesheet" href="assets/css/base.css?v=9">
     <!-- home.css: the homepage in the stream kit's 2026/27 look. Bump ?v= after every change. -->
-    <link rel="stylesheet" href="assets/css/home.css?v=13">
+    <link rel="stylesheet" href="assets/css/home.css?v=17">
     <link rel="stylesheet" href="assets/css/motion.css?v=6">
     <script src="assets/js/head.js?v=2"></script>
 </head>
@@ -287,26 +287,67 @@
                 <h2 class="contact-title" id="contact-title">Got a question?<br><em>Or a weird idea?</em></h2>
                 <p>Feedback on a project, help with a Linux setup, a campaign idea or just a quick hello – I’m happy to hear from you.</p>
             </div>
-            <a class="contact-primary reveal" href="mailto:service@shadowokami.de">
-                <span class="contact-eyebrow">Email · the best way to reach me</span>
-                <span class="contact-primary-copy">
-                    <strong>Drop me a line.</strong>
-                    <span>I read everything – even if an answer sometimes takes a few days.</span>
-                </span>
-                <span class="contact-email">service@shadowokami.de <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
-            </a>
-            <!-- Reply hours are German time; change them here (24h, whole hours). script.js fills in the clock. -->
-            <div class="contact-clock reveal" data-clock data-reply-from="10" data-reply-until="22">
-                <span class="contact-clock-dot" aria-hidden="true"></span>
-                <span class="contact-clock-time">
-                    <span class="contact-clock-label">Time in Germany</span>
-                    <strong data-no-translate data-clock-time>--:--</strong>
-                </span>
-                <span class="contact-clock-status">
-                    <strong data-no-translate data-clock-state>I usually answer between 10:00 and 22:00 German time.</strong>
-                    <span data-no-translate data-clock-note></span>
-                </span>
+            <!-- Mail + clock side by side. Left: a "new message" window like the stream's boot screen –
+                 the whole window is the mailto link. Right: a 24-hour dial with the reply hours as an arc.
+                 Reply hours are German time; change them on the clock below (24h, whole hours).
+                 script.js fills in the time, the texts and the dial's hand. -->
+            <div class="contact-desk">
+                <a class="contact-compose reveal" href="mailto:service@shadowokami.de?subject=Hi%20Okami">
+                    <span class="contact-compose-bar" aria-hidden="true"><i></i><i></i><i></i><span>New message</span></span>
+                    <span class="contact-compose-field"><span class="contact-compose-key">To</span><span data-no-translate>service@shadowokami.de</span></span>
+                    <span class="contact-compose-field"><span class="contact-compose-key">Subject</span><span>Hi Okami</span></span>
+                    <span class="contact-compose-body">
+                        <strong>Drop me a line.</strong>
+                        <span>I read everything – even if an answer sometimes takes a few days.</span>
+                    </span>
+                    <span class="contact-compose-send">Write an email <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6.5L4 12Z"/><path d="m12 13.5 3-3"/></svg></span>
+                </a>
+
+                <div class="contact-clock reveal" data-clock data-reply-from="10" data-reply-until="22">
+                    <!-- The dial: midnight at the top, noon at the bottom, one turn = 24 hours. -->
+                    <div class="contact-dial">
+                        <span class="contact-dial-ring" aria-hidden="true"></span>
+                        <span class="contact-dial-hand" aria-hidden="true"></span>
+                        <span class="contact-dial-tick tick-0" aria-hidden="true" data-no-translate>0</span>
+                        <span class="contact-dial-tick tick-6" aria-hidden="true" data-no-translate>6</span>
+                        <span class="contact-dial-tick tick-12" aria-hidden="true" data-no-translate>12</span>
+                        <span class="contact-dial-tick tick-18" aria-hidden="true" data-no-translate>18</span>
+                        <span class="contact-clock-time">
+                            <span class="contact-clock-label">Time in Germany</span>
+                            <strong data-no-translate data-clock-time>--:--</strong>
+                        </span>
+                    </div>
+                    <span class="contact-clock-status">
+                        <strong data-no-translate data-clock-state>I usually answer between 10:00 and 22:00 German time.</strong>
+                        <span data-no-translate data-clock-note></span>
+                    </span>
+                    <span class="contact-clock-legend"><i aria-hidden="true"></i>Reply hours</span>
+                </div>
             </div>
+            <!-- Discord: Okami answers there faster than by email. Left: pill, headline, text and the
+                 invite button. Right: a small chat window as an illustration (aria-hidden, not real
+                 messages) with a typing indicator. Styled in home.css ("Discord"). -->
+            <section class="contact-discord reveal" aria-labelledby="contact-discord-title">
+                <div class="contact-discord-copy">
+                    <p class="contact-discord-pill"><span class="contact-discord-dot" aria-hidden="true"></span>Fastest reply</p>
+                    <h3 id="contact-discord-title">Faster on Discord.<br><span>Come say hi in the server.</span></h3>
+                    <p>I answer there a lot faster than by email – ask a question, share feedback on a project or just hang out with the community.</p>
+                    <a class="contact-discord-join" href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer"><span class="contact-discord-join-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.3 4.6 9 6c2-.4 4-.4 6 0l.7-1.4c1.7.3 3.2.8 4.6 1.6 1.5 3.2 2.1 6.5 1.7 9.9a15.4 15.4 0 0 1-4.6 2.4l-1-1.8c-2.9.7-5.9.7-8.8 0l-1 1.8a15.4 15.4 0 0 1-4.6-2.4c-.4-3.4.2-6.7 1.7-9.9 1.4-.8 2.9-1.3 4.6-1.6Z"/><circle cx="9" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>Join the server</a>
+                </div>
+                <div class="contact-discord-chat" aria-hidden="true">
+                    <div class="contact-discord-bar"><b data-no-translate>#</b><span>general</span></div>
+                    <div class="contact-discord-message">
+                        <span class="contact-discord-avatar avatar-you" data-no-translate>?</span>
+                        <div><p class="contact-discord-name">You</p><p>hey, quick question about Voidline …</p></div>
+                    </div>
+                    <div class="contact-discord-message">
+                        <span class="contact-discord-avatar avatar-okami"><img src="assets/images/okami-discord-avatar.webp?v=1" alt="" width="40" height="40"></span>
+                        <div><p class="contact-discord-name name-okami" data-no-translate>Okami</p><p>hey! sure, what’s up?</p></div>
+                    </div>
+                    <p class="contact-discord-typing"><span class="contact-discord-typing-dots"><i></i><i></i><i></i></span>Okami is typing …</p>
+                </div>
+            </section>
+
             <!-- Channel icons are copied from the stream kit (ProjectSO27_v2/shared/icons.js) so site and stream graphics match. -->
             <div class="contact-channels reveal" aria-label="Find Okami online">
                 <a class="contact-channel channel-youtube" href="https://www.youtube.com/@shadowokami04" target="_blank" rel="noopener noreferrer">
@@ -327,11 +368,12 @@
                     <strong>Streams for fun</strong>
                     <span>Gaming and relaxed streams, separate from the development work.</span>
                 </a>
-                <a class="contact-channel channel-discord" href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer">
-                    <span class="contact-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.3 4.6 9 6c2-.4 4-.4 6 0l.7-1.4c1.7.3 3.2.8 4.6 1.6 1.5 3.2 2.1 6.5 1.7 9.9a15.4 15.4 0 0 1-4.6 2.4l-1-1.8c-2.9.7-5.9.7-8.8 0l-1 1.8a15.4 15.4 0 0 1-4.6-2.4c-.4-3.4.2-6.7 1.7-9.9 1.4-.8 2.9-1.3 4.6-1.6Z"/><circle cx="9" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>
-                    <span class="contact-channel-label">Discord</span>
-                    <strong>Community and updates</strong>
-                    <span>Follow project updates, share feedback, or join the conversation.</span>
+                <!-- Ko-fi instead of a second Discord card: the Discord card above already covers the server. -->
+                <a class="contact-channel channel-kofi" href="https://ko-fi.com/W7W31TOGEY" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h12v6.25A5.25 5.25 0 0 1 10.75 18h-1.5A5.25 5.25 0 0 1 4 12.75V6.5Z"/><path d="M16 8h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M10 13.5 7.1 10.8a1.9 1.9 0 0 1 2.9-2.4 1.9 1.9 0 0 1 2.9 2.4L10 13.5Z"/></svg></span>
+                    <span class="contact-channel-label" data-no-translate>Ko-fi</span>
+                    <strong>Exclusive content</strong>
+                    <span>Support my projects and unlock exclusive paid content.</span>
                 </a>
             </div>
         </section>
@@ -399,8 +441,8 @@
     </footer>
 
     <!-- translations.js: German text for every English string. New homepage strings sit in its `home` block. -->
-    <script src="assets/js/translations.js?v=51"></script>
-    <script src="assets/js/script.js?v=12"></script>
-    <script src="assets/js/motion.js?v=4"></script>
+    <script src="assets/js/translations.js?v=54"></script>
+    <script src="assets/js/script.js?v=13"></script>
+    <script src="assets/js/motion.js?v=5"></script>
 </body>
 </html>

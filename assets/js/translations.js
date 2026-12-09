@@ -74,7 +74,6 @@
         'The vault is still growing – check back for new places, statblocks and secrets.': 'Das Archiv wächst noch – schau wieder vorbei, es kommen neue Orte, Werteblöcke und Geheimnisse dazu.',
         'Lost signal.': 'Signal verloren.',
         'The projects are still here.': 'Die Projekte sind noch da.',
-        'This page doesn’t exist (any more). Everything else is just one click away.': 'Diese Seite gibt es nicht (mehr). Alles andere ist nur einen Klick entfernt.',
         'LunaEcho Terms': 'LunaEcho-Bedingungen',
         'LunaEcho Privacy': 'LunaEcho-Datenschutz',
         'Mirrored Realms Terms': 'Bedingungen der Spiegelreiche',
@@ -85,7 +84,6 @@
         'LEGAL / IMPRESSUM': 'RECHTLICHES / IMPRESSUM',
         'VOIDLINE / PROJECT 01': 'VOIDLINE / PROJEKT 01',
         'THE MIRRORED REALMS / PROJECT 03': 'DIE SPIEGELREICHE / PROJEKT 03',
-        'THE SIGNAL ENDS / THE PROJECTS CONTINUE': 'DAS SIGNAL ENDET / DIE PROJEKTE GEHEN WEITER'
     };
 
     const home = {
@@ -135,7 +133,6 @@
         'Got a question?': 'Eine Frage?',
         'Or a weird idea?': 'Oder eine verrückte Idee?',
         'Feedback on a project, help with a Linux setup, a campaign idea or just a quick hello – I’m happy to hear from you.': 'Feedback zu einem Projekt, Hilfe beim Linux-Setup, eine Kampagnenidee oder einfach ein kurzes Hallo – ich freu mich, von dir zu hören.',
-        'Email · the best way to reach me': 'E-Mail · so erreichst du mich am besten',
         'Drop me a line.': 'Schreib mir.',
         'I read everything – even if an answer sometimes takes a few days.': 'Ich lese alles – auch wenn eine Antwort mal ein paar Tage dauert.',
         'Built for fun · shared with everyone': 'Aus Spaß gebaut · mit allen geteilt',
@@ -153,6 +150,24 @@
         'Find Okami online': 'Okami online finden',
         'Desktop shell for Hyprland and Niri': 'Desktopshell für Hyprland und Niri',
         'Written for Game Masters, with statblocks for Atlas VTT and its own silver theme, Mirrored Pages. Knock on the mirror when you get there.': 'Geschrieben für Spielleitungen, mit Werteblöcken für Atlas VTT und einem eigenen silbernen Theme, Mirrored Pages. Klopf an den Spiegel, wenn du dort bist.',
+        'New message': 'Neue Nachricht',
+        'To': 'An',
+        'Subject': 'Betreff',
+        'Hi Okami': 'Hallo Okami',
+        'Write an email': 'E-Mail schreiben',
+        'Reply hours': 'Antwortzeiten',
+        'Fastest reply': 'Schnellste Antwort',
+        'Faster on Discord.': 'Schneller auf Discord.',
+        'Come say hi in the server.': 'Sag Hallo auf dem Server.',
+        'I answer there a lot faster than by email – ask a question, share feedback on a project or just hang out with the community.': 'Dort antworte ich viel schneller als per E-Mail – stell eine Frage, gib Feedback zu einem Projekt oder häng einfach mit der Community ab.',
+        'Join the server': 'Server beitreten',
+        'general': 'allgemein',
+        'You': 'Du',
+        'hey, quick question about Voidline …': 'hey, kurze Frage zu Voidline …',
+        'hey! sure, what’s up?': 'hey! klar, was gibt’s?',
+        'Okami is typing …': 'Okami schreibt …',
+        'Exclusive content': 'Exklusive Inhalte',
+        'Support my projects and unlock exclusive paid content.': 'Unterstütze meine Projekte und schalte exklusive Bezahlinhalte frei.'
     };
 
     const voidline = {
@@ -659,7 +674,6 @@
         'Okami’s digital workshop: a hobby developer from Germany building Linux desktops, Discord bots, small automations and a whole D&D world.': 'Okamis digitale Werkstatt: ein Hobby-Entwickler aus Deutschland, der Linux-Desktops, Discord-Bots, kleine Automatisierungen und eine ganze D&D-Welt baut.',
         'Okami – welcome to my digital workshop': 'Okami – willkommen in meiner digitalen Werkstatt',
         'Building at my own pace': 'Ich entwickle in meinem eigenen Tempo',
-        'Explore the projects': 'Projekte entdecken',
         'Different ideas.': 'Verschiedene Ideen.',
         'Turns Hyprland or Niri into a complete desktop: bar, launcher, panels and a full settings app in one design, with three layouts you can switch live. Version 0.4.0 is a full rewrite.': 'Macht aus Hyprland oder Niri einen vollständigen Desktop: Leiste, Launcher, Panels und eine vollständige Einstellungs-App in einem Design, mit drei Layouts, die du live wechseln kannst. Version 0.4.0 ist komplett neu geschrieben.',
         'A modular, open-source Discord community platform with Self-Hosted, free Cloud, and managed Custom deployment paths.': 'Eine modulare Open-Source-Plattform für Discord-Communitys mit Self-Hosted, kostenlosem Cloud-Dienst und verwaltetem Custom-Betrieb.',
@@ -670,8 +684,6 @@
         'Browse the projects that already have source available.': 'Entdecke die Projekte, deren Quellcode bereits verfügbar ist.',
         'Streams for fun': 'Streams zum Spaß',
         'Gaming and relaxed streams, separate from the development work.': 'Gaming und entspannte Streams, getrennt von der Entwicklungsarbeit.',
-        'Community and updates': 'Community und Updates',
-        'Follow project updates, share feedback, or join the conversation.': 'Verfolge Projektupdates, teile Feedback oder komm ins Gespräch.',
 
 
 
@@ -849,27 +861,53 @@
         'Apply permissions, deployment capabilities, service limits, and server configuration.': 'Berechtigungen, Betriebsfunktionen, Dienstlimits und Serverkonfiguration anzuwenden.',
     };
 
-    const notFound = {
+    // Error pages (404, 403, 500, 503) – all four are built by tools/build-error-pages.mjs and share this dictionary.
+    const errorPages = {
         'Page Not Found | Okami': 'Seite nicht gefunden | Okami',
+        'Access Denied | Okami': 'Zugriff verweigert | Okami',
+        'Server Error | Okami': 'Serverfehler | Okami',
+        'Be Right Back | Okami': 'Gleich zurück | Okami',
         'This path does not lead anywhere, but the Okami projects are still close by.': 'Dieser Pfad führt nirgendwohin, aber die Okami-Projekte sind weiterhin ganz in der Nähe.',
-        'LOST SIGNAL': 'SIGNAL VERLOREN',
-        'Home': 'Startseite',
-        'Projects': 'Projekte',
-        'ERROR / 404': 'FEHLER / 404',
-        'This path': 'Dieser Pfad',
-        'fades here.': 'verblasst hier.',
-        'The page may have moved, changed its name, or never existed. Nothing is broken on your side. Choose a known path and we will get you back.': 'Die Seite wurde möglicherweise verschoben, umbenannt oder hat nie existiert. Auf deiner Seite ist nichts kaputt. Wähle einen bekannten Pfad und wir bringen dich zurück.',
+        'This part of the site is not public, but the Okami projects are one click away.': 'Dieser Teil der Seite ist nicht öffentlich, aber die Okami-Projekte sind nur einen Klick entfernt.',
+        'Something went wrong on the server. Please try again in a moment.': 'Auf dem Server ist etwas schiefgelaufen. Bitte versuch es gleich noch einmal.',
+        'The site is taking a short break. Please check back in a few minutes.': 'Die Seite macht eine kurze Pause. Schau in ein paar Minuten wieder vorbei.',
+        'ERROR': 'FEHLER',
+        'NOT FOUND': 'NICHT GEFUNDEN',
+        'NO ACCESS': 'KEIN ZUGRIFF',
+        'SERVER ERROR': 'SERVERFEHLER',
+        'BE RIGHT BACK': 'GLEICH ZURÜCK',
+        'Lost signal.': 'Signal verloren.',
+        'This page isn’t on air.': 'Diese Seite ist nicht auf Sendung.',
+        'The page may have moved, changed its name or never existed. Nothing is broken on your side – pick one of the known paths and you’re back on track.': 'Die Seite wurde vielleicht verschoben, umbenannt oder hat nie existiert. Auf deiner Seite ist nichts kaputt – nimm einen der bekannten Wege und du bist wieder auf Kurs.',
+        'Backstage only.': 'Nur Backstage.',
+        'This door stays closed.': 'Diese Tür bleibt zu.',
+        'You’ve found a part of the site that isn’t meant to be public. Nothing is broken on your side – everything worth seeing is just one click away.': 'Du hast einen Teil der Seite gefunden, der nicht öffentlich ist. Auf deiner Seite ist nichts kaputt – alles Sehenswerte ist nur einen Klick entfernt.',
+        'Technical difficulties.': 'Technische Probleme.',
+        'Please stand by.': 'Bitte warten.',
+        'Something went wrong on my side, not yours. Try again in a moment – if it keeps happening, I’d be glad if you let me know.': 'Bei mir ist etwas schiefgelaufen, nicht bei dir. Versuch es gleich noch einmal – wenn es öfter passiert, freue ich mich, wenn du mir Bescheid gibst.',
+        'Be right back.': 'Gleich zurück.',
+        'The site is taking a short break.': 'Die Seite macht eine kurze Pause.',
+        'I’m probably updating something right now. Check back in a few minutes – in the meantime, come say hi on Discord.': 'Wahrscheinlich aktualisiere ich gerade etwas. Schau in ein paar Minuten wieder vorbei – bis dahin sag gern auf Discord Hallo.',
         'Return home': 'Zur Startseite',
-        'Explore the projects': 'Projekte entdecken',
-        'A broken portal displaying error 404': 'Ein zerbrochenes Portal mit dem Fehler 404',
-        'NO SIGNAL': 'KEIN SIGNAL',
-        'KNOWN PATHS': 'BEKANNTE PFADE',
-        'Pick another door.': 'Wähle eine andere Tür.',
+        'See the projects': 'Zu den Projekten',
+        'Try again': 'Nochmal versuchen',
+        'Let me know': 'Sag mir Bescheid',
+        'Join the Discord': 'Zum Discord',
+        'nothing lives at this address': 'unter dieser Adresse wohnt nichts',
+        'access denied': 'Zugriff verweigert',
+        'the server tripped over something': 'der Server ist über etwas gestolpert',
+        'down for a quick update': 'kurz offline für ein Update',
+        'try one of the known paths below': 'probier einen der bekannten Wege unten',
+        'Pick another door.': 'Nimm eine andere Tür.',
+        'KNOWN PATHS': 'BEKANNTE WEGE',
+        'The digital workshop – every project at a glance.': 'Die digitale Werkstatt – alle Projekte auf einen Blick.',
+        'Go home': 'Zur Startseite',
         'A desktop shell for Hyprland and Niri.': 'Eine Desktopshell für Hyprland und Niri.',
         'A modular open-source Discord platform.': 'Eine modulare Open-Source-Plattform für Discord.',
         'An open-source D&D 5.5e world setting.': 'Ein Open-Source-Weltsetting für D&D 5.5e.',
-        'Open project →': 'Projekt öffnen →',
-        'THE SIGNAL ENDS / THE PROJECTS CONTINUE': 'DAS SIGNAL ENDET / DIE PROJEKTE GEHEN WEITER',
+        'Open project': 'Projekt öffnen',
+        'Not what you were looking for?': 'Nicht das, was du gesucht hast?',
+        'Everything else is just one click away.': 'Alles andere ist nur einen Klick entfernt.',
         'Return home ↑': 'Zur Startseite ↑'
     };
 
@@ -1095,11 +1133,17 @@
         'Content and links': 'Inhalte und Links',
         'I write the content of these pages with care, but cannot guarantee that it is complete, correct, and current at all times. Links to other websites lead to content I do not control; I am not responsible for it. If I learn of unlawful content on a linked page, I remove the link.': 'Ich erstelle die Inhalte dieser Seiten mit Sorgfalt, kann aber nicht garantieren, dass sie jederzeit vollständig, richtig und aktuell sind. Links zu anderen Websites führen zu Inhalten, auf die ich keinen Einfluss habe; für sie bin ich nicht verantwortlich. Erfahre ich von rechtswidrigen Inhalten auf einer verlinkten Seite, entferne ich den Link.',
         'Home': 'Startseite',
-        'Germany': 'Deutschland'
+        'Germany': 'Deutschland',
+        'Who’s behind this site.': 'Wer hinter dieser Seite steckt.',
+        'This notice covers': 'Dieses Impressum gilt für',
+        'Contact': 'Kontakt'
     };
 
     const pageTranslations = {
-        '404.html': notFound,
+        '404.html': errorPages,
+        '403.html': errorPages,
+        '500.html': errorPages,
+        '503.html': errorPages,
         'index.html': home,
         'voidline.html': voidline,
         'mirrorgate.html': mirrorgate,
@@ -1121,8 +1165,10 @@
         '/Voidline': 'voidline.html',
         '/Impressum': 'impressum.html'
     };
-    const fileName = document.documentElement.dataset.page === '404'
-        ? '404.html'
+    // Error pages carry their code in <html data-page="…">, because nginx shows them at any address.
+    const errorCode = document.documentElement.dataset.page;
+    const fileName = /^\d{3}$/.test(errorCode ?? '')
+        ? `${errorCode}.html`
         : cleanRoutePages[cleanPath] || window.location.pathname.split('/').pop() || 'index.html';
     const translations = { ...common, ...(pageTranslations[fileName] || {}), ...redesign };
     const originalText = new WeakMap();

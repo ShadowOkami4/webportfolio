@@ -1,4 +1,4 @@
-/* Project pages (Voidline, LunaEcho, legal documents) and the 404 page.
+/* Project pages (Voidline, LunaEcho, legal documents). The error pages have their own error.css.
    Consolidated from the previous design's three layers; colours come from the
    area's M3 scheme (tokens.css), shapes and motion from base.css. */
 
@@ -13,8 +13,6 @@
 .legal-support-strip > span,
 .legal-toc p,
 .legal-section > p:first-child,
-.error-route > span,
-.error-orbit small,
 .voidline-hero-shot figcaption {
     font-size: .74rem;
     font-weight: 650;
@@ -33,9 +31,6 @@
 .legal-doc-card h3,
 .legal-title,
 .legal-section h2,
-.error-copy h1,
-.error-orbit strong,
-.error-route > strong,
 .detail-title,
 .detail-stats strong {
     font-stretch: var(--display-stretch);
@@ -286,53 +281,128 @@
 .deletion-steps { margin: 22px 0; padding: 0; list-style: none; counter-reset: deletion; }
 .deletion-steps li { position: relative; padding: 18px 18px 18px 62px; border-bottom: 1px solid var(--line); counter-increment: deletion; }
 .deletion-steps li::before { position: absolute; top: 16px; left: 10px; display: grid; width: 36px; height: 36px; place-items: center; color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); clip-path: var(--shape-cookie6); content: counter(deletion); font-weight: 800; }
-.legal-footer { margin-top: 0; }
 
-/* ─── 404 ────────────────────────────────────────────────────────────────── */
+/* ─── Impressum ──────────────────────────────────────────────────────────────
+   pages/impressum.html (body.imprint-page). The legal text stays as it was; the layout follows the
+   stream kit: a two-tone title, an "ID card" with provider and contact (sections 01 and 02) and the
+   other sections as numbered rows. Colours come from the page's own tokens. */
+.imprint-page { --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace; }
+.imprint-main { width: var(--page); margin-inline: auto; padding-bottom: 40px; }
 
-.error-page { min-height: 100svh; }
-.error-main { width: var(--page); margin: 0 auto; }
-.error-stage { display: grid; min-height: calc(100svh - 84px); padding: clamp(60px, 8vw, 110px) 0 84px; grid-template-columns: minmax(0, 1.05fr) minmax(360px, .78fr); align-items: center; gap: clamp(48px, 8vw, 120px); }
-.error-copy { position: relative; z-index: 2; }
-.error-copy h1 { display: grid; margin: 16px 0 30px; font-size: clamp(4.6rem, 9.4vw, 8.6rem); line-height: .86; text-transform: uppercase; }
-.error-copy h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--md-sys-color-primary); }
-.error-copy > p:not(.eyebrow) { max-width: 650px; color: var(--ink-soft); font-size: clamp(1.05rem, 1.45vw, 1.22rem); }
-.error-copy .detail-actions { margin-top: 32px; }
-.error-visual { isolation: isolate; position: relative; display: grid; width: min(100%, 520px); aspect-ratio: 1; place-items: center; justify-self: end; }
-/* A cookie shape that has lost a bite – the page that is missing. */
-.error-orbit {
+/* Hero: big condensed title, second line in the primary colour; the lead sits bottom-right. */
+.imprint-hero { display: grid; padding: 68px 0 44px; grid-template-columns: minmax(0, 1.3fr) minmax(260px, .55fr); align-items: end; gap: 48px; }
+.imprint-title {
+    margin: 18px 0 0;
+    font-size: clamp(3.6rem, 8.6vw, 8rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: .88;
+    text-transform: none;
+}
+.imprint-title span { display: block; text-transform: uppercase; }
+.imprint-title em { display: block; margin-top: 10px; color: var(--md-sys-color-primary); font-size: .5em; font-style: normal; line-height: 1; }
+.imprint-lead { margin: 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+
+/* Small mono label above each block ("01 / Information according to § 5 DDG"). */
+.imprint-label {
+    margin: 0;
+    color: var(--md-sys-color-primary);
+    font-family: var(--mono);
+    font-size: .74rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+/* ID card: logo mark · provider · contact, with the "covers" chips along the bottom. */
+.imprint-card {
     position: relative;
     display: grid;
-    width: 84%;
-    aspect-ratio: 1;
-    place-items: center;
-    background: linear-gradient(150deg, color-mix(in srgb, var(--md-sys-color-primary-container) 55%, transparent), var(--md-sys-color-secondary-container));
-    clip-path: var(--shape-cookie9);
-    transition: clip-path var(--spring-slow-duration) var(--spring-slow);
+    overflow: hidden;
+    padding: clamp(26px, 3.4vw, 44px);
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px clamp(28px, 4vw, 56px);
+    border-radius: var(--shape-xxl);
+    background:
+        radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--md-sys-color-primary-container) 34%, transparent), transparent 60%),
+        var(--md-sys-color-surface-container);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06);
+    transition: border-radius var(--spring-default-duration) var(--spring-default);
 }
-.error-visual:hover .error-orbit { clip-path: var(--shape-burst); }
-.error-ring { position: absolute; border-radius: 50%; pointer-events: none; }
-.error-ring-outer { inset: -2%; z-index: -1; background: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); clip-path: var(--shape-sunny); border-radius: 0; animation: spin 60s linear infinite; }
-.error-ring-inner { display: none; }
-.error-scan { position: absolute; top: 50%; left: -15%; width: 130%; height: 2px; background: linear-gradient(90deg, transparent, var(--md-sys-color-tertiary), transparent); animation: error-scan 5.5s ease-in-out infinite; }
-.error-orbit p { display: grid; margin: 0; place-items: center; line-height: 1; }
-.error-orbit strong { color: var(--md-sys-color-on-primary-container); font-size: clamp(6.5rem, 12vw, 10rem); }
-.error-orbit small { margin-top: 10px; color: var(--md-sys-color-on-primary-container); opacity: .8; }
-.error-shard { position: absolute; width: 34px; height: 34px; background: var(--md-sys-color-tertiary); clip-path: var(--shape-clover); animation: spin 14s linear infinite; }
-.error-shard-one { top: 6%; right: 10%; }
-.error-shard-two { bottom: 12%; left: 2%; width: 24px; height: 24px; background: var(--md-sys-color-primary); clip-path: var(--shape-gem); animation-direction: reverse; }
-.error-shard-three { top: 25%; left: -4%; width: 18px; height: 18px; clip-path: var(--shape-cookie4); }
-.error-routes { padding: 24px 0 100px; }
-.error-routes-heading { display: flex; margin-bottom: 28px; align-items: end; justify-content: space-between; gap: 24px; }
-.error-routes-heading h2 { margin: 0; font-size: clamp(2.4rem, 5vw, 4.6rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); }
-.error-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.error-route { display: grid; min-height: 250px; padding: 27px; align-content: start; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container); transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects); }
-.error-route:hover { border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-high); }
-.error-route > span { color: var(--md-sys-color-primary); }
-.error-route > strong { margin: 30px 0 10px; font-size: clamp(2rem, 3vw, 2.9rem); line-height: 1; }
-.error-route > small { color: var(--muted); font-size: .88rem; line-height: 1.55; }
-.error-route > b { margin-top: auto; padding-top: 24px; color: var(--ink); font-size: .88rem; }
-@keyframes error-scan { 0%, 18% { opacity: 0; transform: translateY(-120px); } 38%, 62% { opacity: .8; } 82%, 100% { opacity: 0; transform: translateY(120px); } }
+.imprint-card:hover { border-radius: var(--shape-xl); }
+/* The logo on a slowly turning cookie – the logo itself is never stretched (object-fit: contain). */
+.imprint-card-mark { position: relative; display: grid; width: 112px; height: 112px; place-items: center; }
+.imprint-card-mark::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(140deg, var(--md-sys-color-primary-container), var(--md-sys-color-secondary-container));
+    clip-path: var(--shape-cookie12);
+    animation: spin 40s linear infinite;
+}
+.imprint-card-mark img { position: relative; width: 70%; height: 70%; object-fit: contain; }
+.imprint-card-part { min-width: 0; }
+.imprint-card-part h2 {
+    margin: 10px 0 16px;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: 1;
+}
+.imprint-card-part > p:not(.imprint-label) { margin: 0 0 18px; color: var(--ink-soft); }
+.imprint-address { display: grid; gap: 2px; color: var(--ink-soft); font-size: 1.1rem; font-style: normal; line-height: 1.55; }
+.imprint-address strong { color: var(--ink); font-size: 1.2rem; }
+/* Email as a filled pill button; the arrow slides on hover. */
+.imprint-email {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 52px;
+    padding: 0 20px 0 22px;
+    align-items: center;
+    gap: 12px;
+    border-radius: var(--shape-full);
+    color: var(--md-sys-color-on-primary);
+    background: var(--md-sys-color-primary);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: border-radius var(--spring-fast-duration) var(--spring-fast), transform var(--spring-fast-duration) var(--spring-fast);
+}
+.imprint-email:hover { border-radius: var(--shape-lg); }
+.imprint-email:active { transform: scale(.97); }
+.imprint-email svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate var(--spring-fast-duration) var(--spring-fast); }
+.imprint-email:hover svg { translate: 4px 0; }
+.imprint-covers { display: flex; padding-top: 22px; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-top: 1px solid var(--line); }
+.imprint-covers p { margin: 0; color: var(--muted); font-family: var(--mono); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
+.imprint-covers ul { display: flex; margin: 0; padding: 0; flex-wrap: wrap; gap: 8px; list-style: none; }
+.imprint-covers li { padding: 7px 14px; border-radius: var(--shape-full); color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); font-size: .86rem; font-weight: 650; }
+
+/* Rows: label left, heading and text right, divided by hairlines. */
+.imprint-rows { margin-top: 28px; }
+.imprint-row { display: grid; padding: 34px 0; grid-template-columns: minmax(200px, .42fr) minmax(0, 1fr); gap: 16px 48px; border-bottom: 1px solid var(--line); }
+.imprint-row:last-child { border-bottom: 0; }
+.imprint-row .imprint-label { padding-top: 10px; line-height: 1.6; }
+.imprint-row h2 {
+    margin: 0 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: 1.05;
+}
+.imprint-row p:not(.imprint-label) { max-width: 720px; margin: 0; color: var(--ink-soft); line-height: 1.65; }
+
+@media (max-width: 920px) {
+    .imprint-hero { grid-template-columns: 1fr; gap: 22px; }
+    .imprint-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .imprint-card-mark { width: 84px; height: 84px; grid-column: 1 / -1; }
+    .imprint-row { grid-template-columns: 1fr; }
+    .imprint-row .imprint-label { padding-top: 0; }
+}
+@media (max-width: 680px) {
+    .imprint-hero { padding-top: 40px; }
+    .imprint-card { grid-template-columns: 1fr; border-radius: var(--shape-xl-inc); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .imprint-card-mark::before { animation: none; }
+}
 
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 
@@ -351,7 +421,6 @@
 @media (max-width: 920px) {
     .detail-hero,
     .legal-hero,
-    .error-stage { grid-template-columns: 1fr; }
     .detail-hero { padding-top: 48px; }
     .detail-visual { width: min(100%, 620px); min-height: 480px; justify-self: center; }
     .detail-section-head,
@@ -362,7 +431,6 @@
     .legal-doc-grid,
     .voidline-feature-groups,
     .voidline-styles,
-    .error-route-grid { grid-template-columns: 1fr; }
     .voidline-hero-copy { grid-template-columns: 1fr; }
     .voidline-hero-copy .detail-breadcrumb,
     .voidline-title-lockup,
@@ -376,7 +444,6 @@
     .legal-toc { position: static; }
     .legal-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .legal-toc p { grid-column: 1 / -1; }
-    .error-visual { width: min(72vw, 480px); justify-self: center; }
 }
 
 @media (max-width: 680px) {
@@ -406,13 +473,6 @@
     .legal-toc { grid-template-columns: 1fr; }
     .legal-toc p { grid-column: 1; }
     .legal-section { padding-bottom: 44px; margin-bottom: 44px; }
-    .error-stage { min-height: auto; padding: 44px 0 70px; gap: 50px; }
-    .error-copy h1 { font-size: clamp(3.6rem, 17vw, 5rem); }
-    .error-copy .detail-actions { display: grid; }
-    .error-copy .button { width: 100%; }
-    .error-visual { width: min(88vw, 380px); }
-    .error-routes-heading { align-items: flex-start; flex-direction: column; }
-    .error-route { min-height: 190px; padding: 23px 21px; }
 }
 
 @media print {
