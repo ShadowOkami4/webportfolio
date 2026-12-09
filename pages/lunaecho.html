@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=9">
     <link rel="stylesheet" href="../assets/css/projects.css?v=8">
-    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=12">
+    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=13">
     <link rel="stylesheet" href="../assets/css/motion.css?v=9">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
@@ -239,37 +239,69 @@
 
         <section class="detail-section le-section" id="modules" aria-labelledby="modules-title">
             <div class="detail-section-head reveal"><div class="section-label"><span>02</span> Modules</div><h2 id="modules-title">Enable what matters.<br>Leave the rest quiet.</h2><p>All fourteen are built. Each is its own module; turn on what your server needs.</p></div>
-            <div class="le-modules">
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-shield"/></svg></span><h3>Moderation &amp; Safety</h3><p>Warnings, timeouts, kicks, bans, purges, and case history. AutoMod with four profiles, ten rules, and a banned-word filter.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-wave"/></svg></span><h3>Welcome &amp; Onboarding</h3><p>Welcome and goodbye messages with picture cards, a welcome DM, autoroles, and a verification button.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tag"/></svg></span><h3>Roles</h3><p>Self-assignable role menus with buttons or a drop-down.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-ticket"/></svg></span><h3>Support &amp; Tickets</h3><p>Private ticket threads with claim, close, and a transcript file. Custom keeps full transcripts to search in the dashboard.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-levels"/></svg></span><h3>Levels &amp; Rewards</h3><p>Message and voice XP, role rewards, /rank, and a leaderboard.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-mic"/></svg></span><h3>Voice Rooms</h3><p>Join-to-create rooms. Owners rename, limit, lock, hide, and hand them over with /room.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-log"/></svg></span><h3>Logs</h3><p>Messages, members, server changes, voice, and moderation cases, each to its own channel.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-star"/></svg></span><h3>Starboard</h3><p>Messages that collect enough ⭐ are reposted to a highlights channel.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-cake"/></svg></span><h3>Birthdays</h3><p>Members save their birthday; LunaEcho congratulates them in your time zone and gives a role for the day.</p></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-music"/></svg></span><h3>Music</h3><p>Play, queue, loop, shuffle, and volume through a Lavalink audio node, with an optional DJ role.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-gift"/></svg></span><h3>Giveaways</h3><p>Timed giveaways with a join button, an optional required role, and rerolls.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bolt"/></svg></span><h3>Automation</h3><p>Rules with keyword, join, or schedule triggers, conditions, and actions.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bell"/></svg></span><h3>Social Notifications</h3><p>New YouTube videos and Twitch streams, posted to your channel.</p> <span class="le-module-tag">Custom &amp; Self-Hosted</span></article>
-                <article class="le-module reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tool"/></svg></span><h3>Utilities</h3><p>Reminders with /remind, and server, user, and bot info with /info.</p></article>
-                <article class="le-module le-module-future reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-plus"/></svg></span><h3>Built to expand</h3><p>New modules can be added later without turning LunaEcho into separate bots.</p></article>
+            <!-- The modules as a dashboard panel: every row has a working demo switch.
+                 luna-modules.js dims a row when it is switched off and keeps the count. -->
+            <div class="le-console reveal" data-modules>
+                <div class="le-console-bar">
+                    <p class="le-console-path" data-no-translate>dashboard / your-server / modules</p>
+                    <p class="le-console-count"><strong data-modules-on>14</strong><span>/ 14</span> <span>modules on</span></p>
+                </div>
+                <ul class="le-switches">
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-shield"/></svg></span><div><h3 id="mod-moderation">Moderation &amp; Safety</h3><p>Warnings, timeouts, kicks, bans, purges, and case history. AutoMod with four profiles, ten rules, and a banned-word filter.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-moderation" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-wave"/></svg></span><div><h3 id="mod-welcome">Welcome &amp; Onboarding</h3><p>Welcome and goodbye messages with picture cards, a welcome DM, autoroles, and a verification button.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-welcome" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tag"/></svg></span><div><h3 id="mod-roles">Roles</h3><p>Self-assignable role menus with buttons or a drop-down.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-roles" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-ticket"/></svg></span><div><h3 id="mod-tickets">Support &amp; Tickets</h3><p>Private ticket threads with claim, close, and a transcript file. Custom keeps full transcripts to search in the dashboard.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-tickets" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-levels"/></svg></span><div><h3 id="mod-levels">Levels &amp; Rewards</h3><p>Message and voice XP, role rewards, /rank, and a leaderboard.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-levels" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-mic"/></svg></span><div><h3 id="mod-voice">Voice Rooms</h3><p>Join-to-create rooms. Owners rename, limit, lock, hide, and hand them over with /room.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-voice" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-log"/></svg></span><div><h3 id="mod-logs">Logs</h3><p>Messages, members, server changes, voice, and moderation cases, each to its own channel.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-logs" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-star"/></svg></span><div><h3 id="mod-starboard">Starboard</h3><p>Messages that collect enough ⭐ are reposted to a highlights channel.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-starboard" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-cake"/></svg></span><div><h3 id="mod-birthdays">Birthdays</h3><p>Members save their birthday; LunaEcho congratulates them in your time zone and gives a role for the day.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-birthdays" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-music"/></svg></span><div><h3 id="mod-music">Music</h3><p>Play, queue, loop, shuffle, and volume through a Lavalink audio node, with an optional DJ role.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-music" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-gift"/></svg></span><div><h3 id="mod-giveaways">Giveaways</h3><p>Timed giveaways with a join button, an optional required role, and rerolls.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-giveaways" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bolt"/></svg></span><div><h3 id="mod-automation">Automation</h3><p>Rules with keyword, join, or schedule triggers, conditions, and actions.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-automation" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bell"/></svg></span><div><h3 id="mod-social">Social Notifications</h3><p>New YouTube videos and Twitch streams, posted to your channel.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-social" data-module-toggle><i></i></button></li>
+                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tool"/></svg></span><div><h3 id="mod-utilities">Utilities</h3><p>Reminders with /remind, and server, user, and bot info with /info.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-utilities" data-module-toggle><i></i></button></li>
+                </ul>
+                <div class="le-console-foot">
+                    <div class="le-console-future"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-plus"/></svg></span><div><h3>Built to expand</h3><p>New modules can be added later without turning LunaEcho into separate bots.</p></div></div>
+                    <div class="le-console-note"><p class="le-note-label">Module settings</p><h3>Configuration stays yours.</h3><p>Try the switches. Turning a module off stops it but keeps its settings.</p><p class="le-console-legend"><span class="le-module-tag">Custom &amp; Self-Hosted</span> <span>Not part of Cloud.</span></p></div>
+                </div>
             </div>
-            <aside class="le-note reveal"><div class="le-toggle-demo" aria-hidden="true"><span>Tickets</span><i></i></div><div><p class="le-note-label">Module settings</p><h3>Configuration stays yours.</h3><p>Turning a module off stops it but keeps its settings.</p></div></aside>
         </section>
 
         <section class="detail-section le-section" id="architecture" aria-labelledby="architecture-title">
             <div class="detail-section-head reveal"><div class="section-label"><span>03</span> Platform foundation</div><h2 id="architecture-title">One codebase.<br>Three runtime modes.</h2><p>Self-Hosted, Cloud and Custom are modes of one bot, not separate products.</p></div>
-            <div class="le-rail reveal" aria-label="LunaEcho runtime modes"><span>SELF_HOSTED</span><i></i><span>CLOUD_SHARED</span><i></i><span>CLOUD_CUSTOM</span></div>
-            <div class="le-facts">
-                <article class="le-fact reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-code"/></svg></span><p class="le-plan-kicker">Foundation</p><h3>TypeScript throughout</h3><p>One typed codebase for the bot, the dashboard, and the Custom orchestrator.</p><div class="detail-tags"><span>Node.js</span><span>discord.js</span><span>Next.js</span><span>PostgreSQL</span><span>Lavalink</span><span>Docker</span></div></article>
-                <article class="le-fact le-fact-accent reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-lock"/></svg></span><p class="le-plan-kicker">Custom token security</p><h3>A bot token is a password.</h3><p>Encrypted at rest, never logged, never shown again.</p></article>
-                <article class="le-fact reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-layers"/></svg></span><p class="le-plan-kicker">Two permission layers</p><h3>Discord access is not billing access.</h3><p>Manage Server opens a server's settings; only a Custom bot's owner sees its billing and its servers.</p></article>
-                <article class="le-fact reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-help"/></svg></span><p class="le-plan-kicker">Support boundaries</p><h3>Responsibility follows hosting.</h3><p>Self-Hosted: docs and community. Cloud: best effort. Custom: managed support.</p></article>
+            <!-- One codebase in the middle, the three runtime modes on its orbit. -->
+            <div class="le-arch">
+                <article class="le-orbit reveal">
+                    <div class="le-orbit-map" aria-hidden="true">
+                        <span class="le-orbit-ring"></span>
+                        <span class="le-orbit-core"><b data-no-translate>TS</b></span>
+                        <span class="le-orbit-node le-orbit-self"><i></i><b data-no-translate>SELF_HOSTED</b></span>
+                        <span class="le-orbit-node le-orbit-cloud"><i></i><b data-no-translate>CLOUD_SHARED</b></span>
+                        <span class="le-orbit-node le-orbit-custom"><i></i><b data-no-translate>CLOUD_CUSTOM</b></span>
+                    </div>
+                    <ul class="le-orbit-modes" aria-label="LunaEcho runtime modes">
+                        <li class="le-orbit-self"><b data-no-translate>SELF_HOSTED</b><span>Your server, your bot</span></li>
+                        <li class="le-orbit-cloud"><b data-no-translate>CLOUD_SHARED</b><span>The official bot</span></li>
+                        <li class="le-orbit-custom"><b data-no-translate>CLOUD_CUSTOM</b><span>Your bot, hosted by LunaEcho</span></li>
+                    </ul>
+                    <div class="le-orbit-copy">
+                        <p class="le-plan-kicker">Foundation</p>
+                        <h3>TypeScript throughout</h3>
+                        <p>One typed codebase for the bot, the dashboard, and the Custom orchestrator.</p>
+                        <div class="detail-tags"><span>Node.js</span><span>discord.js</span><span>Next.js</span><span>PostgreSQL</span><span>Lavalink</span><span>Docker</span></div>
+                    </div>
+                </article>
+                <div class="le-arch-facts">
+                    <article class="le-fact le-fact-accent reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-lock"/></svg></span><div><p class="le-plan-kicker">Custom token security</p><h3>A bot token is a password.</h3><p>Encrypted at rest, never logged, never shown again.</p></div></article>
+                    <article class="le-fact reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-layers"/></svg></span><div><p class="le-plan-kicker">Two permission layers</p><h3>Discord access is not billing access.</h3><p>Manage Server opens a server's settings; only a Custom bot's owner sees its billing and its servers.</p></div></article>
+                    <article class="le-fact reveal"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-help"/></svg></span><div><p class="le-plan-kicker">Support boundaries</p><h3>Responsibility follows hosting.</h3><p>Self-Hosted: docs and community. Cloud: best effort. Custom: managed support.</p></div></article>
+                </div>
             </div>
+            <!-- Custom onboarding: eight stops on one line, the last one lit. -->
             <div class="le-flow reveal" aria-labelledby="custom-flow-title">
-                <div><p class="detail-badge">Custom onboarding</p><h3 id="custom-flow-title">From product choice to your own managed bot.</h3></div>
+                <div class="le-flow-head"><p class="detail-badge">Custom onboarding</p><h3 id="custom-flow-title">From product choice to your own managed bot.</h3></div>
                 <ol><li><span>01</span>Sign in with Discord</li><li><span>02</span>Get Custom and pick your bots</li><li><span>03</span>Create a Discord application</li><li><span>04</span>Paste its bot token</li><li><span>05</span>LunaEcho starts your bot</li><li><span>06</span>Invite it to your servers</li><li><span>07</span>Configure modules</li><li><span>08</span>Add or remove bots any time</li></ol>
             </div>
         </section>
@@ -287,11 +319,35 @@
 
         <section class="detail-section le-section luna-legal-section" id="legal" aria-labelledby="legal-title">
             <div class="detail-section-head reveal"><div class="section-label"><span>05</span> Legal &amp; privacy</div><h2 id="legal-title">Clear rules.<br>Transparent data use.</h2><p>Public Terms and Privacy Policy for users, server admins and Discord’s app review.</p></div>
-            <div class="legal-doc-grid">
-                <a class="legal-doc-card reveal" href="/LunaEcho/Terms"><div class="legal-doc-card-top"><span>Document / 01</span><strong>Effective 27 August 2026</strong></div><div><p>Service rules</p><h3>Terms of Service</h3><span>Acceptable use, deployment responsibilities, service availability, and pre-release conditions.</span></div><b>Read the Terms <span aria-hidden="true">&nearr;</span></b></a>
-                <a class="legal-doc-card legal-doc-card-privacy reveal" href="/LunaEcho/Privacy"><div class="legal-doc-card-top"><span>Document / 02</span><strong>Effective 27 August 2026</strong></div><div><p>Data transparency</p><h3>Privacy Policy</h3><span>Data categories, token safeguards, retention, service providers, security, and deletion requests.</span></div><b>Read the Policy <span aria-hidden="true">&nearr;</span></b></a>
+            <!-- The two documents as paper sheets peeking out of their cards, and the
+                 data request as its own card beside them. -->
+            <div class="le-legal">
+                <div class="le-docs">
+                    <a class="le-doc reveal" href="/LunaEcho/Terms">
+                        <span class="le-doc-sheet" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span class="le-doc-meta"><span>Document / 01</span><strong>Effective 27 August 2026</strong></span>
+                        <span class="le-doc-kicker">Service rules</span>
+                        <h3>Terms of Service</h3>
+                        <span class="le-doc-text">Acceptable use, deployment responsibilities, service availability, and pre-release conditions.</span>
+                        <b>Read the Terms <span aria-hidden="true">&nearr;</span></b>
+                    </a>
+                    <a class="le-doc le-doc-privacy reveal" href="/LunaEcho/Privacy">
+                        <span class="le-doc-sheet" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span class="le-doc-meta"><span>Document / 02</span><strong>Effective 27 August 2026</strong></span>
+                        <span class="le-doc-kicker">Data transparency</span>
+                        <h3>Privacy Policy</h3>
+                        <span class="le-doc-text">Data categories, token safeguards, retention, service providers, security, and deletion requests.</span>
+                        <b>Read the Policy <span aria-hidden="true">&nearr;</span></b>
+                    </a>
+                </div>
+                <aside class="le-request reveal">
+                    <span class="le-note-icon"><svg aria-hidden="true"><use href="#le-i-shield"/></svg></span>
+                    <p class="le-note-label">Data requests</p>
+                    <h3>Access, correction, or deletion.</h3>
+                    <p>Discord users and authorized server administrators can follow the published request process or contact <a href="mailto:service@shadowokami.de?subject=LunaEcho%20Data%20Request">service@shadowokami.de</a>.</p>
+                    <a class="button" href="/LunaEcho/Privacy#your-rights">View instructions &rarr;</a>
+                </aside>
             </div>
-            <aside class="legal-support-strip reveal"><span>Data requests</span><div><h3>Access, correction, or deletion.</h3><p>Discord users and authorized server administrators can follow the published request process or contact <a href="mailto:service@shadowokami.de?subject=LunaEcho%20Data%20Request">service@shadowokami.de</a>.</p></div><a href="/LunaEcho/Privacy#your-rights">View instructions &rarr;</a></aside>
         </section>
 
         <section class="detail-cta le-cta">
@@ -368,9 +424,10 @@
 
         <p class="footer-wordmark" aria-hidden="true">LUNAECHO</p>
     </footer>
-    <script src="../assets/js/translations.js?v=61"></script>
+    <script src="../assets/js/translations.js?v=62"></script>
     <script src="../assets/js/script.js?v=13"></script>
     <script src="../assets/js/motion.js?v=5"></script>
     <script src="../assets/js/luna-pricing.js?v=2"></script>
+    <script src="../assets/js/luna-modules.js?v=1"></script>
 </body>
 </html>

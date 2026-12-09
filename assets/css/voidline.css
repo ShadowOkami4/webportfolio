@@ -156,11 +156,70 @@
 /* ─── Closing call to action: a sky of shapes on the void ───────────────── */
 .voidline-page .detail-cta { background: radial-gradient(90% 120% at 100% 100%, color-mix(in srgb, var(--vl-violet) 34%, transparent), transparent 60%), radial-gradient(60% 80% at 0% 0%, color-mix(in srgb, var(--vl-teal) 14%, transparent), transparent 60%), var(--md-sys-color-surface-container-low); }
 
+/* ─── Where it started: the video in a Voidline window ──────────────────── */
+
+/* The way from 0.3.0dev to 0.4.0: two stops on one line. The old version is an
+   outlined lilac cookie, the current one a filled teal sunny. */
+.vl-versions { position: relative; display: grid; margin: 0 0 30px; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; list-style: none; }
+.vl-versions::before { position: absolute; top: 13px; right: 50%; left: 28px; height: 2px; content: ""; background: linear-gradient(90deg, var(--vl-lilac), var(--vl-teal)); opacity: .55; }
+.vl-versions li { position: relative; display: grid; padding-top: 40px; gap: 2px; }
+.vl-versions li::before { position: absolute; top: 0; left: 0; width: 28px; aspect-ratio: 1; content: ""; background: radial-gradient(closest-side, var(--vl-void) 0 62%, var(--vl-lilac) 66%); clip-path: var(--shape-cookie9); }
+.vl-versions li.is-now::before { background: var(--vl-teal); clip-path: var(--shape-sunny); animation: spin 24s linear infinite; }
+.vl-versions b { color: var(--vl-lilac); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .95rem; }
+.vl-versions .is-now b { color: var(--vl-teal); }
+.vl-versions span { color: var(--muted); font-size: .88rem; }
+
+/* The figure holds the decorations (eclipse ring, gold shape) behind the window;
+   the window itself is a shell-style frame with a title bar around the video. */
+.vl-player { position: relative; z-index: 0; margin: 0; }
+.vl-player-window { position: relative; padding: 8px; border-radius: var(--shape-xxl); background: color-mix(in srgb, var(--vl-violet) 10%, var(--md-sys-color-surface-container)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-lilac) 18%, transparent), 0 40px 90px -40px color-mix(in srgb, var(--vl-violet) 60%, transparent); }
+.vl-player::before {
+    /* the eclipse ring, peeking out behind the window's top-right corner */
+    position: absolute;
+    z-index: -1;
+    top: -70px;
+    right: -60px;
+    width: 220px;
+    aspect-ratio: 1;
+    content: "";
+    background: radial-gradient(closest-side, var(--vl-void) 0 90%, var(--vl-teal) 92% 97%, transparent 98.5%);
+    clip-path: var(--shape-cookie12);
+    animation: spin 120s linear infinite;
+}
+.vl-player::after {
+    /* a gold cookie, like the floating shapes of the "Drift" wallpaper */
+    position: absolute;
+    z-index: -1;
+    bottom: -26px;
+    left: -26px;
+    width: 64px;
+    aspect-ratio: 1;
+    content: "";
+    background: var(--vl-gold);
+    clip-path: var(--shape-cookie4);
+    opacity: .8;
+    animation: vl-drift 14s ease-in-out infinite alternate;
+}
+.vl-player-bar { display: flex; padding: 8px 14px 14px; align-items: center; gap: 16px; }
+/* Window buttons in the shell's shapes and colours. */
+.vl-player-dots { display: flex; gap: 8px; }
+.vl-player-dots i { width: 14px; aspect-ratio: 1; background: var(--vl-violet); clip-path: var(--shape-cookie9); }
+.vl-player-dots i:nth-child(2) { background: var(--vl-teal); clip-path: var(--shape-clover); }
+.vl-player-dots i:nth-child(3) { background: var(--vl-pink); clip-path: var(--shape-sunny); }
+.vl-player-title { overflow: hidden; min-width: 0; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8rem; }
+.voidline-page .vl-player .video-frame { border-radius: var(--shape-xl); box-shadow: none; }
+
 @media (max-width: 920px) {
     .voidline-wordmark { margin-top: 0; }
+    /* Narrow screens: the ring would push past the edge, so it shrinks and moves in. */
+    .vl-player::before { top: -40px; right: -10px; width: 130px; }
+    .vl-player::after { left: -6px; width: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .voidline-sky i,
-    .voidline-hero-shot.is-laptop::before { animation: none; }
+    .voidline-hero-shot.is-laptop::before,
+    .vl-versions li.is-now::before,
+    .vl-player::before,
+    .vl-player::after { animation: none; }
 }

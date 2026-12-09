@@ -103,8 +103,11 @@
 .le-note-label,
 .le-stage-top,
 .le-stage-now,
-.le-rail span,
 .le-flow li span,
+.le-console-path,
+.le-doc-meta,
+.le-orbit-node b,
+.le-orbit-modes b,
 .le-showcase figcaption,
 .le-embed-kicker,
 .le-table-wrap thead th {
@@ -119,7 +122,11 @@
 .le-plan h3,
 .le-compare-head h3,
 .le-note h3,
-.le-module h3,
+.le-switch h3,
+.le-console-foot h3,
+.le-orbit-copy h3,
+.le-doc h3,
+.le-request h3,
 .le-fact h3,
 .le-flow h3,
 .le-stage h3 {
@@ -313,10 +320,6 @@
 .le-embed-mod { --at: 2700ms; }
 .le-float-blocked { --at: 3100ms; }
 @keyframes le-pop { from { opacity: 0; translate: 0 14px; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
-
-/* The switch in the module-settings note (M3, on). */
-.le-toggle-demo i { position: relative; display: block; width: 46px; height: 28px; border-radius: var(--shape-full); background: var(--md-sys-color-primary); }
-.le-toggle-demo i::after { position: absolute; top: 4px; left: 22px; width: 20px; height: 20px; border-radius: 50%; content: ""; background: var(--md-sys-color-on-primary); }
 
 .le-strip { margin-top: 0; }
 
@@ -551,66 +554,137 @@
 .le-note h3 { margin: 0 0 4px; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
 .le-note p:last-child { margin: 0; color: var(--ink-soft); font-size: .95rem; }
 .le-note .le-note-icon { color: var(--le-lavender); background: rgb(185 162 255 / .14); }
-/* The demo switch, lit in the logo gradient. */
-.le-toggle-demo { display: flex; min-width: 190px; min-height: 60px; padding: 0 16px; flex: none; align-items: center; justify-content: space-between; gap: 14px; border-radius: var(--shape-lg); background: rgb(5 4 15 / .55); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .2); font-weight: 750; }
-.luna-page .le-toggle-demo i { background: var(--le-gradient); box-shadow: 0 0 16px -2px rgb(185 162 255 / .7); }
-.luna-page .le-toggle-demo i::after { background: #fff; box-shadow: 0 1px 4px rgb(10 8 29 / .4); }
+/* ─── Modules: one dashboard panel with a working switch per module ────── */
 
-/* Modules: glass tiles; each icon takes the next logo colour in turn.
-   Hovering lifts a tile and lights its edge in the logo gradient. */
-.le-modules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.le-module {
-    --mod: var(--le-pink);
-    position: relative;
-    min-height: 220px;
-    padding: 24px;
+/* The panel: night glass with a gradient edge, a top bar like a browser path. */
+.le-console {
+    overflow: hidden;
     border: 1.5px solid transparent;
-    border-radius: var(--shape-xl);
-    background:
-        radial-gradient(70% 55% at 0% 0%, color-mix(in srgb, var(--mod) 9%, transparent), transparent 72%) padding-box,
-        linear-gradient(var(--le-card), var(--le-card)) padding-box,
-        linear-gradient(rgb(255 255 255 / .06), rgb(255 255 255 / .06)) border-box;
-    transition: border-radius var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects), box-shadow var(--effects-duration) var(--effects);
-}
-.le-module:nth-child(3n+2) { --mod: var(--le-lavender); }
-.le-module:nth-child(3n) { --mod: var(--le-sky); }
-.le-module:hover {
     border-radius: var(--shape-xxl);
     background:
-        radial-gradient(70% 55% at 0% 0%, color-mix(in srgb, var(--mod) 16%, transparent), transparent 72%) padding-box,
-        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
-        var(--le-gradient) border-box;
-    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--mod) 55%, transparent);
-    translate: 0 -3px;
+        radial-gradient(60% 40% at 100% 0%, rgb(134 208 255 / .08), transparent 70%) padding-box,
+        radial-gradient(50% 40% at 0% 100%, rgb(255 154 208 / .08), transparent 70%) padding-box,
+        linear-gradient(rgb(10 8 29 / .72), rgb(10 8 29 / .72)) padding-box,
+        linear-gradient(150deg, rgb(255 154 208 / .4), rgb(185 162 255 / .12) 40%, rgb(134 208 255 / .35)) border-box;
+    box-shadow: 0 40px 90px -50px rgb(185 162 255 / .5);
 }
-.luna-page .le-module .le-module-icon { color: var(--mod); background: color-mix(in srgb, var(--mod) 14%, transparent); }
-.le-module:hover .le-module-icon { clip-path: var(--shape-clover); rotate: 45deg; box-shadow: 0 0 22px color-mix(in srgb, var(--mod) 50%, transparent); }
-.le-module:hover .le-module-icon svg { rotate: -45deg; transition: rotate var(--spring-default-duration) var(--spring-default); }
-.le-module h3 { margin: 26px 0 8px; font-size: clamp(1.45rem, 2vw, 1.8rem); line-height: 1.02; }
-.le-module p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.6; }
-/* Marks the modules Cloud leaves out, so the plan difference is visible on the module itself. */
-.le-module-tag { display: inline-flex; margin-top: 14px; padding: 3px 10px 3px 8px; align-items: center; gap: 6px; border-radius: var(--shape-full); color: var(--le-lavender); background: rgb(185 162 255 / .12); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .25); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
-.le-module-tag::before { width: 9px; height: 9px; content: ""; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
-/* "Built to expand": an open slot, drawn as a dashed outline with an orbit ring in the corner. */
-.le-modules .le-module-future {
-    --mod: var(--le-lavender);
-    overflow: hidden;
-    border: 1.5px dashed rgb(185 162 255 / .35);
-    background: radial-gradient(90% 70% at 100% 100%, rgb(185 162 255 / .12), transparent 70%), rgb(10 8 29 / .35);
+.le-console-bar {
+    display: flex;
+    padding: 16px 24px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid rgb(185 162 255 / .14);
+    background: rgb(5 4 15 / .45);
 }
-.le-modules .le-module-future:hover { border-color: rgb(185 162 255 / .7); background: radial-gradient(90% 70% at 100% 100%, rgb(185 162 255 / .2), transparent 70%), rgb(10 8 29 / .45); }
-.le-module-future::after {
-    position: absolute;
-    right: -60px;
-    bottom: -60px;
-    width: 170px;
-    height: 170px;
-    border: 1px solid rgb(185 162 255 / .2);
-    border-radius: 50%;
+/* The path reads like an address bar, with the three logo colours as window dots. */
+.le-console-path { display: flex; margin: 0; align-items: center; gap: 14px; color: var(--muted); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; text-transform: none; }
+.le-console-path::before {
+    width: 46px;
+    height: 10px;
+    flex: none;
     content: "";
-    pointer-events: none;
+    background:
+        radial-gradient(circle 5px at 5px 5px, var(--le-pink) 98%, transparent) 0 0 / 18px 10px no-repeat,
+        radial-gradient(circle 5px at 5px 5px, var(--le-lavender) 98%, transparent) 18px 0 / 18px 10px no-repeat,
+        radial-gradient(circle 5px at 5px 5px, var(--le-sky) 98%, transparent) 36px 0 / 10px 10px no-repeat;
 }
-.le-module-future > * { position: relative; z-index: 1; }
+/* The live count: the number in the gradient, the rest small. */
+.le-console-count { display: flex; margin: 0; align-items: baseline; gap: 6px; color: var(--muted); font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.le-console-count strong {
+    font-size: 1.6rem;
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: 1;
+    color: transparent;
+    background: var(--le-gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+/* The rows: two columns of modules, each icon in the next logo colour. */
+.le-switches { display: grid; margin: 0; padding: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; }
+.le-switch {
+    --mod: var(--le-pink);
+    display: grid;
+    padding: 18px 20px;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 18px;
+    border-radius: var(--shape-lg);
+    background: radial-gradient(60% 90% at 0% 0%, color-mix(in srgb, var(--mod) 8%, transparent), transparent 70%), var(--le-card);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05);
+    transition: background var(--effects-duration) var(--effects), box-shadow var(--effects-duration) var(--effects), opacity var(--effects-duration) var(--effects);
+}
+.le-switch:nth-child(3n+2) { --mod: var(--le-lavender); }
+.le-switch:nth-child(3n) { --mod: var(--le-sky); }
+.le-switch:hover { background: radial-gradient(60% 90% at 0% 0%, color-mix(in srgb, var(--mod) 14%, transparent), transparent 70%), var(--le-card-raised); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mod) 35%, transparent); }
+.luna-page .le-switch .le-module-icon { color: var(--mod); background: color-mix(in srgb, var(--mod) 14%, transparent); }
+/* Hovering a row turns its icon tile into a clover, like the rest of the site's shapes. */
+.le-switch:hover .le-module-icon { clip-path: var(--shape-clover); rotate: 45deg; }
+.le-switch:hover .le-module-icon svg { rotate: -45deg; transition: rotate var(--spring-default-duration) var(--spring-default); }
+.le-switch h3 { margin: 2px 0 6px; font-size: clamp(1.35rem, 1.8vw, 1.6rem); line-height: 1.02; }
+.le-switch p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
+/* A switched-off row: text and icon fade to grey, the switch shows its empty track. */
+.le-switch.is-off { opacity: .55; }
+.luna-page .le-switch.is-off .le-module-icon { color: var(--muted); background: rgb(255 255 255 / .06); }
+
+/* The M3 switch: gradient track with a white knob when on, an outlined track when off. */
+.le-toggle {
+    position: relative;
+    width: 52px;
+    height: 32px;
+    margin-top: 6px;
+    padding: 0;
+    flex: none;
+    border: 0;
+    border-radius: var(--shape-full);
+    background: var(--le-gradient);
+    box-shadow: 0 0 16px -4px rgb(185 162 255 / .7);
+    cursor: pointer;
+    transition: background var(--effects-duration) var(--effects), box-shadow var(--effects-duration) var(--effects);
+}
+.le-toggle i {
+    position: absolute;
+    top: 4px;
+    left: 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgb(10 8 29 / .4);
+    transition: left var(--spring-default-duration) var(--spring-default), width var(--spring-default-duration) var(--spring-default), height var(--spring-default-duration) var(--spring-default), top var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects);
+}
+.le-toggle[aria-pressed="false"] { background: rgb(5 4 15 / .6); box-shadow: inset 0 0 0 2px rgb(185 162 255 / .4); }
+.le-toggle[aria-pressed="false"] i { top: 8px; left: 8px; width: 16px; height: 16px; background: rgb(185 162 255 / .6); box-shadow: none; }
+.le-toggle:focus-visible { outline: 2px solid var(--le-lavender); outline-offset: 3px; }
+
+/* Marks the modules Cloud leaves out, so the plan difference is visible on the module itself. */
+.le-module-tag { display: inline-flex; margin-top: 12px; padding: 3px 10px 3px 8px; align-items: center; gap: 6px; border-radius: var(--shape-full); color: var(--le-lavender); background: rgb(185 162 255 / .12); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .25); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
+.le-module-tag::before { width: 9px; height: 9px; content: ""; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* The panel's foot: the open slot for future modules and the settings note. */
+.le-console-foot { display: grid; padding: 0 14px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.le-console-future {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    padding: 20px;
+    align-items: flex-start;
+    gap: 18px;
+    border: 1.5px dashed rgb(185 162 255 / .35);
+    border-radius: var(--shape-lg);
+    background: radial-gradient(90% 90% at 100% 100%, rgb(185 162 255 / .12), transparent 70%);
+}
+/* An orbit ring in the corner of the open slot. */
+.le-console-future::after { position: absolute; right: -50px; bottom: -70px; width: 160px; height: 160px; border: 1px solid rgb(185 162 255 / .22); border-radius: 50%; content: ""; pointer-events: none; }
+.luna-page .le-console-future .le-module-icon { color: var(--le-lavender); background: rgb(185 162 255 / .14); }
+.le-console-foot h3 { margin: 2px 0 6px; font-size: clamp(1.35rem, 1.8vw, 1.6rem); line-height: 1.02; }
+.le-console-foot p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
+.le-console-note { padding: 20px 22px; border-radius: var(--shape-lg); background: radial-gradient(70% 100% at 0% 0%, rgb(255 154 208 / .08), transparent 70%), rgb(5 4 15 / .4); }
+.le-console-note .le-note-label { margin-bottom: 4px; }
+.le-console-foot .le-console-legend { display: flex; margin-top: 12px; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; }
+.le-console-legend .le-module-tag { margin: 0; }
 
 /* ─── Section labels and facts strip ────────────────────────────────────── */
 
@@ -657,63 +731,110 @@
 
 /* ─── Architecture ───────────────────────────────────────────────────────── */
 
-/* The three runtime modes as stops on one orbit line, in the plan colours. */
-.le-rail {
-    display: flex;
-    min-height: 64px;
-    margin-bottom: 16px;
-    padding: 14px 24px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    border: 1.5px solid transparent;
-    border-radius: var(--shape-full);
-    background: linear-gradient(var(--le-card), var(--le-card)) padding-box, linear-gradient(90deg, rgb(134 208 255 / .35), rgb(255 154 208 / .3), rgb(185 162 255 / .35)) border-box;
-}
-.le-rail span { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .04em; }
-.le-rail span::before { width: 10px; height: 10px; border-radius: 50%; content: ""; background: var(--stop); box-shadow: 0 0 10px var(--stop); }
-.le-rail span:nth-of-type(1) { --stop: var(--le-sky); }
-.le-rail span:nth-of-type(2) { --stop: var(--le-pink); }
-.le-rail span:nth-of-type(3) { --stop: var(--le-lavender); }
-.le-rail i { height: 2px; flex: 1; border-radius: 2px; background: linear-gradient(90deg, var(--le-sky), var(--le-pink)); opacity: .55; }
-.le-rail i:last-of-type { background: linear-gradient(90deg, var(--le-pink), var(--le-lavender)); }
+/* The architecture block: the orbit card on the left, three facts stacked on the right. */
+.le-arch { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 16px; }
 
-.le-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.le-fact {
-    --fact: var(--le-lavender);
+/* The orbit card: one codebase as a planet, the three runtime modes on its ring. */
+.le-orbit {
     position: relative;
+    display: grid;
     overflow: hidden;
     padding: clamp(24px, 3vw, 34px);
+    align-content: space-between;
+    gap: 22px;
     border: 1.5px solid transparent;
     border-radius: var(--shape-xxl);
     background:
-        radial-gradient(60% 60% at 100% 0%, color-mix(in srgb, var(--fact) 10%, transparent), transparent 70%) padding-box,
+        radial-gradient(60% 50% at 50% 30%, rgb(185 162 255 / .14), transparent 70%) padding-box,
+        linear-gradient(rgb(10 8 29 / .72), rgb(10 8 29 / .72)) padding-box,
+        linear-gradient(160deg, rgb(134 208 255 / .35), rgb(185 162 255 / .1) 45%, rgb(255 154 208 / .35)) border-box;
+}
+.le-orbit-map { position: relative; width: 100%; aspect-ratio: 2 / 1; }
+/* The ring: a tilted ellipse drawn in the logo gradient, turning very slowly. */
+.le-orbit-ring {
+    position: absolute;
+    inset: 12% 8%;
+    border: 1.5px solid transparent;
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--le-sky), var(--le-pink) 50%, var(--le-lavender)) border-box;
+    mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+    opacity: .6;
+}
+/* The planet in the middle: the gradient cookie with "TS" on it. */
+.le-orbit-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: clamp(78px, 9vw, 112px);
+    aspect-ratio: 1;
+    place-items: center;
+    translate: -50% -50%;
+    color: #1b1036;
+    background: var(--le-gradient);
+    clip-path: var(--shape-cookie12);
+    animation: spin 40s linear infinite;
+}
+.le-orbit-core b { font-size: clamp(1.4rem, 2vw, 2rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); animation: spin 40s linear infinite reverse; }
+/* A soft glow under the planet (on the map, since the planet itself is clipped). */
+.le-orbit-map::before { position: absolute; top: 50%; left: 50%; width: 34%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; content: ""; background: radial-gradient(closest-side, rgb(255 154 208 / .35), transparent); }
+/* The three modes sit on the ellipse: left, right and bottom. */
+.le-orbit-node { position: absolute; display: grid; justify-items: center; gap: 8px; translate: -50% -50%; }
+.le-orbit-node i { width: 16px; height: 16px; border-radius: 50%; background: var(--node); box-shadow: 0 0 0 5px color-mix(in srgb, var(--node) 18%, transparent), 0 0 18px var(--node); }
+.le-orbit-node b { padding: 4px 10px; border-radius: var(--shape-full); color: var(--node); background: rgb(5 4 15 / .8); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--node) 40%, transparent); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; text-transform: none; }
+.le-orbit-self { --node: var(--le-sky); }
+.le-orbit-cloud { --node: var(--le-pink); }
+.le-orbit-custom { --node: var(--le-lavender); }
+.le-orbit-node.le-orbit-self { top: 34%; left: 15%; }
+.le-orbit-node.le-orbit-cloud { top: 34%; left: 85%; }
+.le-orbit-node.le-orbit-custom { top: 88%; left: 50%; }
+/* What each mode means, as a small legend under the map. */
+.le-orbit-modes { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; list-style: none; }
+.le-orbit-modes li { display: grid; padding: 12px 14px; gap: 4px; border-radius: var(--shape-md); background: color-mix(in srgb, var(--node) 7%, var(--le-card)); box-shadow: inset 3px 0 0 var(--node); }
+.le-orbit-modes b { color: var(--node); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; text-transform: none; }
+.le-orbit-modes span { color: var(--ink-soft); font-size: .85rem; line-height: 1.35; }
+.le-orbit-copy .le-plan-kicker { margin: 0; color: var(--le-lavender); }
+.le-orbit-copy h3 { margin: 6px 0 10px; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1; }
+.le-orbit-copy > p:not(.le-plan-kicker) { margin: 0; color: var(--ink-soft); }
+.le-orbit-copy .detail-tags { margin-top: 16px; }
+
+/* The three facts: compact rows with the icon beside the text. */
+.le-arch-facts { display: grid; gap: 16px; }
+.le-fact {
+    --fact: var(--le-lavender);
+    display: grid;
+    padding: clamp(22px, 2.6vw, 30px);
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-xl);
+    background:
+        radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--fact) 10%, transparent), transparent 70%) padding-box,
         linear-gradient(var(--le-card), var(--le-card)) padding-box,
         linear-gradient(rgb(255 255 255 / .06), rgb(255 255 255 / .06)) border-box;
+    transition: border-radius var(--spring-default-duration) var(--spring-default);
 }
-.le-fact:nth-child(2) { --fact: var(--le-pink); }
-.le-fact:nth-child(3) { --fact: var(--le-sky); }
-.le-fact:nth-child(4) { --fact: var(--le-lavender); }
+.le-fact:hover { border-radius: var(--shape-xxl); }
+.le-fact:nth-child(1) { --fact: var(--le-pink); }
+.le-fact:nth-child(2) { --fact: var(--le-sky); }
+.le-fact:nth-child(3) { --fact: var(--le-lavender); }
 .luna-page .le-fact .le-module-icon { color: var(--fact); background: color-mix(in srgb, var(--fact) 14%, transparent); }
-.le-fact .le-plan-kicker { margin-top: 22px; color: var(--fact); }
-.le-fact h3 { margin: 6px 0 10px; font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1; }
-.le-fact > p:not(.le-plan-kicker) { margin: 0; color: var(--ink-soft); }
-.le-fact .detail-tags { margin-top: 18px; }
+.le-fact .le-plan-kicker { margin: 0; color: var(--fact); }
+.le-fact h3 { margin: 6px 0 8px; font-size: clamp(1.6rem, 2.3vw, 2.1rem); line-height: 1; }
+.le-fact p:not(.le-plan-kicker) { margin: 0; color: var(--ink-soft); font-size: .94rem; }
 /* The token-security card is the one that matters most: it gets the full gradient edge. */
 .le-fact-accent {
     background:
-        radial-gradient(70% 70% at 100% 0%, rgb(255 154 208 / .14), transparent 70%) padding-box,
+        radial-gradient(70% 90% at 100% 0%, rgb(255 154 208 / .14), transparent 70%) padding-box,
         linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
         var(--le-gradient) border-box;
 }
 
-/* Custom onboarding: eight steps joined into a constellation. */
+/* Custom onboarding: eight stops on one gradient line; the last stop is lit. */
 .le-flow {
-    display: grid;
     margin-top: 16px;
     padding: clamp(26px, 3.4vw, 38px);
-    grid-template-columns: minmax(220px, .34fr) minmax(0, 1fr);
-    gap: 36px;
     border: 1.5px solid transparent;
     border-radius: var(--shape-xxl);
     background:
@@ -721,29 +842,31 @@
         linear-gradient(rgb(5 4 15 / .55), rgb(5 4 15 / .55)) padding-box,
         linear-gradient(150deg, rgb(185 162 255 / .3), rgb(255 255 255 / .04) 45%, rgb(134 208 255 / .25)) border-box;
 }
+/* The label with the heading under it, above the line of stops. */
+.le-flow-head { margin-bottom: 34px; }
 .le-flow h3 { margin: 8px 0 0; font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1; }
-.le-flow ol { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; list-style: none; counter-reset: none; }
+.le-flow ol { position: relative; display: grid; margin: 0; padding: 0; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; list-style: none; }
+/* The line through all stops, from sky blue to pink. */
+.le-flow ol::before { position: absolute; top: 7px; right: 6%; left: 6px; height: 2px; border-radius: 2px; content: ""; background: linear-gradient(90deg, var(--le-sky), var(--le-lavender) 55%, var(--le-pink)); opacity: .6; }
 .le-flow li {
     position: relative;
     display: grid;
-    min-height: 104px;
-    padding: 16px;
-    align-content: space-between;
-    gap: 10px;
-    border-radius: var(--shape-lg);
+    padding-top: 30px;
+    align-content: start;
+    gap: 6px;
     color: var(--ink-soft);
-    background: var(--le-card);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05);
-    font-size: .88rem;
+    font-size: .9rem;
     font-weight: 600;
     line-height: 1.35;
-    transition: background var(--effects-duration) var(--effects), color var(--effects-duration) var(--effects);
+    transition: color var(--effects-duration) var(--effects);
 }
-.le-flow li:hover { color: var(--ink); background: var(--le-card-raised); }
-.le-flow li span { display: inline-flex; align-items: center; gap: 8px; color: var(--le-lavender); }
+.le-flow li:hover { color: var(--ink); }
+/* Each stop is a small planet on the line. */
+.le-flow li::before { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; content: ""; background: #2a2450; box-shadow: inset 0 0 0 2px var(--le-lavender); transition: scale var(--spring-default-duration) var(--spring-default); }
+.le-flow li:hover::before { scale: 1.3; }
+.le-flow li:last-child::before { background: var(--le-gradient); box-shadow: 0 0 16px var(--le-pink); }
+.le-flow li span { color: var(--le-lavender); }
 .le-flow li:last-child span { color: var(--le-pink); }
-.le-flow li span::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--le-lavender); box-shadow: 0 0 8px var(--le-lavender); }
-.le-flow li:last-child span::before { background: var(--le-pink); box-shadow: 0 0 10px var(--le-pink); }
 
 /* ─── Roadmap: an orbit line with one planet per stage ───────────────────── */
 
@@ -795,30 +918,83 @@
 
 /* ─── Legal cards and the closing call to action ─────────────────────────── */
 
-.luna-page .legal-doc-card {
-    min-height: 300px;
+/* Two document cards, each with a paper sheet that slides up on hover, and the
+   data request as its own card on the right. */
+.le-legal { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+.le-docs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.le-doc {
+    --doc: var(--le-sky);
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 340px;
+    padding: 28px;
+    flex-direction: column;
     border: 1.5px solid transparent;
+    border-radius: var(--shape-xxl);
+    color: var(--ink);
+    text-decoration: none;
     background:
-        radial-gradient(70% 60% at 100% 100%, rgb(134 208 255 / .09), transparent 70%) padding-box,
+        radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--doc) 12%, transparent), transparent 70%) padding-box,
         linear-gradient(var(--le-card), var(--le-card)) padding-box,
         linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / .07)) border-box;
+    transition: border-radius var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default);
 }
-.luna-page .legal-doc-card-privacy {
+.le-doc-privacy { --doc: var(--le-pink); }
+.le-doc:hover {
+    border-radius: var(--shape-xl);
+    translate: 0 -3px;
     background:
-        radial-gradient(70% 60% at 100% 100%, rgb(255 154 208 / .1), transparent 70%) padding-box,
-        linear-gradient(var(--le-card), var(--le-card)) padding-box,
-        linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / .07)) border-box;
-}
-.luna-page .legal-doc-card:hover {
-    background:
-        radial-gradient(70% 60% at 100% 100%, rgb(185 162 255 / .14), transparent 70%) padding-box,
+        radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--doc) 18%, transparent), transparent 70%) padding-box,
         linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
         var(--le-gradient) border-box;
 }
-.luna-page .legal-doc-card > b,
-.luna-page .legal-support-strip a { color: var(--le-lavender); }
-.luna-page .legal-support-strip > span { color: var(--le-pink); }
-.luna-page .legal-support-strip { background: radial-gradient(40% 120% at 0% 50%, rgb(185 162 255 / .1), transparent 70%), var(--le-card); box-shadow: var(--le-edge); }
+/* The paper sheet: a page with a folded corner and four text lines, tilted in the top-right. */
+.le-doc-sheet {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+    display: grid;
+    width: 76px;
+    height: 96px;
+    padding: 26px 12px 12px;
+    align-content: start;
+    gap: 8px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--doc) 30%, #1d1840), #15122f);
+    clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
+    rotate: 8deg;
+    transition: rotate var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default);
+}
+.le-doc-sheet::before { position: absolute; top: 0; right: 0; width: 28%; height: 22%; content: ""; background: color-mix(in srgb, var(--doc) 60%, transparent); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.le-doc-sheet i { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--doc) 55%, transparent); }
+.le-doc-sheet i:nth-child(2) { width: 80%; }
+.le-doc-sheet i:nth-child(4) { width: 55%; }
+.le-doc:hover .le-doc-sheet { rotate: -4deg; translate: 0 -6px; }
+.le-doc-meta { display: grid; gap: 4px; padding-right: 96px; color: var(--muted); }
+.le-doc-meta strong { color: var(--doc); font-weight: 650; }
+.le-doc-kicker { margin-top: auto; padding-top: 34px; color: var(--muted); }
+.le-doc h3 { margin: 4px 0 10px; font-size: clamp(2rem, 2.8vw, 2.6rem); line-height: 1; }
+.le-doc-text { color: var(--ink-soft); font-size: .92rem; }
+.le-doc > b { margin-top: 18px; color: var(--le-lavender); }
+
+/* The data request: the shield icon, the address and a filled button at the bottom. */
+.le-request {
+    display: flex;
+    padding: 28px;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1.5px solid transparent;
+    border-radius: var(--shape-xxl);
+    background:
+        radial-gradient(80% 60% at 0% 100%, rgb(255 154 208 / .14), transparent 70%) padding-box,
+        linear-gradient(rgb(10 8 29 / .72), rgb(10 8 29 / .72)) padding-box,
+        linear-gradient(160deg, rgb(255 154 208 / .45), rgb(185 162 255 / .12) 50%, rgb(134 208 255 / .35)) border-box;
+}
+.le-request .le-note-icon { margin-bottom: 22px; color: var(--le-pink); background: rgb(255 154 208 / .14); }
+.le-request h3 { margin: 0 0 10px; font-size: clamp(1.8rem, 2.6vw, 2.4rem); line-height: 1; }
+.le-request p:not(.le-note-label) { margin: 0 0 24px; color: var(--ink-soft); font-size: .92rem; }
+.le-request p a { color: var(--le-lavender); font-weight: 700; overflow-wrap: anywhere; }
+.le-request .button { margin-top: auto; }
 
 /* The closing banner: a slice of night sky with the cat's orbit ring. */
 .le-cta {
@@ -884,10 +1060,12 @@
 @media (max-width: 1120px) {
     .le-plans { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
     .le-plan-featured { order: -1; }
-    .le-modules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .le-arch,
+    .le-legal { grid-template-columns: 1fr; }
     .le-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 46px; }
     .le-timeline::before { display: none; }
-    .le-flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .le-flow ol { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 30px; }
+    .le-flow ol::before { display: none; }
 }
 
 @media (max-width: 920px) {
@@ -895,14 +1073,8 @@
     .le-calculator { position: static; }
     .le-hero { padding-top: 48px; grid-template-columns: 1fr; }
     .le-showcase { width: min(100%, 560px); justify-self: center; }
-    .le-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .le-facts,
-    .le-flow { grid-template-columns: 1fr; }
-    .le-rail { padding: 18px; flex-direction: column; border-radius: var(--shape-xl); }
-    .le-rail i,
-    .le-rail i:last-of-type { width: 2px; height: 18px; flex: none; }
-    .le-rail i { background: linear-gradient(var(--le-sky), var(--le-pink)); }
-    .le-rail i:last-of-type { background: linear-gradient(var(--le-pink), var(--le-lavender)); }
+    .le-switches,
+    .le-console-foot { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 680px) {
@@ -930,13 +1102,23 @@
     .le-pricing { padding: 20px; border-radius: var(--shape-xl-inc); }
     .le-pricing-steps { grid-template-columns: 1fr; }
     .le-note { padding: 20px; flex-direction: column; align-items: flex-start; border-radius: var(--shape-xl-inc); }
-    .le-toggle-demo { width: 100%; }
-    .le-modules,
-    .le-timeline,
-    .le-flow ol { grid-template-columns: 1fr; }
-    .le-module { min-height: 0; }
-    .le-flow li { min-height: 0; grid-template-columns: 34px 1fr; align-items: center; }
-    .le-fact { border-radius: var(--shape-xl-inc); }
+    .le-timeline { grid-template-columns: 1fr; }
+    /* Phones: the console bar stacks, rows get a little tighter. */
+    .le-console-bar { padding: 14px 18px; flex-direction: column; align-items: flex-start; }
+    .le-switches { padding: 10px; }
+    .le-console-foot { padding: 0 10px 10px; }
+    .le-switch { padding: 16px; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; }
+    .le-switch .le-module-icon { width: 40px; height: 40px; }
+    /* The orbit map is too narrow for the labels: only the planet and ring stay, the legend explains. */
+    .le-orbit-node b { display: none; }
+    .le-orbit-modes { grid-template-columns: 1fr; }
+    .le-fact { padding: 20px; grid-template-columns: 1fr; gap: 14px; border-radius: var(--shape-xl-inc); }
+    /* Onboarding: one column, the line runs down the left. */
+    .le-flow ol { grid-template-columns: 1fr; row-gap: 16px; }
+    .le-flow li { padding: 0 0 0 30px; }
+    .le-docs { grid-template-columns: 1fr; }
+    .le-doc { min-height: 280px; padding: 24px; }
+    .le-request { padding: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -946,5 +1128,7 @@
     .js .le-showcase .le-msg,
     .js .le-showcase .le-embed,
     .js .le-showcase .le-float { opacity: 1; animation: none !important; }
-    .le-module:hover { translate: none; }
+    .le-doc:hover { translate: none; }
+    .le-orbit-core,
+    .le-orbit-core b { animation: none !important; }
 }

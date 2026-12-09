@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=9">
     <link rel="stylesheet" href="../assets/css/projects.css?v=8">
-    <link rel="stylesheet" href="../assets/css/voidline.css?v=1">
+    <link rel="stylesheet" href="../assets/css/voidline.css?v=2">
     <link rel="stylesheet" href="../assets/css/motion.css?v=9">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
@@ -213,9 +213,20 @@
                     <div class="section-label"><span>05</span> Where it started</div>
                     <h2 id="showcase-title">From 0.3<br>to a rewrite.</h2>
                     <p>This video shows 0.3.0dev, the preview before the rewrite. It is still a good look at the idea that 0.4.0 builds on.</p>
+                    <!-- The way from the preview to the rewrite, as two stops on one line. -->
+                    <ol class="vl-versions">
+                        <li><b data-no-translate>0.3.0dev</b><span>The preview in this video</span></li>
+                        <li class="is-now"><b data-no-translate>0.4.0</b><span>The rewrite, out now</span></li>
+                    </ol>
                     <a class="button button-ghost" href="https://www.youtube.com/watch?v=pjc0b04gBkw" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
                 </div>
-                <div class="video-frame reveal"><iframe src="https://www.youtube-nocookie.com/embed/pjc0b04gBkw" title="Voidline 0.3.0dev showcase by Okami on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                <!-- The video in a Voidline window, with the eclipse ring rising behind it. -->
+                <figure class="vl-player reveal">
+                    <div class="vl-player-window">
+                    <div class="vl-player-bar" aria-hidden="true"><span class="vl-player-dots"><i></i><i></i><i></i></span><span class="vl-player-title" data-no-translate>voidline · showcase-0.3.0dev</span></div>
+                    <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/pjc0b04gBkw" title="Voidline 0.3.0dev showcase by Okami on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+                    </div>
+                </figure>
             </div>
         </section>
 
@@ -318,7 +329,7 @@
 
         <p class="footer-wordmark" aria-hidden="true">VOIDLINE</p>
     </footer>
-    <script src="../assets/js/translations.js?v=61"></script>
+    <script src="../assets/js/translations.js?v=62"></script>
     <script src="../assets/js/script.js?v=13"></script>
     <script src="../assets/js/motion.js?v=5"></script>
 </body>
