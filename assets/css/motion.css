@@ -104,12 +104,9 @@
 .hero-wordmark { animation: wordmark-in 1400ms var(--spring-slow) 100ms backwards; }
 @keyframes wordmark-in { from { opacity: 0; letter-spacing: .22em; } }
 
-.hero-shape-main { animation: spin 80s linear infinite, shape-pop 1000ms var(--spring-slow) 120ms backwards; }
-.hero-shape-ring { animation: spin 120s linear infinite reverse, shape-pop 1200ms var(--spring-slow) 40ms backwards; }
-.hero-shape-clover { animation: spin 18s linear infinite, shape-pop 800ms var(--spring-fast) 480ms backwards; }
-.hero-shape-gem { animation: spin 24s linear infinite reverse, shape-pop 800ms var(--spring-fast) 620ms backwards; }
-.hero-mark img { animation: shape-pop 900ms var(--spring-default) 300ms backwards; }
-@keyframes shape-pop { from { scale: 0; rotate: -90deg; opacity: 0; } }
+/* The project box rises in once; its shots then come out of it (see home.css). */
+.hero-box-back, .hero-box-front { animation: box-in 900ms var(--spring-default) 60ms backwards; }
+@keyframes box-in { from { opacity: 0; translate: 0 30px; scale: .96; } }
 
 /* The status dot is an M3 Expressive loading indicator: a shape that keeps
    morphing and turning, saying "work in progress" without words. */
@@ -151,13 +148,13 @@
     }
     @keyframes wordmark-drift { to { translate: -14% 0; } }
 
-    /* The hero shapes turn and shrink a little while leaving. */
-    .hero-mark {
+    /* The project box sinks back a little while the page scrolls away. */
+    .hero-box-stack {
         animation: hero-leave linear both;
         animation-timeline: scroll(root);
         animation-range: 0 90vh;
     }
-    @keyframes hero-leave { to { scale: .82; rotate: 18deg; } }
+    @keyframes hero-leave { to { translate: 0 14%; } }
 
     /* Project screenshots move slightly slower than the page. */
     .project-media > img:not(.luna-media > img) {
@@ -228,7 +225,9 @@
 @media (prefers-reduced-motion: reduce) {
     @view-transition { navigation: none; }
     .hero-wordmark,
-    .hero-mark,
+    .hero-box-stack,
+    .hero-box-back,
+    .hero-box-front,
     .project-media > img,
     .section-label span,
     .site-footer::before,

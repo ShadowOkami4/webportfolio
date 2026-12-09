@@ -28,8 +28,8 @@
     <link rel="stylesheet" href="assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="assets/css/base.css?v=9">
     <!-- home.css: the homepage in the stream kit's 2026/27 look. Bump ?v= after every change. -->
-    <link rel="stylesheet" href="assets/css/home.css?v=19">
-    <link rel="stylesheet" href="assets/css/motion.css?v=6">
+    <link rel="stylesheet" href="assets/css/home.css?v=20">
+    <link rel="stylesheet" href="assets/css/motion.css?v=7">
     <script src="assets/js/head.js?v=2"></script>
 </head>
 <body class="home-page">
@@ -75,10 +75,9 @@
 
                 <div class="hero-copy reveal">
                     <p class="status-chip"><span aria-hidden="true"></span> Building at my own pace</p>
-                    <p class="eyebrow">Digital workshop · Germany</p>
                     <!-- Line 1 is light ink, the <span> is the lilac second line, like "Starting soon. / Pull up a chair." -->
-                    <h1 id="hero-title">Welcome to my digital workshop.<br><span>Half finished,<br>fully loved.</span></h1>
-                    <p class="hero-lead">I’m Okami, a hobby developer from Germany. Everything here started as an experiment; some of it grew into real projects.</p>
+                    <h1 id="hero-title">My digital workshop.<br><span>Half finished,<br>fully loved.</span></h1>
+                    <p class="hero-lead">Hobby developer from Germany. Experiments that grew into real projects.</p>
 
                     <div class="hero-actions">
                         <a class="round-link" href="#work">
@@ -89,19 +88,36 @@
                     </div>
                 </div>
 
-                <!-- The hero mark: logo on a turning cookie with a sunny halo, a clover and a gem,
-                     plus the boot screen's small accent sparks (pink, cyan, gold, lilac). -->
-                <figure class="hero-mark reveal">
-                    <span class="hero-shape hero-shape-main" aria-hidden="true"></span>
-                    <span class="hero-shape hero-shape-ring" aria-hidden="true"></span>
-                    <span class="hero-shape hero-shape-clover" aria-hidden="true"></span>
-                    <span class="hero-shape hero-shape-gem" aria-hidden="true"></span>
+                <!-- The project box: an open box labelled ~/projects with a screenshot of every project
+                     sticking out of it. The shots rise out of the box one by one when the page loads
+                     (the stack is clipped at the box's rim, so they really come from inside), and lift
+                     a little further on hover. Each shot links to its project. -->
+                <figure class="hero-box reveal">
                     <span class="hero-spark hero-spark-1" aria-hidden="true"></span>
                     <span class="hero-spark hero-spark-2" aria-hidden="true"></span>
                     <span class="hero-spark hero-spark-3" aria-hidden="true"></span>
-                    <span class="hero-spark hero-spark-4" aria-hidden="true"></span>
-                    <span class="hero-spark hero-spark-5" aria-hidden="true"></span>
-                    <img src="assets/images/okami-logo-v4.png?v=2" alt="Okami wolf logo" width="1108" height="1200">
+                    <!-- The box's back wall, behind the shots. -->
+                    <span class="hero-box-back" aria-hidden="true"></span>
+                    <div class="hero-box-stack">
+                        <a class="hero-shot hero-shot-voidline" href="/Voidline">
+                            <img src="assets/images/voidline-04-desktop.webp" alt="Voidline desktop with bar and panels" width="1920" height="1200" decoding="async">
+                            <span class="hero-shot-tag">Voidline</span>
+                        </a>
+                        <a class="hero-shot hero-shot-realms" href="/Mirrored_Realms">
+                            <img src="assets/images/realms/home.webp" alt="Start page of The Mirrored Realms vault" width="844" height="703" decoding="async">
+                            <span class="hero-shot-tag">Mirrored Realms</span>
+                        </a>
+                        <a class="hero-shot hero-shot-luna" href="/LunaEcho">
+                            <img src="assets/images/lunaecho-card.webp" alt="LunaEcho preview card" width="2400" height="1260" decoding="async">
+                            <span class="hero-shot-tag">LunaEcho</span>
+                        </a>
+                    </div>
+                    <!-- The box's front: logo, its label and what's inside. -->
+                    <figcaption class="hero-box-front">
+                        <img src="assets/images/okami-logo-v4.png?v=2" alt="" width="1108" height="1200">
+                        <span class="hero-box-label"><b>~/projects</b><small>3 inside · more coming</small></span>
+                        <span class="hero-box-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </figcaption>
                 </figure>
             </div>
 
@@ -447,7 +463,7 @@
     </footer>
 
     <!-- translations.js: German text for every English string. New homepage strings sit in its `home` block. -->
-    <script src="assets/js/translations.js?v=55"></script>
+    <script src="assets/js/translations.js?v=56"></script>
     <script src="assets/js/script.js?v=13"></script>
     <script src="assets/js/motion.js?v=5"></script>
 </body>

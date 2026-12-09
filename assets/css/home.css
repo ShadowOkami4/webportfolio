@@ -39,7 +39,7 @@
     isolation: isolate;
     display: grid;
     min-height: calc(100svh - 260px);
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
     align-items: center;
     gap: clamp(24px, 4vw, 64px);
 }
@@ -106,67 +106,101 @@
 
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-/* ─── Hero mark ───
-   The logo on a slowly turning cookie that morphs into a clover on hover, with a sunny halo,
-   a clover and a gem. Only transforms run all the time (they are cheap); the clip-path
-   morph only runs on hover. The logo itself is never scaled out of proportion (height: auto). */
-.hero-mark {
+/* ─── Project box ───
+   An open box with a screenshot of every project sticking out of it.
+   Layers, back to front: sparks, the back wall, the stack of shots, the front of the box.
+   The stack is clipped at its bottom edge (which sits behind the box front), so the shots
+   can start fully hidden "inside" the box and rise out of it. Screenshots keep their own
+   proportions inside the frame (object-fit: cover); the logo is never stretched (height: auto). */
+.hero-box {
     position: relative;
-    display: grid;
-    width: min(100%, 540px);
-    aspect-ratio: 1;
+    width: min(100%, 640px);
+    aspect-ratio: 1 / .92;
     margin: 0;
     justify-self: center;
-    place-items: center;
 }
-.hero-shape { position: absolute; display: block; }
-.hero-shape-main {
-    inset: 5%;
-    background:
-        radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--md-sys-color-tertiary) 30%, transparent), transparent 55%),
-        linear-gradient(150deg, color-mix(in srgb, var(--md-sys-color-primary-container) 62%, transparent), color-mix(in srgb, var(--md-sys-color-secondary-container) 70%, transparent));
-    clip-path: var(--shape-cookie12);
-    transition: clip-path var(--spring-slow-duration) var(--spring-slow);
-    animation: spin 80s linear infinite;
-    will-change: transform;
+.hero-box-back {
+    position: absolute;
+    right: 6%;
+    bottom: 22%;
+    left: 6%;
+    height: 20%;
+    border-radius: 30px 30px 0 0;
+    background: linear-gradient(180deg, var(--md-sys-color-surface-container-highest), var(--md-sys-color-surface-container));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
 }
-.hero-mark:hover .hero-shape-main { clip-path: var(--shape-clover); }
-/* The faint sunny halo, turning the other way. */
-.hero-shape-ring {
-    inset: -3%;
-    z-index: -1;
-    background: color-mix(in srgb, var(--md-sys-color-primary) 9%, transparent);
-    clip-path: var(--shape-sunny);
-    animation: spin 120s linear infinite reverse;
-    will-change: transform;
+/* The stack ends 18% above the bottom, inside the box front, and hides anything below that. */
+.hero-box-stack { position: absolute; inset: 0 0 14% 0; clip-path: inset(-40% -40% 0 -40%); }
+
+/* One screenshot. --x/--y place it, --r tilts it, --d staggers its rise. */
+.hero-shot {
+    position: absolute;
+    bottom: var(--y);
+    left: var(--x);
+    z-index: var(--z, 1);
+    display: block;
+    overflow: hidden;
+    width: 58%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid color-mix(in srgb, var(--shot) 45%, transparent);
+    border-radius: 20px;
+    background: var(--md-sys-color-surface-container);
+    box-shadow: 0 20px 44px rgb(0 0 0 / .5), 0 0 0 4px color-mix(in srgb, var(--shot) 10%, transparent);
+    rotate: var(--r);
+    transition: translate var(--spring-default-duration) var(--spring-default), rotate var(--spring-default-duration) var(--spring-default), box-shadow 300ms ease;
 }
-.hero-shape-clover {
-    top: 2%;
-    right: 4%;
-    width: 17%;
-    aspect-ratio: 1;
-    background: var(--md-sys-color-tertiary);
-    clip-path: var(--shape-clover);
-    animation: spin 18s linear infinite;
-    will-change: transform;
+.hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+/* The project's name on a small chip in its colour, top left of the shot. */
+.hero-shot-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: var(--shape-full);
+    color: var(--shot-on);
+    background: var(--shot);
+    font-family: var(--mono);
+    font-size: .72rem;
+    font-weight: 600;
 }
-.hero-shape-gem {
-    bottom: 8%;
-    left: 2%;
-    width: 11%;
-    aspect-ratio: 1;
-    background: var(--md-sys-color-primary);
-    clip-path: var(--shape-gem);
-    animation: spin 24s linear infinite reverse;
-    will-change: transform;
+.hero-shot-voidline { --shot: var(--accent-voidline); --shot-on: #10141c; --x: -2%; --y: 26%; --r: -9deg; --d: 250ms; }
+.hero-shot-realms { --shot: #c9d3e0; --shot-on: #10141c; --x: 44%; --y: 20%; --r: 10deg; --d: 400ms; }
+.hero-shot-luna { --shot: var(--accent-luna); --shot-on: #3b0030; --x: 21%; --y: 2%; --r: 1deg; --d: 550ms; --z: 2; }
+/* LunaEcho's card is wider than the frame: keep its logo (centre) in view. */
+.hero-shot-luna img { object-position: center; }
+/* Hover: the shot comes out a bit further and straightens up, in front of the others. */
+.hero-shot:hover,
+.hero-shot:focus-visible { z-index: 3; translate: 0 -18px; rotate: calc(var(--r) * .4); box-shadow: 0 28px 56px rgb(0 0 0 / .55), 0 0 0 4px color-mix(in srgb, var(--shot) 30%, transparent); }
+/* On load: each shot rises out of the box, one after the other. */
+.hero-shot { animation: shot-rise 1100ms var(--spring-slow) var(--d) backwards; }
+@keyframes shot-rise { from { translate: 0 105%; rotate: 0deg; } }
+
+/* The box front: a rounded slab with a light lip on top, the logo and the label. */
+.hero-box-front {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    display: flex;
+    height: 26%;
+    padding: 0 clamp(18px, 4%, 28px);
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 28px 28px 40px 40px;
+    background: linear-gradient(180deg, var(--md-sys-color-surface-container-high), var(--md-sys-color-surface-container-low));
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent), 0 24px 50px rgb(0 0 0 / .45);
 }
-.hero-mark img {
-    position: relative;
-    z-index: 3;
-    width: 60%;
-    height: auto;
-    filter: drop-shadow(0 18px 40px rgb(0 0 0 / .45)) drop-shadow(0 0 22px color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent));
-}
+.hero-box-front img { flex: none; width: 52px; height: auto; filter: drop-shadow(0 6px 14px rgb(0 0 0 / .4)); }
+.hero-box-label { display: grid; min-width: 0; line-height: 1.25; }
+.hero-box-label b { font-family: var(--mono); font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 600; }
+.hero-box-label small { color: var(--muted); font-size: .82rem; }
+/* Three dots in the project colours, like the shots inside. */
+.hero-box-dots { display: flex; margin-left: auto; gap: 6px; }
+.hero-box-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-voidline); }
+.hero-box-dots i:nth-child(2) { background: var(--accent-luna); }
+.hero-box-dots i:nth-child(3) { background: #c9d3e0; }
 
 /* The boot screen's accent sparks: small shapes that pop in after the mark, then bob gently.
    --c = colour, --s = size, --shape = which shape, --d = delay of the pop. */
@@ -181,11 +215,9 @@
         spark-pop 800ms var(--spring-fast) var(--d) backwards,
         spark-bob 7s ease-in-out var(--d) infinite alternate;
 }
-.hero-spark-1 { --c: var(--accent-magenta); --s: 26px; --shape: var(--shape-cookie9); --d: 700ms; top: 10%; left: 14%; }
-.hero-spark-2 { --c: var(--accent-voidline); --s: 22px; --shape: var(--shape-sunny); --d: 820ms; right: -4%; bottom: 30%; }
-.hero-spark-3 { --c: var(--accent-realms); --s: 20px; --shape: var(--shape-cookie6); --d: 900ms; top: -4%; left: 52%; }
-.hero-spark-4 { --c: var(--md-sys-color-primary); --s: 16px; --shape: var(--shape-clover); --d: 980ms; bottom: -2%; right: 26%; }
-.hero-spark-5 { --c: var(--accent-luna); --s: 14px; --shape: var(--shape-burst); --d: 1060ms; top: 44%; left: -6%; }
+.hero-spark-1 { --c: var(--accent-magenta); --s: 26px; --shape: var(--shape-cookie9); --d: 900ms; top: 4%; left: 6%; }
+.hero-spark-2 { --c: var(--md-sys-color-tertiary); --s: 22px; --shape: var(--shape-sunny); --d: 1020ms; top: 12%; right: 2%; }
+.hero-spark-3 { --c: var(--md-sys-color-primary); --s: 16px; --shape: var(--shape-clover); --d: 1140ms; top: -2%; left: 52%; }
 @keyframes spark-pop { from { scale: 0; opacity: 0; } }
 @keyframes spark-bob { to { translate: 0 -12px; rotate: 50deg; } }
 
@@ -1014,6 +1046,7 @@
     .contact-discord::before, .contact-discord-dot, .contact-discord-typing-dots i { animation: none !important; }
     .hero-copy h1,
     .hero-spark,
+    .hero-shot,
     .hero-social,
     .terminal-caret,
 }
@@ -1048,7 +1081,7 @@
 @media (max-width: 920px) {
     .hero { padding-top: 12px; }
     .hero-stage { min-height: 0; grid-template-columns: 1fr; gap: 8px; }
-    .hero-mark { order: -1; width: min(66%, 380px); }
+    .hero-box { width: min(100%, 480px); margin-top: 24px; }
     .hero-wordmark { top: 20%; }
     /* AI note: the short answer on its own row, Git and the chips side by side under it. */
     .ai-disclosure { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
@@ -1067,7 +1100,6 @@
 
 /* Phones: one column everywhere, smaller pills, the terminal text a bit smaller. */
 @media (max-width: 680px) {
-    .hero-mark { width: 78%; }
     .hero-copy h1 { font-size: clamp(2.7rem, 12.5vw, 3.6rem); }
     .hero-wordmark { font-size: 32vw; }
     .hero-actions .round-link,
