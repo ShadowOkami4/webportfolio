@@ -45,7 +45,9 @@
 
 /* ─── Navigation: one indicator that glides between sections ───────────── */
 
-.site-nav { position: relative; isolation: isolate; }
+/* Desktop only: on small screens base.css makes the nav an absolutely positioned drop-down,
+   and "relative" here (this file loads last) used to pull that menu into the bar. */
+@media (min-width: 921px) { .site-nav { position: relative; isolation: isolate; } }
 .nav-indicator {
     position: absolute;
     top: 50%;

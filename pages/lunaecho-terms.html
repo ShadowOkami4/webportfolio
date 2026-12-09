@@ -24,10 +24,10 @@
     <link rel="preload" href="../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/tokens.css?v=3">
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
-    <link rel="stylesheet" href="../assets/css/base.css?v=7">
+    <link rel="stylesheet" href="../assets/css/base.css?v=8">
     <link rel="stylesheet" href="../assets/css/projects.css?v=7">
     <link rel="stylesheet" href="../assets/css/lunaecho.css?v=11">
-    <link rel="stylesheet" href="../assets/css/motion.css?v=5">
+    <link rel="stylesheet" href="../assets/css/motion.css?v=6">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
 <body class="detail-page legal-page luna-legal-page">
@@ -49,7 +49,7 @@
             <span>Menu</span><span class="menu-lines" aria-hidden="true"></span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Terms navigation">
-            <a href="#summary">Summary</a><a href="#acceptable-use">Rules</a><a href="#contact">Contact</a>
+            <a href="#summary"><span class="nav-num" aria-hidden="true" data-no-translate>01</span>Summary</a><a href="#acceptable-use"><span class="nav-num" aria-hidden="true" data-no-translate>02</span>Rules</a><a href="#contact"><span class="nav-num" aria-hidden="true" data-no-translate>03</span>Contact</a>
             <a class="nav-out" href="/LunaEcho/Privacy">Privacy Policy</a>
         </nav>
     </header>
@@ -174,12 +174,71 @@
         </div>
     </main>
 
-    <footer class="site-footer legal-footer">
-        <span class="footer-copyright"><strong>&copy; <span data-year>2026</span> SHADOWOKAMI</strong><small>Site content unless credited otherwise. Project code follows its repository license.</small><a class="footer-legal" href="/Impressum">Impressum</a></span>
-        <span class="footer-links"><a href="/LunaEcho">LunaEcho</a><a href="/LunaEcho/Privacy">Privacy Policy</a></span>
-        <a href="#main">Back to top &uarr;</a>
+    <!-- ═══ Footer ═══════════════════════════════════════════════════════════
+         Shared footer (styled in base.css), built like the stream's ending scene: two-tone headline,
+         link columns, the Ko-fi card, a bottom strip and the outlined wordmark cut off at the bottom.
+         Only the texts, links and wordmark change from page to page. -->
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-hello">
+                <p class="footer-title">Questions about these terms?<br><span>Just write me.</span></p>
+                <p class="footer-lead"><a href="mailto:service@shadowokami.de" data-no-translate>service@shadowokami.de</a> – I read everything, even if an answer sometimes takes a few days.</p>
+            </div>
+
+            <nav class="footer-columns" aria-label="Footer navigation">
+                <div class="footer-column">
+                    <p class="footer-column-label">On this page</p>
+                    <a href="#summary">Summary</a>
+                    <a href="#acceptable-use">Rules</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-column">
+                    <p class="footer-column-label">Website</p>
+                    <a href="/">Home</a>
+                    <a href="/Voidline" data-no-translate>Voidline</a>
+                    <a href="/LunaEcho" data-no-translate>LunaEcho</a>
+                    <a href="/Mirrored_Realms">The Mirrored Realms</a>
+                </div>
+                <div class="footer-column">
+                    <p class="footer-column-label">Elsewhere</p>
+                    <a href="https://www.twitch.tv/shadowokami_" target="_blank" rel="noopener noreferrer" data-no-translate>Twitch</a>
+                    <a href="https://www.youtube.com/@shadowokami04" target="_blank" rel="noopener noreferrer" data-no-translate>YouTube</a>
+                    <a href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer" data-no-translate>Discord</a>
+                    <a href="https://github.com/ShadowOkami4" target="_blank" rel="noopener noreferrer" data-no-translate>GitHub</a>
+                </div>
+            </nav>
+
+            <!-- Ko-fi: a card in the page's tertiary colour. The whole card is the link. -->
+            <a class="footer-kofi" href="https://ko-fi.com/W7W31TOGEY" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="kofi-cup" d="M4 6.5h12v6.25A5.25 5.25 0 0 1 10.75 18h-1.5A5.25 5.25 0 0 1 4 12.75V6.5Z"/>
+                    <path class="kofi-handle" d="M16 8h1.5a2.5 2.5 0 0 1 0 5H16"/>
+                    <path class="kofi-heart" d="M10 13.5 7.1 10.8a1.9 1.9 0 0 1 2.9-2.4 1.9 1.9 0 0 1 2.9 2.4L10 13.5Z"/>
+                </svg>
+                <span class="footer-kofi-copy">
+                    <strong>Support me on Ko-fi</strong>
+                    <span>Coffee keeps the projects going.</span>
+                </span>
+            </a>
+        </div>
+
+        <!-- Bottom strip: copyright and licence note, legal links, motto, back to top. -->
+        <div class="footer-bottom">
+            <span class="footer-copyright">
+                <strong>© <span data-year>2026</span> SHADOWOKAMI</strong>
+                <small>Site content unless credited otherwise. Project code follows its repository license.</small>
+            </span>
+            <span class="footer-legal-links">
+                <a class="footer-legal" href="/Impressum">Impressum</a>
+                <a class="footer-legal" href="/LunaEcho/Privacy">Privacy Policy</a>
+            </span>
+            <span class="footer-motto">LUNAECHO / TERMS</span>
+            <a class="footer-top-link" href="#main">Back to top ↑</a>
+        </div>
+
+        <p class="footer-wordmark" aria-hidden="true">LUNAECHO</p>
     </footer>
-    <script src="../assets/js/translations.js?v=47"></script>
+    <script src="../assets/js/translations.js?v=51"></script>
     <script src="../assets/js/script.js?v=12"></script>
     <script src="../assets/js/motion.js?v=4"></script>
 </body>

@@ -290,25 +290,46 @@ h1, h2, h3 { text-wrap: balance; }
         inset 0 1px 0 rgb(255 255 255 / .06),
         0 12px 32px rgb(0 0 0 / .5);
 }
+/* The bar drops in from above once, when a page opens. */
+.site-header { animation: bar-in 900ms var(--spring-default) 60ms backwards; }
+@keyframes bar-in { from { opacity: 0; translate: 0 -24px; } }
+/* Scroll progress: a thin colour line along the bottom of the bar that fills up as you scroll.
+   --scroll-progress (0 → 1) is set on <html> by script.js. The colours come from the page's own
+   tokens, so every project page gets its own line; a page can set --bar-line to change it
+   (the homepage uses the stream's magenta → purple → cyan). */
+.site-header::after {
+    position: absolute;
+    right: 32px;
+    bottom: 0;
+    left: 32px;
+    height: 2px;
+    border-radius: 2px;
+    content: "";
+    background: var(--bar-line, linear-gradient(90deg, var(--md-sys-color-tertiary), var(--md-sys-color-primary-container) 55%, var(--md-sys-color-primary)));
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left center;
+    pointer-events: none;
+}
 
 .brand { display: inline-flex; min-width: max-content; min-height: 46px; padding-right: 10px; align-items: center; gap: 10px; }
 .brand-mark { position: relative; display: grid; width: 44px; height: 44px; place-items: center; }
 .brand-mark img { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); object-fit: contain; }
-/* Reading progress: a thin ring that fills around the logo as the page scrolls. */
+/* The logo sits on a small turning cookie in the page's colours, like the homepage's hero mark
+   in miniature. The logo keeps its own proportions (object-fit: contain, never stretched). */
 .brand-mark::before {
     position: absolute;
     inset: 0;
-    border-radius: 50%;
     content: "";
-    background: conic-gradient(var(--md-sys-color-primary) calc(var(--scroll-progress, 0) * 1turn), color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent) 0);
-    mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-    opacity: 0;
-    transition: opacity var(--effects-duration) var(--effects);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--md-sys-color-primary-container) 70%, transparent), color-mix(in srgb, var(--md-sys-color-secondary-container) 80%, transparent));
+    clip-path: var(--shape-cookie12);
+    animation: spin 40s linear infinite;
 }
-.site-header.is-scrolled .brand-mark::before { opacity: 1; }
+.brand-mark img { z-index: 1; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
+.brand:hover .brand-mark::before { animation-duration: 6s; }
 .brand-copy { display: grid; line-height: 1; }
-.brand-copy strong { font-size: .95rem; font-stretch: 90%; font-weight: 800; letter-spacing: .14em; }
-.brand-copy small { margin-top: 6px; color: var(--muted); font-size: .66rem; font-weight: 600; letter-spacing: .1em; }
+/* The stream kit's lockup: wide-spaced name, very wide small caps underneath. */
+.brand-copy strong { font-size: .95rem; font-stretch: 120%; font-weight: 800; letter-spacing: .16em; }
+.brand-copy small { margin-top: 6px; color: var(--muted); font-size: .66rem; font-stretch: 151%; font-weight: 520; letter-spacing: .14em; }
 
 .site-nav { display: flex; margin-left: auto; padding-right: 10px; align-items: center; gap: 2px; order: 1; border-right: 1px solid rgb(255 255 255 / .08); }
 .site-nav a,
@@ -333,6 +354,36 @@ h1, h2, h3 { text-wrap: balance; }
 .site-nav .nav-out { margin-left: 6px; padding-inline: 20px; color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
 .site-nav .nav-out:hover { color: var(--md-sys-color-on-primary); background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--state-hover), var(--md-sys-color-primary)); }
 .site-nav .nav-status { opacity: .7; border: 1px solid var(--line-strong); }
+
+/* Section numbers in front of the link text (01 About …), in mono like the stream's boot screen. */
+.nav-num { margin-right: 8px; color: var(--muted); font-family: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, monospace; font-size: .7rem; font-weight: 500; transition: color var(--effects-duration) var(--effects); }
+.site-nav a.active .nav-num,
+.site-nav a:hover .nav-num { color: var(--md-sys-color-primary); }
+
+/* The outside link as a chip with an icon (Twitch on the homepage, GitHub on project pages):
+   dark icon in a cookie that springs into a sunny shape on hover. */
+.site-nav .nav-chip { gap: 9px; padding: 0 18px 0 5px; }
+.nav-chip-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-on-primary);
+    clip-path: var(--shape-cookie4);
+    transition: clip-path var(--spring-default-duration) var(--spring-default), rotate var(--spring-default-duration) var(--spring-default);
+}
+.nav-chip:hover .nav-chip-icon { clip-path: var(--shape-sunny); rotate: 30deg; }
+.nav-chip-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Desktop only: the section links sit together in their own faint pill (on small screens the
+   nav becomes the drop-down menu further down, which keeps its own background). */
+@media (min-width: 921px) {
+    .site-header { min-height: 64px; padding: 7px 8px 7px 10px; }
+    .site-nav { padding: 4px; border-right: 0; border-radius: var(--shape-full); background: rgb(255 255 255 / .035); }
+    .site-nav .nav-out { margin-left: 6px; }
+    .language-switch { margin-left: 8px; }
+}
 
 .menu-toggle {
     display: none;
@@ -470,28 +521,28 @@ h1, h2, h3 { text-wrap: balance; }
     font-weight: 550;
 }
 
-/* ─── Footer ─────────────────────────────────────────────────────────────── */
+/* ─── Footer ─────────────────────────────────────────────────────────────────
+   Built like the stream's ending scene ("Thanks for hanging out. / See you next time.").
+   Same on every page, with page-specific text and the page's own colours:
+     [ two-tone headline + lead | link columns | Ko-fi card ]
+     bottom strip: © + licence · legal links · motto · back to top
+     a giant outlined wordmark (OKAMI or the project name), cut off by the page edge.
+   Project stylesheets may restyle the background (lunaecho.css does). */
 
 .site-footer {
     position: relative;
     isolation: isolate;
-    display: grid;
-    min-height: 180px;
-    margin-top: 64px;
-    padding: 40px 40px 36px;
+    margin-top: 112px;
+    padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 56px) 0;
     overflow: hidden;
-    grid-template-columns: minmax(280px, 1.15fr) minmax(190px, .7fr) auto;
-    align-items: end;
-    gap: 30px;
     border-radius: var(--shape-xxl) var(--shape-xxl) 0 0;
-    color: var(--muted);
-    background: var(--md-sys-color-surface-container);
-    font-size: .8rem;
-    font-weight: 600;
-    letter-spacing: .06em;
-    text-transform: uppercase;
+    color: var(--ink-soft);
+    background:
+        radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, var(--md-sys-color-primary-container) 14%, transparent), transparent 70%),
+        var(--md-sys-color-surface-container-low);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .06);
 }
-/* A large, slowly morphing shape peeking in from the corner. */
+/* A large, slowly turning cookie peeking in from the top-right corner. */
 .site-footer::before {
     position: absolute;
     top: -130px;
@@ -505,46 +556,108 @@ h1, h2, h3 { text-wrap: balance; }
     animation: spin 90s linear infinite;
     will-change: transform;
 }
-.site-footer a { transition: color var(--effects-duration) var(--effects), background var(--effects-duration) var(--effects), border-radius var(--spring-fast-duration) var(--spring-fast); }
-.footer-copyright { display: grid; max-width: 470px; gap: 10px; }
-.footer-legal { justify-self: start; color: var(--muted); font-size: .82rem; text-decoration: underline; text-underline-offset: 3px; }
-.footer-legal:hover { color: var(--ink); }
-.footer-copyright strong { color: var(--ink); font-size: 1rem; font-stretch: 90%; font-weight: 800; letter-spacing: .12em; }
-.footer-copyright small { color: var(--muted); font-size: .8rem; font-weight: 450; letter-spacing: 0; line-height: 1.6; text-transform: none; }
-.footer-motto { max-width: 280px; color: var(--md-sys-color-primary); line-height: 1.55; }
-.footer-links { display: inline-flex; flex-wrap: wrap; gap: 8px; }
-.footer-links a,
-.site-footer > a:last-child,
-.footer-actions > a:not(.footer-kofi) {
-    display: inline-flex;
-    min-height: 44px;
-    padding: 0 18px;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--shape-full);
-    color: var(--md-sys-color-on-secondary-container);
-    background: var(--md-sys-color-secondary-container);
-    letter-spacing: .02em;
-    text-transform: none;
+.footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(220px, .55fr);
+    align-items: start;
+    gap: 40px clamp(28px, 4vw, 56px);
 }
-.footer-actions { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+
+/* Headline: the scene's two-tone display type; the <span> line is in the page's primary colour. */
+.footer-title {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    letter-spacing: -.005em;
+    line-height: .92;
+}
+.footer-title span { color: var(--md-sys-color-primary); }
+.footer-lead { max-width: 30em; margin: 18px 0 0; color: var(--ink-soft); }
+.footer-lead a { color: var(--md-sys-color-primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Link columns: small wide caps label, then plain links whose underline grows on hover. */
+.footer-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.footer-column { display: grid; align-content: start; justify-items: start; gap: 2px; }
+.footer-column-label { margin: 0 0 10px; color: var(--muted); font-size: .7rem; font-stretch: 151%; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.footer-column a {
+    padding: 5px 0;
+    color: var(--ink);
+    font-weight: 550;
+    background: linear-gradient(var(--md-sys-color-primary), var(--md-sys-color-primary)) 0 calc(100% - 2px) / 0 2px no-repeat;
+    transition: color var(--effects-duration) var(--effects), background-size var(--spring-default-duration) var(--spring-default);
+}
+.footer-column a:hover { color: var(--md-sys-color-primary); background-size: 100% 2px; }
+
+/* Ko-fi: a card in the page's tertiary colour with the cup icon. The whole card is the link. */
 .footer-kofi {
-    display: inline-flex;
-    min-height: 44px;
-    padding: 0 18px;
+    display: grid;
+    padding: 20px 22px;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: 9px;
-    border-radius: var(--shape-full);
+    gap: 14px;
+    border-radius: 28px;
     color: var(--md-sys-color-on-tertiary);
     background: var(--md-sys-color-tertiary);
-    letter-spacing: .02em;
-    text-transform: none;
+    transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects);
 }
-.footer-kofi:hover { background: color-mix(in srgb, var(--md-sys-color-on-tertiary) var(--state-hover), var(--md-sys-color-tertiary)); }
-.footer-kofi svg { width: 24px; height: 24px; overflow: visible; }
+.footer-kofi:hover { border-radius: 18px; background: color-mix(in srgb, var(--md-sys-color-on-tertiary) var(--state-hover), var(--md-sys-color-tertiary)); }
+.footer-kofi svg { width: 36px; height: 36px; overflow: visible; }
 .footer-kofi .kofi-cup { fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
 .footer-kofi .kofi-handle { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .footer-kofi .kofi-heart { fill: #d9264f; }
+.footer-kofi-copy { display: grid; gap: 2px; }
+.footer-kofi-copy strong { font-size: 1.05rem; font-weight: 750; line-height: 1.2; }
+.footer-kofi-copy span { font-size: .86rem; opacity: .8; }
+
+/* Bottom strip: copyright on the left, legal links, motto, then the back-to-top pill on the right. */
+.footer-bottom {
+    display: flex;
+    margin-top: 52px;
+    padding: 22px 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .82rem;
+}
+.footer-copyright { display: grid; max-width: 420px; gap: 2px; }
+.footer-copyright strong { color: var(--ink); font-size: .9rem; font-stretch: 90%; font-weight: 800; letter-spacing: .12em; }
+.footer-copyright small { color: var(--muted); font-size: .8rem; line-height: 1.6; }
+.footer-legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.footer-legal { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color var(--effects-duration) var(--effects); }
+.footer-legal:hover { color: var(--ink); }
+.footer-motto { margin-left: auto; color: var(--md-sys-color-primary); font-family: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, monospace; font-size: .78rem; letter-spacing: .02em; }
+.footer-top-link {
+    display: inline-flex;
+    min-height: 40px;
+    padding: 0 16px;
+    align-items: center;
+    border-radius: var(--shape-full);
+    color: var(--md-sys-color-on-secondary-container);
+    background: var(--md-sys-color-secondary-container);
+    font-weight: 650;
+    transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects);
+}
+.footer-top-link:hover { border-radius: 12px; background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--state-hover), var(--md-sys-color-secondary-container)); }
+
+/* The giant outlined wordmark: its lower part hangs below the footer and is cut off (overflow: hidden). */
+.footer-wordmark {
+    margin: 0 0 -.24em;
+    color: transparent;
+    font-size: clamp(5rem, 20vw, 17rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    letter-spacing: -.005em;
+    line-height: .8;
+    text-align: center;
+    white-space: nowrap;
+    -webkit-text-stroke: 1.5px color-mix(in srgb, var(--md-sys-color-on-surface) 13%, transparent);
+    pointer-events: none;
+    user-select: none;
+}
 
 /* ─── Code box (install commands) ────────────────────────────────────────── */
 
@@ -568,6 +681,9 @@ h1, h2, h3 { text-wrap: balance; }
     :root { --page: min(100% - 36px, 960px); }
     .brand-copy small { display: none; }
     .site-nav a { padding-inline: 14px; }
+    /* Footer: headline on its own row, links and Ko-fi side by side under it. */
+    .footer-top { grid-template-columns: minmax(0, 1fr) minmax(220px, .6fr); }
+    .footer-hello { grid-column: 1 / -1; }
 }
 
 @media (max-width: 920px) {
@@ -596,8 +712,6 @@ h1, h2, h3 { text-wrap: balance; }
     .site-nav a,
     .site-nav .nav-status { min-height: 52px; justify-content: flex-start; padding-inline: 20px; border-radius: var(--shape-lg); }
     .site-nav .nav-out { margin: 4px 0 0; justify-content: center; border-radius: var(--shape-full); }
-    .site-footer { grid-template-columns: 1fr 1fr; }
-    .footer-actions { grid-column: 1 / -1; justify-content: flex-start; }
 }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
 
@@ -622,7 +736,11 @@ h1, h2, h3 { text-wrap: balance; }
     .detail-actions .button-ghost { width: 100%; }
     .code-box { flex-direction: column; }
     .copy-code { min-height: 44px; }
-    .site-footer { margin-top: 40px; padding: 32px 24px; grid-template-columns: 1fr; align-items: start; gap: 22px; border-radius: var(--shape-xl) var(--shape-xl) 0 0; }
+    /* Footer: one column, link columns two by two. */
+    .site-footer { margin-top: 72px; padding: 32px 22px 0; border-radius: var(--shape-xl) var(--shape-xl) 0 0; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-motto { margin-left: 0; }
 }
 
 @media (max-width: 560px) {
