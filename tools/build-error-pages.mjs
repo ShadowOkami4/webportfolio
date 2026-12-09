@@ -227,7 +227,7 @@ const page = (code, e) => `<!DOCTYPE html>
                 </svg>
                 <span class="footer-kofi-copy">
                     <strong>Support me on Ko-fi</strong>
-                    <span>Coffee keeps the projects going.</span>
+                    <span>Ice-Tea keeps the projects going.</span>
                 </span>
             </a>
         </div>

@@ -55,7 +55,7 @@
         'Home': 'Startseite',
         'Legal': 'Rechtliches',
         'Elsewhere': 'Anderswo',
-        'Coffee keeps the projects going.': 'Kaffee hält die Projekte am Laufen.',
+        'Ice-Tea keeps the projects going.': 'Eistee hält die Projekte am Laufen.',
         'Source': 'Quellcode',
         'Repository': 'Repository',
         'Just write me.': 'Schreib mir einfach.',
