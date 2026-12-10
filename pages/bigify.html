@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#14121b">
+    <meta name="theme-color" content="#15121a">
     <title>Bigify | Okami</title>
     <meta name="description" content="Bigify is a 10-foot, controller-first Spotify Connect player for Linux TVs, Steam Machines and the Steam Deck. Public beta, open source.">
     <meta property="og:type" content="website">
@@ -11,20 +11,20 @@
     <meta property="og:description" content="Bigify is a 10-foot, controller-first Spotify Connect player for Linux TVs, Steam Machines and the Steam Deck. Public beta, open source.">
     <meta property="og:site_name" content="Okami">
     <meta property="og:url" content="https://shadowokami.com/Bigify">
-    <meta property="og:image" content="https://shadowokami.com/assets/images/og-bigify.png?v=1">
+    <meta property="og:image" content="https://shadowokami.com/assets/images/og-bigify.png?v=2">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-bigify.png?v=1">
+    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-bigify.png?v=2">
     <link rel="canonical" href="https://shadowokami.com/Bigify">
-    <link rel="icon" type="image/svg+xml" href="../assets/images/bigify-logo.svg?v=1">
+    <link rel="icon" type="image/png" href="../assets/images/bigify-icon-64.png?v=1">
     <link rel="preload" href="../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/css/tokens.css?v=4">
+    <link rel="stylesheet" href="../assets/css/tokens.css?v=5">
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=9">
     <link rel="stylesheet" href="../assets/css/projects.css?v=8">
-    <link rel="stylesheet" href="../assets/css/bigify.css?v=1">
+    <link rel="stylesheet" href="../assets/css/bigify.css?v=2">
     <link rel="stylesheet" href="../assets/css/motion.css?v=9">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
@@ -32,11 +32,11 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="site-grid" aria-hidden="true"></div>
     <div class="cursor-glow" aria-hidden="true"></div>
-    <!-- The living-room glow: three blurred colour fields that drift and change colour,
-         like Bigify's backdrop taking its colours from the album art. -->
-    <div class="bf-ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+    <!-- The app's backdrop: two soft glows, violet and pink, that drift behind every screen
+         (Bigify's AmbientBackground.qml). -->
+    <div class="bf-ambient" aria-hidden="true"><i></i><i></i></div>
 
-    <!-- Line icons for the page (nav rail, features, notes), drawn once and reused. -->
+    <!-- Line icons for the page (rail, tiles, mini player), drawn once and reused with <use>. -->
     <svg class="bf-icons" aria-hidden="true">
         <symbol id="bf-i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-8Z"/></symbol>
         <symbol id="bf-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
@@ -44,8 +44,16 @@
         <symbol id="bf-i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
         <symbol id="bf-i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
         <symbol id="bf-i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5Z"/></symbol>
+        <symbol id="bf-i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+        <symbol id="bf-i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18 6 9 12l9 6V6Z"/></symbol>
+        <symbol id="bf-i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6V6Z"/></symbol>
         <symbol id="bf-i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+        <symbol id="bf-i-pad" viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-1 3.3a2.3 2.3 0 0 1-3.9.9L14.5 16h-5l-2.4 2.6a2.3 2.3 0 0 1-3.9-.9l-1-3.3A5 5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
+        <symbol id="bf-i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+        <symbol id="bf-i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></symbol>
+        <symbol id="bf-i-queue" viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h7"/><circle cx="17" cy="17" r="2.5"/><path d="M19.5 17V9l2 .8"/></symbol>
         <symbol id="bf-i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M9 21h6"/></symbol>
+        <symbol id="bf-i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></symbol>
         <symbol id="bf-i-beta" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
         <symbol id="bf-i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
         <symbol id="bf-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
@@ -69,67 +77,85 @@
         </nav>
     </header>
 
+    <!-- ═══ The app's side rail ═══
+         On wide screens the page gets Bigify's own navigation rail: the logo on top, one entry per
+         section, and the gradient pill on the section you are reading (bigify.js keeps it in step). -->
+    <nav class="bf-rail" aria-label="Page sections" data-rail>
+        <a class="bf-rail-logo" href="#overview" aria-label="Bigify, back to the top"><img src="../assets/images/bigify-logo.webp?v=1" alt="" width="256" height="256"></a>
+        <a href="#overview" data-rail-link><svg aria-hidden="true"><use href="#bf-i-home"/></svg><span>Home</span></a>
+        <a href="#screens" data-rail-link><svg aria-hidden="true"><use href="#bf-i-grid"/></svg><span>Screens</span></a>
+        <a href="#features" data-rail-link><svg aria-hidden="true"><use href="#bf-i-note"/></svg><span>Features</span></a>
+        <a href="#controls" data-rail-link><svg aria-hidden="true"><use href="#bf-i-pad"/></svg><span>Controls</span></a>
+        <a href="#install" data-rail-link><svg aria-hidden="true"><use href="#bf-i-down"/></svg><span>Install</span></a>
+        <a class="bf-rail-last" href="#notes" data-rail-link><svg aria-hidden="true"><use href="#bf-i-info"/></svg><span>Notes</span></a>
+    </nav>
+
     <main id="main">
-        <!-- ═══ Hero: the copy on the left, a TV showing Now Playing on the right ═══ -->
-        <section class="bf-hero" id="overview" aria-labelledby="project-title">
-            <div class="bf-hero-copy">
-                <a class="detail-breadcrumb reveal" href="/#work">← Back to my projects</a>
-                <!-- The "Playing on Bigify" chip from the app, with its little equalizer. -->
-                <p class="bf-chip reveal"><span class="bf-eq" aria-hidden="true"><i></i><i></i><i></i></span>Public beta · <span data-no-translate>0.1.5</span></p>
-                <div class="bf-lockup reveal">
-                    <img src="../assets/images/bigify-logo.svg" alt="" width="128" height="128">
+        <!-- ═══ Hero: built like the app's Home screen ═══
+             A greeting that follows the visitor's clock, then the big "Jump back in" card:
+             the logo as the artwork on the left, the copy and the two pill buttons on the right. -->
+        <section class="bf-hero" id="overview" data-title="Home" aria-labelledby="project-title">
+            <a class="detail-breadcrumb reveal" href="/#work">← Back to my projects</a>
+            <p class="bf-greet reveal" data-greeting>Hello there</p>
+            <div class="bf-jump reveal">
+                <!-- The artwork: the logo on a slowly turning violet-to-pink cookie, like the halo
+                     behind the Now Playing cover. The logo itself is never stretched. -->
+                <div class="bf-art" aria-hidden="true">
+                    <span class="bf-art-halo"></span>
+                    <img src="../assets/images/bigify-logo.webp?v=1" alt="" width="256" height="256">
+                </div>
+                <div class="bf-jump-copy">
+                    <p class="bf-kicker"><span class="bf-eq" aria-hidden="true"><i></i><i></i><i></i></span>Public beta · <span data-no-translate>0.1.6</span></p>
                     <h1 id="project-title">Bigify</h1>
-                </div>
-                <p class="bf-lead reveal">A Spotify Connect player for the living room. Big type, big artwork, and a controller instead of a mouse: made for Linux TVs, Steam Machines and the Steam Deck.</p>
-                <div class="bf-beta reveal">
-                    <span class="bf-beta-icon"><svg aria-hidden="true"><use href="#bf-i-beta"/></svg></span>
-                    <p><strong>Still in beta.</strong> It works and I use it, but expect rough edges. Bug reports are very welcome.</p>
-                </div>
-                <div class="detail-actions reveal">
-                    <a class="button" href="https://github.com/ShadowOkami4/bigify/releases/latest" target="_blank" rel="noopener noreferrer">Download the beta ↗</a>
-                    <a class="button button-ghost" href="#install">How to install ↓</a>
+                    <p class="bf-tagline">Your music, on the big screen.</p>
+                    <p class="bf-lead">A Spotify Connect player for the couch. Big type, big artwork and a controller instead of a mouse, for Linux TVs, Steam Machines and the Steam Deck.</p>
+                    <div class="bf-actions">
+                        <a class="bf-btn bf-btn-play" href="https://github.com/ShadowOkami4/bigify/releases/latest" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bf-i-play"/></svg><span>Download the beta</span></a>
+                        <a class="bf-btn" href="#install"><svg aria-hidden="true"><use href="#bf-i-disc"/></svg><span>How to install</span></a>
+                    </div>
                 </div>
             </div>
-            <!-- The TV: a bezel with the Now Playing screen, a wavy progress line under it
-                 (the app's own progress bar) and a small stand. -->
-            <figure class="bf-tv reveal">
-                <div class="bf-tv-screen">
-                    <img src="../assets/images/bigify-now-playing.webp" alt="Bigify's Now Playing screen: large album art, the track title, a wavy progress bar and big playback buttons" width="1920" height="1080">
-                </div>
-                <svg class="bf-wave" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 Q 10 2 20 12 T 40 12 T 60 12 T 80 12 T 100 12 T 120 12 T 140 12 T 160 12 T 180 12 T 200 12 T 220 12 T 240 12 T 260 12 T 280 12 T 300 12 T 320 12 T 340 12 T 360 12 T 380 12 T 400 12 T 420 12 T 440 12"/></svg>
-                <figcaption>Design preview with sample content</figcaption>
-            </figure>
-            <div class="bf-facts reveal" aria-label="Project facts">
-                <div><span>Release</span><strong>0.1.5 beta</strong></div>
-                <div><span>Runs on</span><strong>Linux · SteamOS</strong></div>
-                <div><span>Built with</span><strong>Rust · Qt Quick</strong></div>
-                <div><span>Plays through</span><strong>Spotify Connect</strong></div>
+
+            <!-- The beta notice, as one of the app's quiet notice rows. -->
+            <div class="bf-beta reveal">
+                <span class="bf-badge"><svg aria-hidden="true"><use href="#bf-i-beta"/></svg></span>
+                <p><strong>Still in beta.</strong> It works and I use it, but expect rough edges. Bug reports are very welcome.</p>
             </div>
+
+            <!-- Project facts as a shelf of colourful tiles, like Bigify's placeholder artwork. -->
+            <h2 class="bf-shelf-title reveal">At a glance</h2>
+            <ul class="bf-facts reveal" aria-label="Project facts">
+                <li class="bf-tile-cyan"><span class="bf-fact-art"><svg aria-hidden="true"><use href="#bf-i-disc"/></svg></span><strong>0.1.6 beta</strong><span>Release</span></li>
+                <li class="bf-tile-pink"><span class="bf-fact-art"><svg aria-hidden="true"><use href="#bf-i-tv"/></svg></span><strong>Linux · SteamOS</strong><span>Runs on</span></li>
+                <li class="bf-tile-violet"><span class="bf-fact-art"><svg aria-hidden="true"><use href="#bf-i-queue"/></svg></span><strong>Rust · Qt Quick</strong><span>Built with</span></li>
+                <li class="bf-tile-gold"><span class="bf-fact-art"><svg aria-hidden="true"><use href="#bf-i-note"/></svg></span><strong>Spotify Connect</strong><span>Plays through</span></li>
+            </ul>
         </section>
 
-        <!-- ═══ 01 Screens: the app's nav rail switches the TV between its screens ═══ -->
-        <section class="detail-section bf-section" id="screens" aria-labelledby="screens-title">
-            <div class="detail-section-head reveal"><div class="section-label"><span>01</span> Screens</div><h2 id="screens-title">Made for the sofa.<br>Readable from three metres.</h2><p>Every screen is drawn for a 1080p TV and scales cleanly from the Steam Deck to 4K. Pick a screen on the rail.</p></div>
+        <!-- ═══ 01 Screens: one big screen, the screens as a shelf of tiles under it ═══ -->
+        <section class="detail-section bf-section" id="screens" data-title="Screens" aria-labelledby="screens-title">
+            <div class="bf-head reveal"><p class="bf-kicker">01 · Screens</p><h2 id="screens-title">Readable from the sofa.</h2><p>Every screen is drawn for a 1080p TV and scales cleanly from the Steam Deck to 4K. Pick one from the shelf.</p></div>
             <div class="bf-gallery reveal" data-gallery>
-                <nav class="bf-rail" aria-label="Bigify screens">
-                    <button type="button" aria-pressed="true" data-shot="bigify-now-playing.webp" data-alt="Bigify's Now Playing screen: large album art, the track title, a wavy progress bar and big playback buttons"><svg aria-hidden="true"><use href="#bf-i-note"/></svg><span>Playing</span></button>
-                    <button type="button" aria-pressed="false" data-shot="bigify-home.webp" data-alt="Bigify's Home screen: a jump back in card and rows of albums and playlists"><svg aria-hidden="true"><use href="#bf-i-home"/></svg><span>Home</span></button>
-                    <button type="button" aria-pressed="false" data-shot="bigify-search.webp" data-alt="Bigify's Search screen with the on-screen keyboard for the D-pad"><svg aria-hidden="true"><use href="#bf-i-search"/></svg><span>Search</span></button>
-                    <button type="button" aria-pressed="false" data-shot="bigify-library.webp" data-alt="Bigify's Library screen with playlists, albums and artists"><svg aria-hidden="true"><use href="#bf-i-library"/></svg><span>Library</span></button>
-                    <button type="button" aria-pressed="false" data-shot="bigify-lyrics.webp" data-alt="Bigify's synced lyrics next to the album art"><svg aria-hidden="true"><use href="#bf-i-mic"/></svg><span>Lyrics</span></button>
-                </nav>
-                <div class="bf-gallery-screen">
-                    <img src="../assets/images/bigify-now-playing.webp" alt="Bigify's Now Playing screen: large album art, the track title, a wavy progress bar and big playback buttons" width="1920" height="1080" data-gallery-image>
+                <div class="bf-screen">
+                    <img src="../assets/images/bigify-now-playing.webp?v=2" alt="Bigify's Now Playing screen: large album art on a turning cookie halo, the track title, a wavy progress bar and big playback buttons" width="1920" height="1080" data-gallery-image>
                 </div>
+                <div class="bf-shelf" role="group" aria-label="Bigify screens">
+                    <button class="bf-tile-violet" type="button" aria-pressed="true" data-shot="bigify-now-playing.webp" data-alt="Bigify's Now Playing screen: large album art on a turning cookie halo, the track title, a wavy progress bar and big playback buttons"><span class="bf-shelf-art"><svg aria-hidden="true"><use href="#bf-i-note"/></svg></span><span>Playing</span></button>
+                    <button class="bf-tile-cyan" type="button" aria-pressed="false" data-shot="bigify-home.webp" data-alt="Bigify's Home screen: a greeting, a jump back in card and a shelf of colourful playlist tiles"><span class="bf-shelf-art"><svg aria-hidden="true"><use href="#bf-i-home"/></svg></span><span>Home</span></button>
+                    <button class="bf-tile-pink" type="button" aria-pressed="false" data-shot="bigify-search.webp" data-alt="Bigify's Search screen with the on-screen keyboard for the D-pad"><span class="bf-shelf-art"><svg aria-hidden="true"><use href="#bf-i-search"/></svg></span><span>Search</span></button>
+                    <button class="bf-tile-green" type="button" aria-pressed="false" data-shot="bigify-library.webp" data-alt="Bigify's Library screen with playlists, albums and artists"><span class="bf-shelf-art"><svg aria-hidden="true"><use href="#bf-i-library"/></svg></span><span>Library</span></button>
+                    <button class="bf-tile-gold" type="button" aria-pressed="false" data-shot="bigify-lyrics.webp" data-alt="Bigify's synced lyrics next to the album art"><span class="bf-shelf-art"><svg aria-hidden="true"><use href="#bf-i-mic"/></svg></span><span>Lyrics</span></button>
+                </div>
+                <p class="bf-caption">Design preview with sample content</p>
             </div>
         </section>
 
-        <!-- ═══ 02 Features: three groups, like the README ═══ -->
-        <section class="detail-section bf-section" id="features" aria-labelledby="features-title">
-            <div class="detail-section-head reveal"><div class="section-label"><span>02</span> Features</div><h2 id="features-title">Only the music<br>left on screen.</h2><p>Playback through Spotify Connect, your own library to browse, and a layout that never needs a mouse.</p></div>
+        <!-- ═══ 02 Features: four media cards, each with its own colourful artwork ═══ -->
+        <section class="detail-section bf-section" id="features" data-title="Features" aria-labelledby="features-title">
+            <div class="bf-head reveal"><p class="bf-kicker">02 · Features</p><h2 id="features-title">Only the music left on screen.</h2><p>Playback through Spotify Connect, your own library to browse, and a layout that never needs a mouse.</p></div>
             <div class="bf-features">
-                <article class="bf-feature reveal">
-                    <span class="bf-feature-icon"><svg aria-hidden="true"><use href="#bf-i-play"/></svg></span>
+                <article class="bf-card bf-tile-violet reveal">
+                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-play"/></svg></span>
                     <p class="bf-kicker">Playback</p>
                     <h3>Hand it over from your phone.</h3>
                     <ul>
@@ -139,8 +165,8 @@
                         <li><strong>Synced lyrics</strong> from LRCLIB, only fetched when you open them.</li>
                     </ul>
                 </article>
-                <article class="bf-feature reveal">
-                    <span class="bf-feature-icon"><svg aria-hidden="true"><use href="#bf-i-grid"/></svg></span>
+                <article class="bf-card bf-tile-cyan reveal">
+                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-grid"/></svg></span>
                     <p class="bf-kicker">Browsing</p>
                     <h3>Your library, not invented picks.</h3>
                     <ul>
@@ -150,75 +176,105 @@
                         <li><strong>Album, playlist and artist pages</strong> and an "Up next" queue.</li>
                     </ul>
                 </article>
-                <article class="bf-feature reveal">
-                    <span class="bf-feature-icon"><svg aria-hidden="true"><use href="#bf-i-tv"/></svg></span>
+                <article class="bf-card bf-tile-pink reveal">
+                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-tv"/></svg></span>
                     <p class="bf-kicker">Built for the TV</p>
                     <h3>Colour from the cover.</h3>
                     <ul>
                         <li><strong>Controller first.</strong> Steam Deck, Xbox, PlayStation and Nintendo pads are read directly.</li>
                         <li><strong>Dynamic colour</strong> from the album art, with contrast checked by tests.</li>
+                        <li><strong>Scales cleanly</strong> from the Steam Deck to 1080p and 4K.</li>
+                        <li><strong>Media keys</strong> and system widgets work through MPRIS.</li>
+                    </ul>
+                </article>
+                <article class="bf-card bf-tile-gold reveal">
+                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-leaf"/></svg></span>
+                    <p class="bf-kicker">Calm and light</p>
+                    <h3>Honest, and easy on the hardware.</h3>
+                    <ul>
                         <li><strong>Honest state.</strong> Buttons show what is really playing; failures are never hidden.</li>
-                        <li><strong>Light on resources.</strong> No polling, and an idle controller costs no CPU.</li>
+                        <li><strong>Keeps going.</strong> A dropped Spotify session reconnects on its own.</li>
+                        <li><strong>Idle is idle.</strong> A screen that is not playing draws nothing.</li>
+                        <li><strong>Covers are cached</strong> on disk, so the next start is quick.</li>
                     </ul>
                 </article>
             </div>
         </section>
 
-        <!-- ═══ 03 Controls: the face buttons as a diamond, then the full button map ═══ -->
-        <section class="detail-section bf-section" id="controls" aria-labelledby="controls-title">
-            <div class="detail-section-head reveal"><div class="section-label"><span>03</span> Controls</div><h2 id="controls-title">Pick up the pad.<br>Put the mouse away.</h2><p>On-screen hints switch between controller buttons and keyboard keys, depending on what you touched last.</p></div>
+        <!-- ═══ 03 Controls: the face buttons on a cookie, then the map as a track list ═══ -->
+        <section class="detail-section bf-section" id="controls" data-title="Controls" aria-labelledby="controls-title">
+            <div class="bf-head reveal"><p class="bf-kicker">03 · Controls</p><h2 id="controls-title">Pick up the pad.</h2><p>On-screen hints switch between controller buttons and keyboard keys, depending on what you touched last.</p></div>
             <div class="bf-controls">
                 <div class="bf-pad reveal" aria-hidden="true">
                     <span class="bf-pad-y">Y</span><span class="bf-pad-x">X</span><span class="bf-pad-b">B</span><span class="bf-pad-a">A</span>
                 </div>
+                <!-- Each row is a "track": its number, the action, then the buttons and keys.
+                     Hovering a row shows the app's playing accent bar and the equalizer. -->
                 <div class="bf-map reveal" role="table" aria-label="Controller and keyboard controls">
-                    <div class="bf-map-row bf-map-head" role="row"><span role="columnheader">Controller</span><span role="columnheader">Action</span><span role="columnheader">Keyboard</span></div>
-                    <div class="bf-map-row" role="row"><span role="cell"><kbd>D-pad</kbd></span><span role="cell">Move focus</span><span role="cell"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd></span></div>
-                    <div class="bf-map-row" role="row"><span role="cell"><kbd class="bf-key-a">A</kbd><kbd class="bf-key-b">B</kbd></span><span role="cell">Select / back</span><span role="cell"><kbd>Enter</kbd><kbd>Esc</kbd></span></div>
-                    <div class="bf-map-row" role="row"><span role="cell"><kbd class="bf-key-x">X</kbd></span><span role="cell">Play / pause</span><span role="cell"><kbd>Ctrl</kbd><kbd>P</kbd></span></div>
-                    <div class="bf-map-row" role="row"><span role="cell"><kbd class="bf-key-y">Y</kbd></span><span role="cell">Lyrics, add to queue</span><span role="cell"><kbd>L</kbd><kbd>Q</kbd></span></div>
-                    <div class="bf-map-row" role="row"><span role="cell"><kbd>LB</kbd><kbd>RB</kbd></span><span role="cell">Previous / next track</span><span role="cell"><kbd>Ctrl</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
-                    <div class="bf-map-row" role="row"><span role="cell"><kbd>LT</kbd><kbd>RT</kbd></span><span role="cell">Back / forward 10 s</span><span role="cell"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
-                    <div class="bf-map-row" role="row"><span role="cell"><kbd>Start</kbd><kbd>Select</kbd></span><span role="cell">Now Playing / Up next</span><span role="cell"><kbd>F2</kbd><kbd>F3</kbd></span></div>
+                    <div class="bf-map-row bf-map-head" role="row"><span role="columnheader" data-no-translate>#</span><span role="columnheader">Action</span><span role="columnheader">Controller</span><span role="columnheader">Keyboard</span></div>
+                    <div class="bf-map-row" role="row"><span role="cell" data-no-translate>1</span><span role="cell">Move focus</span><span role="cell"><kbd>D-pad</kbd></span><span role="cell"><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd></span></div>
+                    <div class="bf-map-row" role="row"><span role="cell" data-no-translate>2</span><span role="cell">Select / back</span><span role="cell"><kbd class="bf-key-a">A</kbd><kbd class="bf-key-b">B</kbd></span><span role="cell"><kbd>Enter</kbd><kbd>Esc</kbd></span></div>
+                    <div class="bf-map-row" role="row"><span role="cell" data-no-translate>3</span><span role="cell">Play / pause</span><span role="cell"><kbd class="bf-key-x">X</kbd></span><span role="cell"><kbd>Ctrl</kbd><kbd>P</kbd></span></div>
+                    <div class="bf-map-row" role="row"><span role="cell" data-no-translate>4</span><span role="cell">Lyrics, add to queue</span><span role="cell"><kbd class="bf-key-y">Y</kbd></span><span role="cell"><kbd>L</kbd><kbd>Q</kbd></span></div>
+                    <div class="bf-map-row" role="row"><span role="cell" data-no-translate>5</span><span role="cell">Previous / next track</span><span role="cell"><kbd>LB</kbd><kbd>RB</kbd></span><span role="cell"><kbd>Ctrl</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
+                    <div class="bf-map-row" role="row"><span role="cell" data-no-translate>6</span><span role="cell">Back / forward 10 s</span><span role="cell"><kbd>LT</kbd><kbd>RT</kbd></span><span role="cell"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
+                    <div class="bf-map-row" role="row"><span role="cell" data-no-translate>7</span><span role="cell">Now Playing / Up next</span><span role="cell"><kbd>Start</kbd><kbd>Select</kbd></span><span role="cell"><kbd>F2</kbd><kbd>F3</kbd></span></div>
                 </div>
             </div>
         </section>
 
-        <!-- ═══ 04 Install: Flatpak in three steps, requirements on the side ═══ -->
-        <section class="detail-section bf-section" id="install" aria-labelledby="install-title">
-            <div class="detail-section-head reveal"><div class="section-label"><span>04</span> Install</div><h2 id="install-title">One Flatpak.<br>Then sign in from your phone.</h2><p>Playback works right after sign-in. Home, Search and Library need a one-time setup in the app's settings.</p></div>
+        <!-- ═══ 04 Install: the "You need" card, then the steps as an "Up next" queue ═══ -->
+        <section class="detail-section bf-section" id="install" data-title="Install" aria-labelledby="install-title">
+            <div class="bf-head reveal"><p class="bf-kicker">04 · Install</p><h2 id="install-title">One Flatpak. Then sign in from your phone.</h2><p>Playback works right after sign-in. Home, Search and Library need a one-time setup in the app's settings.</p></div>
             <div class="bf-install">
                 <aside class="bf-needs reveal">
                     <p class="bf-kicker">Before you begin</p>
                     <h3>You need</h3>
                     <ul><li>Spotify Premium</li><li>An x86_64 Linux system with Flatpak</li><li>A controller, or just a keyboard</li></ul>
-                    <a class="button button-ghost" href="https://github.com/ShadowOkami4/bigify/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">Steam Deck guide ↗</a>
+                    <a class="bf-btn" href="https://github.com/ShadowOkami4/bigify/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bf-i-tv"/></svg><span>Steam Deck guide ↗</span></a>
                 </aside>
-                <div class="bf-steps">
-                    <article class="install-step reveal"><span class="step-number">01 / 03</span><h3>Download the beta</h3><p>Get <code>bigify-0.1.5-x86_64.flatpak</code> from the latest release on GitHub.</p><a class="button button-ghost" href="https://github.com/ShadowOkami4/bigify/releases/latest" target="_blank" rel="noopener noreferrer">Latest release ↗</a></article>
-                    <article class="install-step reveal"><span class="step-number">02 / 03</span><h3>Install it</h3><div class="code-box"><code>flatpak install --user ./bigify-*-x86_64.flatpak</code><button class="copy-code" type="button">Copy</button></div></article>
-                    <article class="install-step reveal"><span class="step-number">03 / 03</span><h3>Sign in from your phone</h3><p>Open Bigify, then pick it in the Spotify app's device list. For Home, Search and Library, open <strong>Settings → Set up library access</strong> once.</p></article>
+                <div class="bf-queue">
+                    <p class="bf-queue-title reveal"><svg aria-hidden="true"><use href="#bf-i-queue"/></svg><span>Up next</span></p>
+                    <article class="bf-step reveal"><span class="bf-step-art bf-tile-violet" data-no-translate>1</span><div><h3>Download the beta</h3><p>Get <code>bigify-0.1.6-x86_64.flatpak</code> from the latest release on GitHub.</p><a class="bf-btn" href="https://github.com/ShadowOkami4/bigify/releases/latest" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bf-i-down"/></svg><span>Latest release ↗</span></a></div></article>
+                    <article class="bf-step reveal"><span class="bf-step-art bf-tile-pink" data-no-translate>2</span><div><h3>Install it</h3><div class="code-box"><code>flatpak install --user ./bigify-*-x86_64.flatpak</code><button class="copy-code" type="button">Copy</button></div></div></article>
+                    <article class="bf-step reveal"><span class="bf-step-art bf-tile-cyan" data-no-translate>3</span><div><h3>Sign in from your phone</h3><p>Open Bigify, then pick it in the Spotify app's device list. For Home, Search and Library, open <strong>Settings → Set up library access</strong> once.</p></div></article>
                 </div>
             </div>
         </section>
 
-        <!-- ═══ 05 Honest notes: beta, privacy, independence ═══ -->
-        <section class="detail-section bf-section" id="notes" aria-labelledby="notes-title">
-            <div class="detail-section-head reveal"><div class="section-label"><span>05</span> Good to know</div><h2 id="notes-title">Built for a party.<br>Kept for every day.</h2><p>Bigify started because I needed it for a party. Now I use it all the time and keep improving it.</p></div>
+        <!-- ═══ 05 Good to know: beta, privacy, independence ═══ -->
+        <section class="detail-section bf-section" id="notes" data-title="Good to know" aria-labelledby="notes-title">
+            <div class="bf-head reveal"><p class="bf-kicker">05 · Good to know</p><h2 id="notes-title">Built for a party. Kept for every day.</h2><p>Bigify started because I needed it for a party. Now I use it all the time and keep improving it.</p></div>
             <div class="bf-notes">
-                <article class="bf-note reveal"><span class="bf-feature-icon"><svg aria-hidden="true"><use href="#bf-i-beta"/></svg></span><h3>A learning project</h3><p>I'm still learning Rust and built Bigify with a lot of help from AI coding assistants. I want to understand and improve every part of it myself over time.</p></article>
-                <article class="bf-note reveal"><span class="bf-feature-icon"><svg aria-hidden="true"><use href="#bf-i-lock"/></svg></span><h3>Talks to two services</h3><p>Only Spotify and, when you open lyrics, LRCLIB. Logs never contain tokens or search queries, and signing out deletes the stored credentials.</p></article>
-                <article class="bf-note reveal"><span class="bf-feature-icon"><svg aria-hidden="true"><use href="#bf-i-info"/></svg></span><h3>Independent</h3><p>Bigify is a community project and is not affiliated with, endorsed or sponsored by Spotify. "Spotify" is a trademark of Spotify AB.</p></article>
+                <article class="bf-note reveal"><span class="bf-badge bf-tile-violet"><svg aria-hidden="true"><use href="#bf-i-beta"/></svg></span><h3>A learning project</h3><p>I'm still learning Rust and built Bigify with a lot of help from AI coding assistants. I want to understand and improve every part of it myself over time.</p></article>
+                <article class="bf-note reveal"><span class="bf-badge bf-tile-cyan"><svg aria-hidden="true"><use href="#bf-i-lock"/></svg></span><h3>Talks to two services</h3><p>Only Spotify and, when you open lyrics, LRCLIB. Logs never contain tokens or search queries, and signing out deletes the stored credentials.</p></article>
+                <article class="bf-note reveal"><span class="bf-badge bf-tile-pink"><svg aria-hidden="true"><use href="#bf-i-info"/></svg></span><h3>Independent</h3><p>Bigify is a community project and is not affiliated with, endorsed or sponsored by Spotify. "Spotify" is a trademark of Spotify AB.</p></article>
             </div>
         </section>
 
         <section class="detail-cta bf-cta">
-            <p class="detail-badge reveal">Open source / Public beta 0.1.5</p>
+            <p class="detail-badge reveal">Open source / Public beta 0.1.6</p>
             <h2 class="reveal">Turn it up.<br>Tell me what breaks.</h2>
             <p class="reveal">Install the beta on your TV or Steam Deck, and open an issue when something does not work. Pull requests are welcome too.</p>
-            <div class="detail-actions reveal"><a class="button" href="https://github.com/ShadowOkami4/bigify/releases/latest" target="_blank" rel="noopener noreferrer">Download the beta ↗</a><a class="button button-ghost" href="https://github.com/ShadowOkami4/bigify/issues" target="_blank" rel="noopener noreferrer">Report a bug ↗</a><a class="button button-ghost" href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer">Join the Discord ↗</a></div>
+            <div class="bf-actions reveal"><a class="bf-btn bf-btn-play" href="https://github.com/ShadowOkami4/bigify/releases/latest" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#bf-i-play"/></svg><span>Download the beta ↗</span></a><a class="bf-btn" href="https://github.com/ShadowOkami4/bigify/issues" target="_blank" rel="noopener noreferrer"><span>Report a bug ↗</span></a><a class="bf-btn" href="https://discord.com/invite/g4xSv7VTAm" target="_blank" rel="noopener noreferrer"><span>Join the Discord ↗</span></a></div>
         </section>
     </main>
+
+    <!-- ═══ Mini player ═══
+         The app's mini player, docked at the bottom while you read: the section on screen is the
+         "track", the scroll position is the progress (shown as a time out of 3:34), previous and
+         next jump between sections, and the cookie button pauses or plays the page's animations.
+         It appears once the hero is out of view and steps aside for the footer (bigify.js). -->
+    <aside class="bf-mini" aria-label="Page player" data-mini>
+        <span class="bf-mini-art" aria-hidden="true"><img src="../assets/images/bigify-logo.webp?v=1" alt="" width="256" height="256"></span>
+        <span class="bf-mini-copy"><strong data-mini-title>Home</strong><small><span data-no-translate>Bigify</span> · <span data-mini-count data-no-translate>1 / 6</span></small></span>
+        <span class="bf-mini-progress" aria-hidden="true"><span data-mini-time data-no-translate>0:00</span><span class="bf-mini-bar"><i data-mini-fill></i></span><span data-no-translate>3:34</span></span>
+        <span class="bf-mini-controls">
+            <button type="button" data-mini-prev aria-label="Previous section"><svg aria-hidden="true"><use href="#bf-i-prev"/></svg></button>
+            <button class="bf-mini-play" type="button" data-mini-motion aria-pressed="true" aria-label="Page animations"><svg class="bf-when-on" aria-hidden="true"><use href="#bf-i-pause"/></svg><svg class="bf-when-off" aria-hidden="true"><use href="#bf-i-play"/></svg></button>
+            <button type="button" data-mini-next aria-label="Next section"><svg aria-hidden="true"><use href="#bf-i-next"/></svg></button>
+        </span>
+    </aside>
 
     <!-- ═══ Footer ═══════════════════════════════════════════════════════════
          Shared footer (styled in base.css), built like the stream's ending scene: two-tone headline,
@@ -239,6 +295,7 @@
                     <a href="#features">Features</a>
                     <a href="#controls">Controls</a>
                     <a href="#install">Install</a>
+                    <a href="#notes">Good to know</a>
                 </div>
                 <div class="footer-column">
                     <p class="footer-column-label">Website</p>
@@ -286,9 +343,9 @@
 
         <p class="footer-wordmark" aria-hidden="true">BIGIFY</p>
     </footer>
-    <script src="../assets/js/translations.js?v=63"></script>
+    <script src="../assets/js/translations.js?v=64"></script>
     <script src="../assets/js/script.js?v=13"></script>
     <script src="../assets/js/motion.js?v=5"></script>
-    <script src="../assets/js/bigify.js?v=1"></script>
+    <script src="../assets/js/bigify.js?v=2"></script>
 </body>
 </html>
