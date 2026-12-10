@@ -25,8 +25,8 @@
     --bf-b: #ff9db0;
     --bf-x: #9fc2ff;
     --bf-y: #ffd98a;
-    /* Room for the docked mini player, so the last lines are never hidden under it. */
-    padding-bottom: 96px;
+    /* No extra room at the bottom for the mini player: it steps aside before the footer
+       (bigify.js), so the footer still sits flush with the end of the page. */
 }
 /* Inside the page, headings use Roboto Flex at full width and extra weight: the app's round,
    friendly 10-foot voice. Header and footer keep the condensed Okami cut. */
@@ -377,7 +377,6 @@
 }
 
 @media (max-width: 680px) {
-    .bigify-page { padding-bottom: 88px; }
     .bf-jump { border-radius: 32px; }
     .bf-jump-copy h1 { font-size: clamp(3.4rem, 17vw, 4.6rem); }
     .bf-features { grid-template-columns: 1fr; }
