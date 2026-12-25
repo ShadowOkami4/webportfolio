@@ -1,8 +1,8 @@
-// Voidline "Starlight" backdrop: a starfield, a black hole with its accretion
-// disk behind the hero laptop and slowly turning planets beside the sections.
+// Voidline "Starlight" backdrop: a starfield and a black hole with its accretion
+// disk rising behind the hero laptop.
 // One WebGL fragment shader on a fixed canvas, no library (the CSP allows only
-// our own scripts). Everything is drawn analytically: the planets are lit
-// spheres whose surface turns, the black hole bends the stars around it.
+// our own scripts). Everything is drawn analytically; the black hole bends
+// the stars around it.
 // Without WebGL the page keeps its plain dark background. With reduced motion
 // the scene is drawn still and only redrawn on scroll and resize.
 (() => {
@@ -19,7 +19,6 @@ uniform float uK;       // device pixels per CSS pixel
 uniform float uTime;
 uniform float uScroll;
 uniform vec3 uBH;       // black hole: centre (CSS px) and shadow radius
-uniform vec4 uP[4];     // planets: centre (CSS px), radius, kind
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -107,95 +106,10 @@ vec3 blackHole(vec2 p, vec3 col) {
     return c;
 }
 
-// A surface for each kind of planet, from latitude and the turning longitude.
-vec3 surface(float kind, float lon, float lat) {
-    if (kind < 0.5) {         // violet gas giant with bands and a storm
-        float w = fbm(vec2(lon * 1.6, lat * 5.0));
-        float bands = sin(lat * 14.0 + w * 4.0);
-        vec3 c = mix(vec3(0.30, 0.18, 0.62), vec3(0.78, 0.68, 1.0), 0.5 + 0.5 * bands);
-        float storm = smoothstep(0.32, 0.0, length(vec2((lon - 1.0) * 0.55, lat + 0.32) * vec2(1.0, 2.2)));
-        return mix(c, vec3(0.95, 0.62, 0.78), storm * 0.8);
-    } else if (kind < 1.5) {  // teal ice world with cracks
-        float f = fbm(vec2(lon * 2.5, lat * 4.0));
-        float crack = smoothstep(0.03, 0.0, abs(fbm(vec2(lon * 4.0, lat * 7.0) + 3.0) - 0.5));
-        vec3 c = mix(vec3(0.10, 0.36, 0.42), vec3(0.62, 0.92, 0.95), f);
-        c = mix(c, vec3(0.95, 1.0, 1.0), smoothstep(0.55, 0.9, abs(lat) / 1.5708));
-        return c + vec3(0.2, 0.5, 0.55) * crack * 0.6;
-    } else if (kind < 2.5) {  // gold desert with craters
-        float f = fbm(vec2(lon * 3.0, lat * 3.0));
-        float cr = fbm(vec2(lon * 9.0, lat * 9.0) + 11.0);
-        vec3 c = mix(vec3(0.42, 0.25, 0.10), vec3(0.98, 0.78, 0.44), f);
-        return c * (0.8 + 0.4 * smoothstep(0.45, 0.62, cr));
-    }
-    // pink world with soft clouds (wears the ring)
-    float f = fbm(vec2(lon * 2.0, lat * 6.0));
-    float cl = smoothstep(0.5, 0.75, fbm(vec2(lon * 3.0 + uTime * 0.02, lat * 5.0) + 5.0));
-    vec3 c = mix(vec3(0.50, 0.20, 0.36), vec3(0.95, 0.64, 0.76), f);
-    return mix(c, vec3(1.0, 0.92, 0.96), cl * 0.7);
-}
-
-vec3 atmosphere(float kind) {
-    if (kind < 0.5) return vec3(0.60, 0.48, 1.0);
-    if (kind < 1.5) return vec3(0.38, 0.86, 0.90);
-    if (kind < 2.5) return vec3(1.0, 0.76, 0.42);
-    return vec3(0.96, 0.62, 0.78);
-}
-
-vec4 ring(vec2 d) {           // d in planet radii
-    float c = cos(0.38), s = sin(0.38);
-    vec2 q = vec2(c * d.x - s * d.y, s * d.x + c * d.y);
-    q.y /= 0.28;
-    float r = length(q);
-    float m = smoothstep(1.35, 1.45, r) * smoothstep(2.35, 2.2, r);
-    float bands = 0.55 + 0.45 * sin(r * 38.0) * sin(r * 11.0 + 1.0);
-    return vec4(vec3(0.98, 0.84, 0.90) * bands * m * 0.75, m * 0.85);
-}
-
-vec3 planet(vec2 p, vec4 P, vec3 col) {
-    vec2 d = (p - P.xy) / P.z;
-    float rr = dot(d, d);
-    float kind = P.w;
-    bool ringed = kind > 2.5;
-    float reach = ringed ? 2.6 : 1.6;
-    if (rr > reach * reach) return col;
-    vec3 atm = atmosphere(kind);
-    // halo
-    float rad = sqrt(rr);
-    col += atm * exp(-max(rad - 1.0, 0.0) * 9.0) * 0.22 * step(1.0, rad);
-    vec4 rg = ringed ? ring(d) : vec4(0.0);
-    // the ring's far half sits behind the planet
-    float far = step(sin(0.38) * d.x + cos(0.38) * d.y, 0.0);
-    if (ringed) col = mix(col, rg.rgb, rg.a * far);
-    if (rr < 1.0) {
-        float z = sqrt(1.0 - rr);
-        vec3 n = vec3(d.x, -d.y, z);
-        // axial tilt, then the turn
-        float t = 0.35 + kind * 0.12;
-        n.xy = mat2(cos(t), -sin(t), sin(t), cos(t)) * n.xy;
-        float speed = 0.05 + 0.03 * kind;
-        float lon = atan(n.x, n.z) + uTime * speed;
-        float lat = asin(clamp(n.y, -1.0, 1.0));
-        vec3 tex = surface(kind, lon, lat);
-        // lit from the middle of the page, where the black hole's disk shines
-        float side = P.x < uRes.x / uK * 0.5 ? 1.0 : -1.0;
-        vec3 L = normalize(vec3(0.8 * side, 0.4, 0.5));
-        L.xy = mat2(cos(t), -sin(t), sin(t), cos(t)) * L.xy;
-        float diff = clamp(dot(n, L), 0.0, 1.0);
-        float term = smoothstep(-0.05, 0.35, dot(n, L));
-        vec3 lit = tex * (0.04 + 1.05 * diff) * (0.25 + 0.75 * term);
-        lit += atm * pow(1.0 - z, 3.0) * 0.55 * (0.3 + 0.7 * term);
-        float edge = smoothstep(1.0, 1.0 - 2.0 / P.z, rad);
-        col = mix(col, lit, edge);
-    }
-    if (ringed) col = mix(col, rg.rgb, rg.a * (1.0 - far));
-    return col;
-}
-
 void main() {
     vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uK;
     vec3 col = sky(p);
     col = blackHole(p, col);
-    for (int i = 0; i < 4; i++) col = planet(p, uP[i], col);
     // keep the text readable: darken a little towards the centre column
     float cx = abs(p.x / (uRes.x / uK) - 0.5);
     col *= 0.62 + 0.38 * smoothstep(0.12, 0.42, cx);
@@ -225,22 +139,13 @@ void main() {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = (n) => gl.getUniformLocation(prog, n);
-    const uRes = u('uRes'), uK = u('uK'), uTime = u('uTime'), uScroll = u('uScroll'), uBH = u('uBH'), uP = u('uP');
+    const uRes = u('uRes'), uK = u('uK'), uTime = u('uTime'), uScroll = u('uScroll'), uBH = u('uBH');
 
-    // Where things sit: the black hole rising behind the laptop's lid, the planets in the
-    // margins next to sections, each moving a little slower than the page (depth).
+    // The black hole rises behind the laptop's lid.
     const shot = document.querySelector('.voidline-hero-shot');
-    const anchors = [
-        { el: '#styles', x: -0.03, dy: 0.15, r: 150, kind: 2, depth: 0.25 },
-        { el: '#starlight', x: 1.04, dy: 0.25, r: 250, kind: 0, depth: 0.35 },
-        { el: '#design', x: -0.02, dy: 0.1, r: 120, kind: 1, depth: 0.2 },
-        { el: '#install', x: 1.02, dy: 0.2, r: 170, kind: 3, depth: 0.3 },
-    ].map((a) => ({ ...a, node: document.querySelector(a.el) }));
-
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let k = 1, w = 0, h = 0, running = false, frame = 0;
     const start = performance.now();
-    const planets = new Float32Array(16);
 
     const resize = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -260,15 +165,6 @@ void main() {
         } else {
             gl.uniform3f(uBH, w * 0.8, -400, 0);
         }
-        anchors.forEach((a, i) => {
-            const r = a.node ? a.node.getBoundingClientRect() : { top: -9999, height: 0 };
-            const top = r.top + r.height * a.dy;
-            planets[i * 4] = w * a.x;
-            planets[i * 4 + 1] = top + (h * 0.5 - top) * a.depth;
-            planets[i * 4 + 2] = a.r * (narrow ? 0.6 : 1);
-            planets[i * 4 + 3] = a.kind;
-        });
-        gl.uniform4fv(uP, planets);
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform1f(uK, k);
         gl.uniform1f(uTime, reduce.matches ? 40 : (now - start) / 1000);

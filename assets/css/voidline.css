@@ -224,3 +224,47 @@
 
 /* New in 0.4.2: the game screen and the wallpaper picker, one figure under the other. */
 .voidline-new { display: grid; gap: 24px; }
+
+/* ─── Starlight look: glass over space, gold stars for the labels ───────── */
+.voidline-page .voidline-settings-shot,
+.voidline-page .voidline-style-card,
+.voidline-page .voidline-feature-group,
+.voidline-page .voidline-purpose-card,
+.voidline-page .voidline-facts > div,
+.voidline-page .voidline-release-note,
+.voidline-page .voidline-requirements,
+.voidline-page .install-step {
+    background: color-mix(in srgb, var(--md-sys-color-surface-container) 68%, transparent);
+    border: 1px solid color-mix(in srgb, var(--vl-lilac) 14%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+}
+.voidline-page .section-label > span { color: var(--vl-void); background: var(--vl-gold); clip-path: var(--shape-sunny); border-radius: 0; }
+.voidline-page h2 em { color: var(--vl-lilac); text-shadow: 0 0 34px color-mix(in srgb, var(--vl-violet) 55%, transparent); }
+
+/* ─── Make it yours: the desk render, four layouts, the bar widgets ─────── */
+.voidline-desk { margin: 0 auto 32px; max-width: 1200px; }
+.voidline-desk img { display: block; width: 100%; height: auto; filter: drop-shadow(0 40px 70px rgb(0 0 0 / .55)); }
+.voidline-layouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.voidline-layouts .voidline-style-card:nth-child(1) { --style-c: var(--vl-violet); --style-shape: var(--shape-cookie9); }
+.voidline-layouts .voidline-style-card:nth-child(2) { --style-c: var(--vl-teal); --style-shape: var(--shape-cookie4); }
+.voidline-layouts .voidline-style-card:nth-child(3) { --style-c: var(--vl-lilac); --style-shape: var(--shape-clover); }
+.voidline-layouts .voidline-style-card:nth-child(4) { --style-c: var(--vl-pink); --style-shape: var(--shape-sunny); }
+.voidline-bar-widgets { margin-top: 56px; }
+.voidline-bar-intro { max-width: 640px; margin-bottom: 20px; }
+.voidline-bar-intro h3 { margin: 0 0 6px; font-size: 1.6rem; }
+.voidline-bar-intro p { margin: 0; color: var(--muted); }
+.voidline-panels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.voidline-panels figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--shape-xl);
+    background: color-mix(in srgb, var(--md-sys-color-surface-container) 68%, transparent);
+    border: 1px solid color-mix(in srgb, var(--vl-lilac) 14%, transparent);
+}
+.voidline-panels img { display: block; width: 100%; aspect-ratio: 640 / 300; object-fit: cover; object-position: top center; }
+.voidline-panels figcaption { padding: 10px 16px 14px; font-weight: 600; }
+@media (max-width: 920px) {
+    .voidline-layouts { grid-template-columns: 1fr; }
+    .voidline-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
