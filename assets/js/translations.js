@@ -203,6 +203,8 @@
         'Open source / Hyprland & Niri': 'Open Source / Hyprland & Niri',
         'Your window manager keeps the windows in order. Voidline turns it into a complete desktop: bar, launcher, panels, settings and all the small system moments in between, in one Material 3 Expressive design.': 'Dein Window-Manager hält die Fenster in Ordnung. Voidline macht daraus einen vollständigen Desktop: Leiste, Launcher, Panels, Einstellungen und all die kleinen Systemmomente dazwischen, in einem Material-3-Expressive-Design.',
         'Release notice': 'Hinweis zur Version',
+        'Mouse model:': 'Maus-Modell:',
+        'Logitech G502 X by EREMA_GEP': 'Logitech G502 X von EREMA_GEP',
         'Make it yours': 'Mach ihn zu deinem',
         'Your desk.': 'Dein Schreibtisch.',
         'Your widgets.': 'Deine Widgets.',

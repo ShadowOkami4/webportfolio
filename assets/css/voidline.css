@@ -244,6 +244,8 @@
 
 /* ─── Make it yours: the desk render, four layouts, the bar widgets ─────── */
 .voidline-desk { margin: 0 auto 32px; max-width: 1200px; }
+.voidline-desk figcaption { margin-top: 6px; text-align: right; font-size: .78rem; color: var(--muted); }
+.voidline-desk figcaption a { color: inherit; }
 .voidline-desk img { display: block; width: 100%; height: auto; filter: drop-shadow(0 40px 70px rgb(0 0 0 / .55)); }
 .voidline-layouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .voidline-layouts .voidline-style-card:nth-child(1) { --style-c: var(--vl-violet); --style-shape: var(--shape-cookie9); }
