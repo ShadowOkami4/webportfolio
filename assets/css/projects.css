@@ -238,7 +238,7 @@
 .voidline-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .voidline-style-card { margin: 0; overflow: hidden; border-radius: var(--shape-xl-inc); background: var(--md-sys-color-surface-container); transition: border-radius var(--spring-default-duration) var(--spring-default); }
 .voidline-style-card:hover { border-radius: var(--shape-xl); }
-.voidline-style-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.voidline-style-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .voidline-style-card figcaption { padding: 22px 24px 26px; }
 .voidline-style-card figcaption span { color: var(--md-sys-color-primary); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
 .voidline-style-card figcaption strong { display: block; margin-top: 10px; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
