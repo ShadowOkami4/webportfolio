@@ -291,7 +291,6 @@
 /* Closing banner: the violet-to-pink glow with a sunny in the corner. */
 .bigify-page .bf-cta { background: radial-gradient(70% 120% at 100% 100%, rgb(255 138 208 / .32), transparent 60%), radial-gradient(60% 90% at 0% 0%, rgb(171 115 255 / .34), transparent 60%), #17131f; }
 .bigify-page .bf-cta::after { background: rgb(214 186 255 / .12); clip-path: var(--shape-sunny); }
-.bf-cta .bf-actions { justify-content: center; }
 
 /* ─── Mini player ────────────────────────────────────────────────────────── */
 

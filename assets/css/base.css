@@ -340,7 +340,7 @@ h1, h2, h3 { text-wrap: balance; }
 .brand-copy { display: grid; line-height: 1; }
 /* The stream kit's lockup: wide-spaced name, very wide small caps underneath. */
 .brand-copy strong { font-size: .95rem; font-stretch: 120%; font-weight: 800; letter-spacing: .16em; }
-.brand-copy small { margin-top: 6px; color: var(--muted); font-size: .66rem; font-stretch: 151%; font-weight: 520; letter-spacing: .14em; }
+.brand-copy small { margin-top: 5px; color: var(--muted); font-size: .75rem; font-stretch: 151%; font-weight: 520; letter-spacing: .14em; }
 
 .site-nav { display: flex; margin-left: auto; padding-right: 10px; align-items: center; gap: 2px; order: 1; border-right: 1px solid rgb(255 255 255 / .08); }
 .site-nav a,
@@ -638,7 +638,8 @@ h1, h2, h3 { text-wrap: balance; }
 .footer-copyright strong { color: var(--ink); font-size: .9rem; font-stretch: 90%; font-weight: 800; letter-spacing: .12em; }
 .footer-copyright small { color: var(--muted); font-size: .8rem; line-height: 1.6; }
 .footer-legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.footer-legal { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color var(--effects-duration) var(--effects); }
+/* Taller than the text, so the links are easy to tap. */
+.footer-legal { display: inline-flex; min-height: 32px; align-items: center; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color var(--effects-duration) var(--effects); }
 .footer-legal:hover { color: var(--ink); }
 .footer-motto { margin-left: auto; color: var(--md-sys-color-primary); font-family: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, monospace; font-size: .78rem; letter-spacing: .02em; }
 .footer-top-link {
@@ -697,11 +698,19 @@ h1, h2, h3 { text-wrap: balance; }
     .footer-hello { grid-column: 1 / -1; }
 }
 
+/* Small windows just above the menu-button layout: drop the link numbers and tighten the links,
+   so pages with many sections (LunaEcho has six) still fit "Source" and the language switch. */
+@media (min-width: 921px) and (max-width: 1200px) {
+    .nav-num { display: none; }
+    .site-nav a { padding-inline: 11px; }
+}
+
 @media (max-width: 920px) {
     :root { --page: min(100% - 30px, 760px); }
     body { font-size: 17px; }
     .site-header { top: 10px; width: min(var(--page), calc(100% - 18px)); margin-top: 10px; }
     .menu-toggle { display: inline-flex; }
+    .footer-legal { min-height: 44px; }
     .language-switch { margin-left: auto; }
     .site-nav {
         position: absolute;

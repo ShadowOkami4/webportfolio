@@ -409,7 +409,7 @@ body.mirrorgate-page::before {
 .realm-license-chip > span { display: grid; color: var(--gold); }
 .realm-license-chip svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, var(--gold) 8%, transparent); }
-.realm-license-link { color: var(--gold); font-family: var(--caps); font-size: .8rem; font-weight: 700; letter-spacing: .04em; border-bottom: 1px solid var(--gold-soft); }
+.realm-license-link { display: inline-flex; min-height: 32px; align-items: center; color: var(--gold); font-family: var(--caps); font-size: .8rem; font-weight: 700; letter-spacing: .04em; border-bottom: 1px solid var(--gold-soft); }
 .realm-license-link:hover { border-bottom-color: var(--gold); }
 
 /* Terms page: the attribution statement as a quotable block. */
@@ -777,6 +777,10 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     --silver: #c9d3e0;
     --silver-lo: #9aa6b4;
     --amethyst: #b39af0;
+    /* Tint of the soft light streak across the night sky (body::before further down).
+       Both must exist: one unknown variable makes the browser drop the whole sky. */
+    --mp-accent: var(--silver);
+    --mp-accent-2: var(--amethyst);
     --on-accent: #10141c;
     --glass: rgb(20 24 32 / .62);
     --glass-edge: rgb(200 215 235 / .12);
@@ -1310,7 +1314,7 @@ html.is-through .mirror-whisper::before {
     background: linear-gradient(135deg, color-mix(in srgb, var(--rank) 22%, #121722), color-mix(in srgb, var(--rank) 6%, #0d1118) 70%);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rank) 30%, transparent), inset 0 1px 0 rgb(255 255 255 / .06);
 }
-.quest-rank { display: inline-flex; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; color: var(--rank); background: color-mix(in srgb, var(--rank) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rank) 40%, transparent); font-family: var(--font); font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.quest-rank { display: inline-flex; gap: 6px; padding: 3px 10px 3px 8px; border-radius: 999px; color: var(--rank); background: color-mix(in srgb, var(--rank) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rank) 40%, transparent); font-family: var(--font); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .quest-rank::before { content: var(--pips); letter-spacing: .05em; }
 .quest-head h3,
 .quest-head h4 { margin: 10px 0 2px; font-family: var(--caps); font-size: 1.6rem; font-weight: 600; line-height: 1.1; color: var(--silver-hi); background: linear-gradient(180deg, var(--silver-hi), var(--silver-lo)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
@@ -1465,6 +1469,11 @@ html.is-through .mirror-whisper::before {
 /* tools: four in use stand two by two, TaleSpire waits alone */
 .tool-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tool-group-planned { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Phones: one card per row, otherwise the status labels are cut off. */
+@media (max-width: 680px) {
+    .tool-group,
+    .tool-group-planned { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-width: 1120px) {
     .quest-active-wrap { grid-template-columns: 1fr; }

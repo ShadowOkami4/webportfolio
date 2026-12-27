@@ -24,9 +24,9 @@
     <link rel="preload" href="../assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../assets/css/tokens.css?v=5">
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
-    <link rel="stylesheet" href="../assets/css/base.css?v=9">
+    <link rel="stylesheet" href="../assets/css/base.css?v=10">
     <link rel="stylesheet" href="../assets/css/projects.css?v=8">
-    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=13">
+    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=14">
     <link rel="stylesheet" href="../assets/css/motion.css?v=9">
     <script src="../assets/js/head.js?v=2"></script>
 </head>
@@ -180,10 +180,11 @@
 
             <div class="le-compare le-glass reveal" aria-labelledby="comparison-title">
                 <div class="le-compare-head"><p class="detail-badge">At a glance</p><h3 id="comparison-title">What actually changes?</h3></div>
-                <div class="le-table-wrap"><table>
-                    <thead><tr><th scope="col">Decision</th><th scope="col" class="le-col le-col-self">Self-Hosted</th><th scope="col" class="le-col le-col-cloud is-featured">Cloud</th><th scope="col" class="le-col le-col-custom">Custom</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Price</th><td>Free</td><td class="is-featured">Free</td><td>Per bot plus members, <a href="#pricing">see pricing</a></td></tr><tr><th scope="row">Hosted by</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Bot application</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Bot token</th><td>Yours</td><td class="is-featured">LunaEcho's</td><td>Yours</td></tr><tr><th scope="row">Feature restrictions</th><td>None*</td><td class="is-featured">10 of 14 modules, storage limits</td><td>No normal Cloud restrictions*</td></tr><tr><th scope="row">Updates &amp; maintenance</th><td>You</td><td class="is-featured">LunaEcho</td><td>LunaEcho</td></tr><tr><th scope="row">Branding</th><td>Yours</td><td class="is-featured">LunaEcho</td><td>Yours</td></tr>
+                <!-- The roles keep this a table for screen readers: on phones lunaecho.css turns the rows into grids. -->
+                <div class="le-table-wrap"><table role="table">
+                    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Decision</th><th role="columnheader" scope="col" class="le-col le-col-self">Self-Hosted</th><th role="columnheader" scope="col" class="le-col le-col-cloud is-featured">Cloud</th><th role="columnheader" scope="col" class="le-col le-col-custom">Custom</th></tr></thead>
+                    <tbody role="rowgroup">
+                        <tr role="row"><th role="rowheader" scope="row">Price</th><td role="cell">Free</td><td role="cell" class="is-featured">Free</td><td role="cell">Per bot plus members, <a href="#pricing">see pricing</a></td></tr><tr role="row"><th role="rowheader" scope="row">Hosted by</th><td role="cell">You</td><td role="cell" class="is-featured">LunaEcho</td><td role="cell">LunaEcho</td></tr><tr role="row"><th role="rowheader" scope="row">Bot application</th><td role="cell">Yours</td><td role="cell" class="is-featured">LunaEcho's</td><td role="cell">Yours</td></tr><tr role="row"><th role="rowheader" scope="row">Bot token</th><td role="cell">Yours</td><td role="cell" class="is-featured">LunaEcho's</td><td role="cell">Yours</td></tr><tr role="row"><th role="rowheader" scope="row">Feature restrictions</th><td role="cell">None*</td><td role="cell" class="is-featured">10 of 14 modules, storage limits</td><td role="cell">No normal Cloud restrictions*</td></tr><tr role="row"><th role="rowheader" scope="row">Updates &amp; maintenance</th><td role="cell">You</td><td role="cell" class="is-featured">LunaEcho</td><td role="cell">LunaEcho</td></tr><tr role="row"><th role="rowheader" scope="row">Branding</th><td role="cell">Yours</td><td role="cell" class="is-featured">LunaEcho</td><td role="cell">Yours</td></tr>
                     </tbody>
                 </table></div>
                 <p class="le-footnote">* Subject to technical, Discord API, third-party API, and fair-use constraints rather than artificial feature locks.</p>
