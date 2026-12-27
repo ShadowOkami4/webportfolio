@@ -519,83 +519,51 @@
    The Mirrored Realms silver), so the cards match their project pages. */
 
 /* Media art per project (kept from the previous design). */
-/* Voidline: the laptop on a void desktop, an eclipse ring rising behind the lid,
-   Material shapes drifting in the wallpaper colours and the outlined wordmark below. */
+/* Voidline: the Starlight scene from its project page. A star rises over the lit edge of a planet
+   and the desk (monitor, PC, keyboard) stands in front. Sizes are in cqw = 1% of the picture's
+   width, so planet, star and desk keep their places on every screen. */
 .project-voidline { --project-accent: #c3b1ff; --project-on-accent: #1d1040; }
 .voidline-media {
     background:
-        radial-gradient(circle at 70% 46%, rgb(142 107 255 / .28), transparent 42%),
-        radial-gradient(circle at 12% 100%, rgb(94 211 220 / .1), transparent 40%),
-        radial-gradient(circle, rgb(195 177 255 / .09) 1px, transparent 1.4px) 0 0 / 26px 26px,
-        linear-gradient(150deg, #120d1f, #08070c 70%);
+        radial-gradient(1.5px 1.5px at 9% 34%, #fff, transparent), radial-gradient(1px 1px at 22% 14%, rgb(255 255 255 / .8), transparent),
+        radial-gradient(1px 1px at 37% 7%, rgb(195 177 255 / .9), transparent), radial-gradient(1.5px 1.5px at 60% 11%, #fff, transparent),
+        radial-gradient(1px 1px at 71% 5%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 93% 31%, rgb(255 255 255 / .8), transparent),
+        radial-gradient(1px 1px at 5% 52%, rgb(255 255 255 / .6), transparent), radial-gradient(1.5px 1.5px at 96% 47%, rgb(195 177 255 / .8), transparent),
+        linear-gradient(180deg, #0b0817, #1d1440 72%);
 }
-.voidline-media::after { background: linear-gradient(90deg, rgb(8 7 12 / .75), transparent 46%), linear-gradient(180deg, transparent 62%, rgb(8 7 12 / .6)); }
-.void-card-art { position: absolute; inset: 0; overflow: hidden; }
+.voidline-media::after { display: none; }
+/* --horizon: how far down the planet's edge is. --star-x: the star's distance from the middle,
+   --star-drop: how far the edge has curved down there (110 - sqrt(110² - 37²)). */
+.void-card-art { --horizon: 58%; --star-x: -37cqw; --star-drop: 6.4cqw; position: absolute; inset: 0; overflow: hidden; container-type: size; }
 .void-card-art > * { position: absolute; }
-.void-card-field { inset: 0; }
-.void-card-field i { position: absolute; width: var(--s); aspect-ratio: 1; background: var(--c); clip-path: var(--shape); opacity: .8; animation: void-drift 10s ease-in-out infinite alternate; }
-.void-card-field i:nth-child(1) { --s: 34px; --c: #c3b1ff; --shape: var(--shape-cookie9); top: 12%; left: 46%; }
-.void-card-field i:nth-child(2) { --s: 22px; --c: #e8a0bf; --shape: var(--shape-clover); top: 78%; left: 40%; animation-delay: -3s; }
-.void-card-field i:nth-child(3) { --s: 26px; --c: #5ed3dc; --shape: var(--shape-sunny); top: 10%; left: 92%; animation-delay: -6s; }
-.void-card-field i:nth-child(4) { --s: 18px; --c: #f2c46d; --shape: var(--shape-cookie4); top: 84%; left: 94%; animation-delay: -2s; }
-.void-card-field i:nth-child(5) { --s: 14px; --c: #8e6bff; --shape: var(--shape-gem); top: 30%; left: 6%; animation-delay: -8s; }
-.void-card-field i:nth-child(6) { --s: 20px; --c: #c3b1ff; --shape: var(--shape-burst); top: 58%; left: 30%; opacity: .45; animation-delay: -5s; }
-.void-card-field i:nth-child(7) { --s: 12px; --c: #e8a0bf; --shape: var(--shape-cookie12); top: 22%; left: 70%; opacity: .6; animation-delay: -1s; }
-@keyframes void-drift { to { translate: 0 -14px; rotate: 40deg; } }
-.void-card-ghost {
-    bottom: -.2em;
-    left: 18px;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgb(195 177 255 / .22);
-    font-size: clamp(5rem, 11vw, 9.5rem);
-    font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: .02em;
-    line-height: 1;
-    white-space: nowrap;
-}
-.void-card-shot {
-    top: 60%;
-    left: 63%;
-    width: 46%;
-    translate: -50% -50%;
-    rotate: -4deg;
-    transition: translate var(--spring-slow-duration) var(--spring-slow), rotate var(--spring-slow-duration) var(--spring-slow);
-}
-.void-card-shot img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .6)); }
-.project:hover .void-card-shot { translate: -50% -53%; rotate: -2deg; }
-/* the eclipse: a teal cookie edge around the void, behind the lid */
-.void-card-eclipse {
-    position: absolute;
-    top: -22%;
-    left: 74%;
-    width: 58%;
-    aspect-ratio: 1;
+.void-card-planet {
+    top: var(--horizon);
+    left: 50%;
+    width: 220cqw;
+    height: 220cqw;
+    border-radius: 50%;
     translate: -50% 0;
-    rotate: 12deg;
-    background: radial-gradient(closest-side, #08070c 0 91%, #5ed3dc 92.5% 96.5%, transparent 98%);
-    clip-path: var(--shape-cookie12);
-    filter: drop-shadow(0 0 18px rgb(94 211 220 / .45));
-    animation: void-spin 90s linear infinite;
-    transition: scale var(--spring-slow-duration) var(--spring-slow);
+    background: #07050d;
+    box-shadow:
+        inset 0 2px 1px #f3e9ff,
+        inset 0 6px 18px rgb(195 177 255 / .75),
+        inset 0 24px 80px rgb(142 107 255 / .42),
+        0 -8px 60px rgb(142 107 255 / .55);
 }
-.project:hover .void-card-eclipse { scale: 1.08; }
-@keyframes void-spin { to { rotate: calc(12deg + 1turn); } }
-.void-card-lockup { z-index: 2; top: 26px; left: 26px; display: flex; align-items: center; gap: 14px; }
-.void-card-lockup img { width: 58px; height: 58px; filter: drop-shadow(0 6px 16px rgb(142 107 255 / .45)); transition: rotate var(--spring-default-duration) var(--spring-default); }
-.project:hover .void-card-lockup img { rotate: -12deg; }
-.void-card-lockup > span { display: grid; }
-.void-card-lockup small { color: #b6a9d6; font-size: .72rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
-.void-card-lockup strong { color: #f3eeff; font-size: clamp(1.8rem, 3vw, 2.6rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; }
-/* the three layouts, as small chips */
-.void-card-styles { z-index: 2; bottom: 22px; left: 22px; display: flex; gap: 6px; }
-.void-card-styles span { padding: 7px 13px; border-radius: var(--shape-full); color: #e6ddff; background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(195 177 255 / .16); backdrop-filter: blur(10px); font-size: .74rem; font-weight: 600; }
-.void-card-styles span:first-child { color: #1d1040; background: #c3b1ff; box-shadow: none; }
-.project-voidline .project-open { color: #fff; background: linear-gradient(135deg, #a58bff, #7a55f0); box-shadow: 0 8px 24px -8px rgb(142 107 255 / .7); }
-.project-voidline .project-number { background: linear-gradient(150deg, #e0d6ff, #c3b1ff 45%, #8e6bff); }
-@media (prefers-reduced-motion: reduce) { .void-card-field i, .void-card-eclipse { animation: none; } }
-/* between 921 and 1120 px the media is narrow and tall: a bigger laptop fills it */
-@media (min-width: 921px) and (max-width: 1120px) { .void-card-shot { top: 58%; left: 58%; width: 66%; } }
+/* The star: a zero-size point on the edge with a glow (::before) and a light cross (::after). */
+.void-card-star { top: calc(var(--horizon) + var(--star-drop)); left: calc(50% + var(--star-x)); width: 0; height: 0; transition: scale var(--spring-slow-duration) var(--spring-slow); }
+.void-card-star::before,
+.void-card-star::after { position: absolute; content: ""; translate: -50% -50%; animation: void-shimmer 7s ease-in-out infinite; }
+.void-card-star::before { width: 28cqw; height: 28cqw; background: radial-gradient(closest-side, #fff 0 3%, rgb(255 232 188 / .8) 9%, rgb(195 177 255 / .3) 34%, transparent); }
+.void-card-star::after { width: 25cqw; height: 25cqw; background: #fffaf0; clip-path: polygon(50% 0, 50.8% 49.2%, 100% 50%, 50.8% 50.8%, 50% 100%, 49.2% 50.8%, 0 50%, 49.2% 49.2%); animation-delay: -2.5s; }
+.project:hover .void-card-star { scale: 1.25; }
+@keyframes void-shimmer { 50% { opacity: .7; scale: .84; } }
+.void-card-desk { bottom: 5%; left: 53%; width: min(68cqw, 118cqh); height: auto; translate: -50% 0; transition: translate var(--spring-slow-duration) var(--spring-slow); }
+.project:hover .void-card-desk { translate: -50% -8px; }
+.void-card-logo { top: 20px; left: 22px; width: 52px; height: 52px; transition: rotate var(--spring-default-duration) var(--spring-default); }
+.project:hover .void-card-logo { rotate: -12deg; }
+.project-voidline .project-open { color: #1d1040; background: #c3b1ff; }
+@media (prefers-reduced-motion: reduce) { .void-card-star::before, .void-card-star::after { animation: none; } }
 /* LunaEcho: the project card (chat preview + logo). It has its own title, so no shade,
    and the logo side stays in view when the card crops it. */
 .luna-media { background: #0a081d; }
@@ -801,67 +769,71 @@
 .contact-compose:hover .contact-compose-send svg { translate: 3px -3px; }
 
 /* ─── Time in Germany ───
-   A 24-hour dial: midnight at the top, noon at the bottom. The arc shows the hours in which
-   Okami usually answers (--reply-from → --reply-until), the dot is the current time
-   (--clock-hour). script.js sets the three numbers, .is-available and the texts.
-   The arc and dot are grey when he is probably offline and green while he usually answers. */
+   A 24-hour dial: midnight at the top, noon at the bottom, one mark per hour (made by script.js).
+   Coloured marks are the hours in which Okami usually answers, the long light one is now. They are
+   lilac while he is probably offline and green while he usually answers (.is-available).
+   The sizes inside the dial are in cqw = 1% of the dial's width, so it scales as one piece. */
 .contact-clock {
-    --dial-on: var(--md-sys-color-outline);
+    --dial-on: var(--md-sys-color-primary);
+    --dial-core: var(--md-sys-color-secondary-container);
     display: flex;
     min-width: 0;
     padding: clamp(24px, 3vw, 34px);
     flex-direction: column;
     align-items: center;
-    gap: 22px;
+    justify-content: space-between;
+    gap: 20px;
     border-radius: var(--shape-xxl);
     background: var(--md-sys-color-surface-container);
     text-align: center;
 }
-.contact-clock.is-available { --dial-on: var(--accent-live); }
-.contact-dial { position: relative; display: grid; width: min(100%, 230px); aspect-ratio: 1; place-items: center; }
-/* Ring: a conic gradient cut to a ring with a radial mask. 1 hour = 15deg. */
-.contact-dial-ring {
+.contact-clock.is-available { --dial-on: var(--accent-live); --dial-core: color-mix(in srgb, var(--accent-live) 24%, var(--md-sys-color-surface-container)); }
+.contact-clock-label { margin: 0; color: var(--ink-soft); font-size: 1rem; font-weight: 650; }
+.contact-dial { position: relative; display: grid; width: min(100%, 270px); aspect-ratio: 1; place-items: center; container-type: inline-size; }
+/* The shape behind the time: one full turn per hour, a small springy step every minute. */
+.contact-dial::before {
     position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(
-        from calc(var(--reply-from, 10) * 15deg),
-        var(--dial-on) 0deg calc((var(--reply-until, 22) - var(--reply-from, 10)) * 15deg),
-        var(--md-sys-color-surface-container-highest) 0deg
-    );
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
-    mask: radial-gradient(farthest-side, transparent calc(100% - 12px), #000 calc(100% - 11px));
-    transition: background var(--effects-duration) var(--effects);
-}
-/* The hand is a full-size layer turned to the current hour; its dot sits on the ring at the top. */
-.contact-dial-hand { position: absolute; inset: 0; rotate: calc(var(--clock-hour, 0) * 15deg); transition: rotate var(--spring-slow-duration) var(--spring-slow); }
-.contact-dial-hand::before {
-    position: absolute;
-    top: -5px;
-    left: 50%;
-    width: 22px;
-    height: 22px;
-    margin-left: -11px;
+    inset: 15%;
     content: "";
-    background: var(--ink);
-    clip-path: var(--shape-cookie6);
-    box-shadow: 0 0 0 4px var(--md-sys-color-surface-container);
+    background: var(--dial-core);
+    clip-path: var(--shape-cookie12);
+    rotate: calc(var(--clock-minute, 0) * 6deg);
+    transition: rotate var(--spring-slow-duration) var(--spring-slow), background var(--effects-duration) var(--effects);
 }
-.contact-clock.is-available .contact-dial-hand::before { background: var(--accent-live); }
-/* Hour marks inside the ring. */
-.contact-dial-tick { position: absolute; color: var(--muted); font-family: var(--mono); font-size: .7rem; }
-.tick-0 { top: 18px; }
-.tick-6 { right: 20px; }
-.tick-12 { bottom: 18px; }
-.tick-18 { left: 20px; }
-.contact-clock-time { display: grid; justify-items: center; }
-.contact-clock-label { color: var(--md-sys-color-primary); font-size: .7rem; font-stretch: 151%; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-.contact-clock-time strong { margin-top: 4px; font-size: clamp(3rem, 4.6vw, 3.9rem); font-stretch: 30%; font-weight: 820; font-variant-numeric: tabular-nums lining-nums; line-height: 1; }
-.contact-clock-status { display: grid; gap: 4px; }
-.contact-clock-status strong { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
-.contact-clock-status span { color: var(--muted); font-size: .88rem; line-height: 1.5; }
-.contact-clock-legend { display: inline-flex; margin-top: auto; align-items: center; gap: 8px; color: var(--muted); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
-.contact-clock-legend i { width: 18px; height: 6px; border-radius: 3px; background: var(--dial-on); }
+.contact-clock-time { position: relative; color: var(--ink); font-size: 23cqw; font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-variant-numeric: tabular-nums lining-nums; line-height: 1; }
+/* One hour mark: a pill on the ring, turned to its hour (--h, 15deg each). */
+.contact-dial-hour {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 3.6cqw;
+    height: 7.4cqw;
+    place-items: center;
+    border-radius: var(--shape-full);
+    background: var(--md-sys-color-surface-container-highest);
+    transform: translate(-50%, -50%) rotate(calc(var(--h) * 15deg)) translateY(-44.5cqw);
+    transition: background var(--effects-duration) var(--effects), height var(--spring-default-duration) var(--spring-default), width var(--spring-default-duration) var(--spring-default);
+}
+.contact-dial-hour.is-reply { background: var(--dial-on); }
+.contact-dial-hour.is-now { z-index: 1; width: 5.4cqw; height: 11cqw; background: var(--ink); }
+/* 0, 6, 12 and 18 show their number instead of a pill (turned back so it stands upright). */
+.contact-dial-hour.is-number { width: 11cqw; height: 11cqw; color: var(--ink-soft); background: none; }
+.contact-dial-hour.is-number b { font-size: max(12px, 5.2cqw); font-style: normal; font-weight: 700; line-height: 1; rotate: calc(var(--h) * -15deg); }
+.contact-dial-hour.is-number.is-reply { color: var(--dial-on); }
+.contact-dial-hour.is-number.is-now { color: var(--md-sys-color-surface); background: var(--ink); }
+/* When the card scrolls into view the hours light up one after the other, once around. */
+.js .contact-clock.is-visible .contact-dial-hour { animation: dial-hour-in .45s var(--spring-default) calc(var(--h) * 28ms + .15s) backwards; }
+@keyframes dial-hour-in { from { opacity: 0; scale: .3; } }
+.contact-clock-status { display: grid; gap: 6px; }
+.contact-clock-status strong { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
+.contact-clock-status span { color: var(--ink-soft); font-size: .92rem; line-height: 1.5; text-wrap: balance; }
+/* The little pill before the sentence explains the coloured marks on the dial. */
+.contact-clock-status span::before { display: inline-block; width: 7px; height: 14px; margin-right: 9px; border-radius: 4px; content: ""; vertical-align: -2px; background: var(--dial-on); }
+@media (prefers-reduced-motion: reduce) {
+    .js .contact-clock.is-visible .contact-dial-hour { animation: none; }
+    .contact-dial::before { transition: none; }
+}
 
 /* ─── Discord ───
    Okami answers faster on Discord, so it gets its own wide card under the mail window and clock:
@@ -1063,9 +1035,10 @@
     .contact-discord-chat { max-width: 560px; }
     /* Contact: mail window on top, clock under it with the dial beside the texts. */
     .contact-desk { grid-template-columns: 1fr; }
-    .contact-clock { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: 18px 32px; text-align: left; }
-    .contact-dial { grid-row: span 2; }
-    .contact-clock-legend { margin-top: 0; }
+    .contact-clock { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 6px 36px; text-align: left; }
+    .contact-dial { grid-row: 1 / span 2; grid-column: 1; }
+    .contact-clock-label { align-self: end; }
+    .contact-clock-status { align-self: start; }
 }
 
 /* Tablets: the hero stacks, mark first (smaller), copy under it. */
@@ -1118,20 +1091,22 @@
     .project-media.voidline-media { min-height: 300px; }
     .luna-media .project-status { top: auto; bottom: 10px; } /* top right would cover the cat */
     .bigify-media .project-status { top: auto; right: auto; bottom: 18px; left: 18px; } /* top right would run into the tagline */
-    .void-card-lockup { top: 16px; left: 16px; gap: 10px; }
-    .void-card-lockup img { width: 42px; height: 42px; }
-    .void-card-lockup small, .void-card-styles { display: none; }
-    .void-card-shot { top: 60%; left: 52%; width: 82%; }
+    .void-card-logo { top: 12px; left: 14px; width: 42px; height: 42px; }
+    /* Everything sits a bit higher, so the button has its own space under the desk. */
+    .void-card-art { --horizon: 47%; }
+    .void-card-desk { bottom: 17%; }
     .mirror-card-wordmark strong { font-size: clamp(1.8rem, 9.5vw, 2.6rem); }
     .contact-channels { grid-template-columns: 1fr; }
     .contact-compose { border-radius: var(--shape-xl-inc); }
+    /* The clock stacks again: title, dial, text. */
+    .contact-clock { display: flex; gap: 20px; border-radius: var(--shape-xl-inc); text-align: center; }
+    .contact-clock-label, .contact-clock-status { align-self: center; }
     .contact-compose-bar, .contact-compose-field { padding-inline: 18px; }
     .contact-compose-key { width: 52px; }
     .contact-compose-body { padding-inline: 18px; }
     .contact-compose-body strong { font-size: clamp(2.4rem, 12vw, 3.4rem); }
     .contact-compose-send { margin: 22px 18px 18px; justify-content: center; }
-    .contact-clock { display: flex; text-align: center; border-radius: var(--shape-xl-inc); }
-    .contact-dial { width: min(100%, 210px); }
+    .contact-dial { width: min(100%, 250px); }
     .contact-discord { padding: 26px 18px 22px; border-radius: var(--shape-xl-inc); }
     .contact-discord-join { width: 100%; }
     .contact-discord-chat { rotate: 0deg; }

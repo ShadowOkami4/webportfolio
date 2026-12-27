@@ -215,9 +215,22 @@
         const stateOutput = clock.querySelector('[data-clock-state]');
         const noteOutput = clock.querySelector('[data-clock-note]');
         const pad = (hour) => `${String(hour).padStart(2, '0')}:00`;
-        // The dial's arc (home.css) is drawn from these two numbers.
-        clock.style.setProperty('--reply-from', String(from));
-        clock.style.setProperty('--reply-until', String(until));
+        // The dial: one mark per hour, placed by --h (home.css). 0, 6, 12 and 18 carry their number,
+        // the hours in which Okami usually answers are coloured.
+        const hours = Array.from({ length: 24 }, (_, hour) => {
+            const mark = document.createElement('i');
+            mark.className = 'contact-dial-hour';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.setAttribute('data-no-translate', '');
+            mark.style.setProperty('--h', String(hour));
+            mark.classList.toggle('is-reply', hour >= from && hour < until);
+            if (hour % 6 === 0) {
+                mark.classList.add('is-number');
+                mark.append(Object.assign(document.createElement('b'), { textContent: String(hour) }));
+            }
+            return mark;
+        });
+        clock.querySelector('[data-clock-dial]').append(...hours);
         const berlinParts = new Intl.DateTimeFormat('en-GB', {
             timeZone: 'Europe/Berlin', hourCycle: 'h23',
             year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric'
@@ -230,8 +243,9 @@
             const available = part.hour >= from && part.hour < until;
 
             timeOutput.textContent = `${String(part.hour).padStart(2, '0')}:${String(part.minute).padStart(2, '0')}`;
-            // Dial hand: hours since midnight (fractional), one turn = 24 hours.
-            clock.style.setProperty('--clock-hour', String(part.hour + part.minute / 60));
+            hours.forEach((mark, hour) => mark.classList.toggle('is-now', hour === part.hour));
+            // Turns the shape behind the time. Counted over the whole day, so it never spins back.
+            clock.style.setProperty('--clock-minute', String(part.hour * 60 + part.minute));
             clock.classList.toggle('is-available', available);
 
             if (available) {

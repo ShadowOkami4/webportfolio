@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="assets/css/base.css?v=11">
     <!-- home.css: the homepage in the stream kit's 2026/27 look. Bump ?v= after every change. -->
-    <link rel="stylesheet" href="assets/css/home.css?v=26">
+    <link rel="stylesheet" href="assets/css/home.css?v=27">
     <link rel="stylesheet" href="assets/css/motion.css?v=9">
     <script src="assets/js/head.js?v=3"></script>
 </head>
@@ -226,20 +226,15 @@
 
             <article class="project project-voidline reveal">
                 <a class="project-media voidline-media" href="/Voidline" aria-label="View the Voidline project">
+                    <!-- The Starlight scene from the project page: a star over the lit edge of a planet,
+                         with the Voidline desk standing in front of it. Drawn in home.css. -->
                     <div class="void-card-art" aria-hidden="true">
-                        <span class="void-card-field"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                        <span class="void-card-ghost">VOIDLINE</span>
-                        <span class="void-card-shot">
-                            <span class="void-card-eclipse"></span>
-                            <img src="assets/images/voidline-042-render-laptop.webp?v=2" alt="" width="1600" height="1209" loading="lazy">
-                        </span>
-                        <span class="void-card-lockup">
-                            <img src="assets/images/voidline-logo-v5.svg" alt="" width="64" height="64">
-                            <span><small>Desktop shell for Hyprland and Niri</small><strong>Voidline</strong></span>
-                        </span>
-                        <span class="void-card-styles"><span data-no-translate>Voidline</span><span data-no-translate>Windows</span><span data-no-translate>macOS</span></span>
+                        <span class="void-card-planet"></span>
+                        <span class="void-card-star"></span>
+                        <img class="void-card-desk" src="assets/images/voidline-042-render-desk.webp?v=4" alt="" width="1800" height="1161" loading="lazy">
+                        <img class="void-card-logo" src="assets/images/voidline-logo-v5.svg" alt="" width="64" height="64">
                     </div>
-                    <span class="project-status">0.4.2 · out now</span>
+                    <span class="project-status" data-no-translate>0.4.2 Starlight</span>
                     <span class="project-open">Take a look <b aria-hidden="true">↗</b></span>
                 </a>
                 <div class="project-info">
@@ -341,24 +336,16 @@
                 </a>
 
                 <div class="contact-clock reveal" data-clock data-reply-from="10" data-reply-until="22">
-                    <!-- The dial: midnight at the top, noon at the bottom, one turn = 24 hours. -->
-                    <div class="contact-dial">
-                        <span class="contact-dial-ring" aria-hidden="true"></span>
-                        <span class="contact-dial-hand" aria-hidden="true"></span>
-                        <span class="contact-dial-tick tick-0" aria-hidden="true" data-no-translate>0</span>
-                        <span class="contact-dial-tick tick-6" aria-hidden="true" data-no-translate>6</span>
-                        <span class="contact-dial-tick tick-12" aria-hidden="true" data-no-translate>12</span>
-                        <span class="contact-dial-tick tick-18" aria-hidden="true" data-no-translate>18</span>
-                        <span class="contact-clock-time">
-                            <span class="contact-clock-label">Time in Germany</span>
-                            <strong data-no-translate data-clock-time>--:--</strong>
-                        </span>
+                    <p class="contact-clock-label">Time in Germany</p>
+                    <!-- The dial: 24 hours, midnight at the top, noon at the bottom. script.js adds one
+                         mark per hour; the shape in the middle turns a little every minute. -->
+                    <div class="contact-dial" data-clock-dial>
+                        <strong class="contact-clock-time" data-no-translate data-clock-time>--:--</strong>
                     </div>
-                    <span class="contact-clock-status">
+                    <div class="contact-clock-status">
                         <strong data-no-translate data-clock-state>I usually answer between 10:00 and 22:00 German time.</strong>
                         <span data-no-translate data-clock-note></span>
-                    </span>
-                    <span class="contact-clock-legend"><i aria-hidden="true"></i>Reply hours</span>
+                    </div>
                 </div>
             </div>
             <!-- Discord: Okami answers there faster than by email. Left: pill, headline, text and the
@@ -479,8 +466,8 @@
     </footer>
 
     <!-- translations.js: German text for every English string. New homepage strings sit in its `home` block. -->
-    <script src="assets/js/translations.js?v=67"></script>
-    <script src="assets/js/script.js?v=13"></script>
+    <script src="assets/js/translations.js?v=68"></script>
+    <script src="assets/js/script.js?v=14"></script>
     <script src="assets/js/motion.js?v=5"></script>
 </body>
 </html>
