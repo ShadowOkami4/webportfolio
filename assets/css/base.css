@@ -172,18 +172,32 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* Background grid and pointer glow from the previous design. The grid lines
    carry a touch of the area colour and fade out towards the page edges. */
+/* The background grid. A page sets --grid-size for wider or tighter cells. */
 .site-grid {
+    --grid-size: 72px;
+    --grid-cell: var(--grid-size);
+    --grid-width: 1px;
+    --grid-start: calc(50vw - var(--grid-size) / 2);
     position: fixed;
     inset: 0;
     z-index: -4;
     pointer-events: none;
     --grid-line: color-mix(in srgb, var(--md-sys-color-primary) 9%, rgb(255 255 255 / .055));
     background-image:
-        linear-gradient(var(--grid-line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 72px 72px;
-    background-position: center top;
+        linear-gradient(var(--grid-line) var(--grid-width), transparent var(--grid-width)),
+        linear-gradient(90deg, var(--grid-line) var(--grid-width), transparent var(--grid-width));
+    background-size: var(--grid-cell) var(--grid-cell);
+    background-position: var(--grid-start) 0;
     mask-image: radial-gradient(130% 95% at 50% 10%, #000 20%, rgb(0 0 0 / .35) 62%, transparent 92%);
+}
+/* Snap cells, line width and start to whole screen pixels (--device-px comes from head.js).
+   Without this, a zoomed-out browser drops every few lines and cells look twice as big. */
+@supports (width: round(1px, 1px)) {
+    .site-grid {
+        --grid-cell: round(var(--grid-size), var(--device-px, 1px));
+        --grid-width: max(var(--device-px, 1px), round(1px, var(--device-px, 1px)));
+        --grid-start: round(calc(50vw - var(--grid-size) / 2), var(--device-px, 1px));
+    }
 }
 /* Moved with a transform (no layout per pointer move) and eased, so it trails
    the pointer softly instead of sticking to it. */
