@@ -59,6 +59,27 @@ vec3 sky(vec2 p) {
     return col;
 }
 
+// fbm for the disk. "px" is how far one canvas pixel reaches in noise space: detail finer
+// than a pixel fades to its average instead of flickering as grain or ripple patterns.
+float fbmSoft(vec2 p, float px) {
+    float v = 0.0, a = 0.5;
+    for (int i = 0; i < 5; i++) {
+        v += a * mix(noise(p), 0.5, smoothstep(0.25, 0.75, px));
+        p = p * 2.03 + 17.1; px *= 2.03; a *= 0.5;
+    }
+    return v;
+}
+
+// One layer of streaks, wound up for "t" seconds (can be negative). The inner rings turn
+// faster, so the pattern gets tighter the further t is from 0: keep t small.
+// grad: how much radius (x) and angle (y) change from one canvas pixel to the next.
+float streaks(float a, float r, float t, float seed, vec2 grad) {
+    float spin = a + t * 0.9 / (r * r);
+    float wind = abs(t) * 1.8 / (r * r * r);             // extra turn per step outwards
+    float px = 2.6 * grad.x + 2.2 * (grad.y + wind * grad.x);
+    return fbmSoft(vec2(cos(spin), sin(spin)) * 2.2 + vec2(r * 2.6 + seed, seed * 0.7), px);
+}
+
 // The accretion disk in its own tilted plane: hot gold inside, violet at the edge,
 // streaks that turn faster close to the hole, the side coming towards us brighter.
 vec4 disk(vec2 d, float R) {
@@ -69,8 +90,18 @@ vec4 disk(vec2 d, float R) {
     float a = atan(q.y, q.x);
     float m = smoothstep(1.45, 1.75, r) * smoothstep(4.6, 2.2, r);
     if (m <= 0.0) return vec4(0.0);
-    float spin = a + uTime * 0.9 / (r * r);
-    float streak = fbm(vec2(cos(spin), sin(spin)) * 2.2 + vec2(r * 2.6, 0.0));
+    // Pixel footprint in the disk's plane, which is squashed to 0.24 vertically.
+    vec2 n = abs(q) / (r * R);
+    vec2 grad = vec2(length(vec2(n.x, n.y / 0.24)), length(vec2(n.y, n.x / 0.24)) / r) / (R * uK);
+    // Two layers take turns, half a cycle apart. Each one starts over with a new pattern while
+    // it is invisible, so the disk keeps turning for hours without ever winding up.
+    const float CYCLE = 14.0;                            // seconds per layer
+    float t0 = uTime / CYCLE, t1 = t0 + 0.5;
+    float s0 = streaks(a, r, (fract(t0) - 0.5) * CYCLE, mod(floor(t0), 64.0) * 5.3, grad);
+    float s1 = streaks(a, r, (fract(t1) - 0.5) * CYCLE, mod(floor(t1), 64.0) * 5.3 + 2.9, grad);
+    float w1 = abs(fract(t0) - 0.5) * 2.0, w0 = 1.0 - w1; // 0 exactly when that layer restarts
+    // Blending two patterns flattens them; dividing by the weights' length keeps the contrast even.
+    float streak = 0.48 + ((s0 - 0.48) * w0 + (s1 - 0.48) * w1) / length(vec2(w0, w1));
     float heat = smoothstep(4.4, 1.6, r);
     vec3 col = mix(vec3(0.55, 0.36, 1.0), vec3(1.0, 0.72, 0.38), heat);
     col = mix(col, vec3(1.0, 0.96, 0.88), pow(heat, 3.0));
