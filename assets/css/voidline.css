@@ -72,9 +72,108 @@
     pointer-events: none;
 }
 
-/* Logo glow and release badge in the Voidline colours. */
+/* Logo glow in the Voidline colours. */
 .voidline-page .voidline-title-lockup > img { filter: drop-shadow(0 0 34px color-mix(in srgb, var(--vl-violet) 45%, transparent)); }
-.voidline-page .voidline-release-note > span { color: var(--vl-void); background: var(--vl-lilac); clip-path: var(--shape-cookie9); border-radius: 0; flex: none; width: 76px; height: 76px; aspect-ratio: 1; justify-self: start; align-self: start; }
+
+/* ─── Release card: "Starlight" ──────────────────────────────────────────── */
+
+/* A night-sky card lit by its own star: the gold glow starts behind the star (--star-x/--star-y)
+   and cools from amber through rose into the violet surface. Going straight from gold to
+   violet would mix to a dull grey. */
+.vl-release {
+    --star: 116px;
+    --star-x: 86px;
+    --star-y: 86px;
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    max-width: 620px;
+    margin: 22px 0;
+    padding: 28px;
+    grid-column: 2;
+    grid-template-columns: var(--star) minmax(0, 1fr);
+    align-items: center;
+    gap: 22px 26px;
+    isolation: isolate;
+    border-radius: var(--shape-xxl);
+    background:
+        radial-gradient(330px circle at var(--star-x) var(--star-y), #8a4a2c, #6b3357 38%, rgb(74 42 110 / .55) 68%, transparent),
+        linear-gradient(120deg, #2a2145, #1a1530 60%, #211a3d);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-lilac) 16%, transparent);
+}
+/* The star: the number on a gold sunny, slow rays turning behind it. */
+.vl-release-star {
+    position: relative;
+    display: grid;
+    width: var(--star);
+    height: var(--star);
+    place-items: center;
+    color: #2b1c00;
+    font-size: 2.3rem;
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: 1;
+}
+.vl-release-star::before,
+.vl-release-star::after { position: absolute; z-index: -1; inset: 6px; content: ""; background: linear-gradient(150deg, #ffe3a6, var(--vl-gold) 60%); clip-path: var(--shape-sunny); transition: rotate var(--spring-slow-duration) var(--spring-slow), scale var(--spring-slow-duration) var(--spring-slow); }
+.vl-release-star::before { inset: -14px; background: rgb(255 176 74 / .42); clip-path: var(--shape-burst); animation: spin 60s linear infinite; }
+.vl-release:hover .vl-release-star::after { rotate: 45deg; scale: 1.05; }
+
+.vl-release-copy { display: grid; gap: 8px; }
+.vl-release-copy p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.5; }
+.vl-release-copy .vl-release-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.vl-release-name strong { color: var(--ink); font-size: 2.7rem; font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; }
+.vl-release-name span { padding: 5px 12px; border-radius: var(--shape-full); color: #2b1c00; background: var(--vl-gold); font-size: .8rem; font-weight: 700; line-height: 1.3; }
+.vl-release-copy .vl-release-hint { font-size: .85rem; } /* same tone as the text above: --muted is too faint on the glow */
+
+/* What is new, as chips in a row: round at rest, squarer under the pointer (M3 shape change). */
+.vl-release-chips { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; }
+.vl-release-chips a {
+    display: inline-flex;
+    min-height: 44px;
+    padding: 0 18px 0 14px;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 22px;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--chip) 16%, transparent);
+    font-size: .92rem;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects);
+}
+.vl-release-chips a::before { width: 18px; aspect-ratio: 1; content: ""; background: var(--chip); clip-path: var(--chip-shape); transition: rotate var(--spring-default-duration) var(--spring-default); }
+.vl-release-chips a:nth-child(1) { --chip: var(--vl-teal); --chip-shape: var(--shape-clover); }
+.vl-release-chips a:nth-child(2) { --chip: var(--vl-pink); --chip-shape: var(--shape-sunny); }
+.vl-release-chips a:nth-child(3) { --chip: var(--vl-lilac); --chip-shape: var(--shape-cookie9); }
+.vl-release-chips a:hover { border-radius: var(--shape-md); background: color-mix(in srgb, var(--chip) 26%, transparent); }
+.vl-release-chips a:active { border-radius: var(--shape-sm); }
+.vl-release-chips a:hover::before { rotate: 90deg; }
+.vl-release-chips a:focus-visible { outline: 2px solid var(--chip); outline-offset: 2px; }
+#wallpapers { scroll-margin-top: 110px; }
+
+/* Three small four-pointed stars in the free corner that glimmer one after another. */
+.vl-release-twinkle { position: absolute; z-index: -1; top: 24px; right: 34px; width: 16px; aspect-ratio: 1; background: #fff3d6; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); animation: vl-twinkle 5s ease-in-out infinite; }
+.vl-release-twinkle:nth-of-type(2) { top: 52px; right: 78px; width: 9px; animation-delay: -1.7s; }
+.vl-release-twinkle:nth-of-type(3) { top: 66px; right: 22px; width: 11px; animation-delay: -3.3s; }
+@keyframes vl-twinkle { 50% { opacity: .25; scale: .6; } }
+
+/* The hero is one column here, so the card is too. */
+@media (max-width: 920px) { .vl-release { grid-column: 1; } }
+/* Phones: the star moves above the text. */
+@media (max-width: 680px) {
+    .vl-release { --star: 96px; --star-x: 70px; --star-y: 70px; padding: 24px 22px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .vl-release-star { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .vl-release-star::before,
+    .vl-release-twinkle { animation: none; }
+    .vl-release-star::after,
+    .vl-release-chips a,
+    .vl-release-chips a::before { transition: none; }
+}
 
 /* ─── Facts: each with its own little shape ─────────────────────────────── */
 .voidline-page .voidline-facts > div { position: relative; overflow: hidden; }
@@ -236,7 +335,6 @@
 .voidline-page .voidline-feature-group,
 .voidline-page .voidline-purpose-card,
 .voidline-page .voidline-facts > div,
-.voidline-page .voidline-release-note,
 .voidline-page .voidline-requirements,
 .voidline-page .install-step {
     background: color-mix(in srgb, var(--md-sys-color-surface-container) 68%, transparent);

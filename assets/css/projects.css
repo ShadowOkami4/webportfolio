@@ -173,13 +173,8 @@
 .voidline-title-lockup > img { width: 100px; height: 100px; filter: drop-shadow(0 0 34px color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent)); }
 .voidline-title-lockup h1 { margin: 5px 0 0; font-size: clamp(4rem, 8vw, 7.6rem); line-height: .84; text-transform: uppercase; }
 .voidline-hero-lead,
-.voidline-release-note,
 .voidline-hero-copy .detail-actions { grid-column: 2; }
 .voidline-hero-lead { max-width: 640px; margin-bottom: 4px; color: var(--ink-soft); font-size: clamp(1.15rem, 1.8vw, 1.42rem); }
-.voidline-release-note { display: grid; max-width: 620px; margin: 22px 0; padding: 14px 18px 14px 14px; grid-template-columns: auto 1fr; align-items: center; gap: 18px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container); }
-.voidline-release-note > span { display: inline-grid; min-width: 88px; min-height: 56px; place-items: center; border-radius: var(--shape-lg); color: var(--md-sys-color-on-primary-container); background: var(--md-sys-color-primary-container); font-size: .8rem; font-weight: 750; }
-.voidline-release-note p { margin: 0; color: var(--muted); font-size: .88rem; }
-.voidline-release-note strong { color: var(--ink); }
 .voidline-hero-shot { position: relative; z-index: 2; margin: 60px 0 0; }
 .voidline-hero-shot img { width: 100%; border-radius: var(--shape-xl-inc); box-shadow: 0 34px 100px rgb(0 0 0 / .5); }
 .voidline-hero-shot figcaption { display: flex; padding: 16px 4px 0; justify-content: space-between; gap: 20px; color: var(--muted); }
@@ -435,7 +430,6 @@
     .voidline-hero-copy .detail-breadcrumb,
     .voidline-title-lockup,
     .voidline-hero-lead,
-    .voidline-release-note,
     .voidline-hero-copy .detail-actions { grid-column: 1; grid-row: auto; }
     .voidline-history-layout,
     .voidline-install-layout,
@@ -460,7 +454,6 @@
     .voidline-title-lockup { display: grid; margin-bottom: 14px; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 14px; }
     .voidline-title-lockup > img { width: 64px; height: 64px; }
     .voidline-title-lockup h1 { font-size: clamp(3.2rem, 16vw, 4.4rem); }
-    .voidline-release-note { grid-template-columns: 1fr; }
     .voidline-hero-shot { margin-top: 32px; }
     .voidline-hero-shot img { border-radius: var(--shape-xl); }
     .voidline-hero-shot figcaption { align-items: flex-start; flex-direction: column; }
