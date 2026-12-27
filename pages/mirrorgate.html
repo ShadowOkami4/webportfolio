@@ -11,12 +11,12 @@
     <meta property="og:description" content="Enter Kagameru, an evolving open-source 5.5e-compatible setting where roads arrive in the wrong century and mirrors open toward places no map can contain.">
     <meta property="og:site_name" content="Okami">
     <meta property="og:url" content="https://shadowokami.com/Mirrored_Realms">
-    <meta property="og:image" content="https://shadowokami.com/assets/images/og-realms.png?v=4">
+    <meta property="og:image" content="https://shadowokami.com/assets/images/og-realms.png?v=5">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-realms.png?v=4">
+    <meta name="twitter:image" content="https://shadowokami.com/assets/images/og-realms.png?v=5">
     <link rel="canonical" href="https://shadowokami.com/Mirrored_Realms">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png?v=1">
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png?v=1">
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=11">
     <link rel="stylesheet" href="../assets/css/projects.css?v=8">
-    <link rel="stylesheet" href="../assets/css/realms.css?v=37">
+    <link rel="stylesheet" href="../assets/css/realms.css?v=38">
     <link rel="stylesheet" href="../assets/css/motion.css?v=9">
     <script src="../assets/js/head.js?v=3"></script>
 </head>
@@ -75,12 +75,12 @@
 
             <figure class="detail-visual mirrorgate-visual reveal" aria-label="An abstract mirror doorway leading into the Library of Kagami">
                 <div class="mirror-portal" role="button" tabindex="0" aria-label="The mirror">
-                    <span class="mirror-arch mirror-arch-outer"></span>
-                    <span class="mirror-arch mirror-arch-inner"></span>
-                    <span class="mirror-surface"><span class="mirror-depth"><i></i><i></i><i></i><i></i></span><i></i><b></b><b></b><span class="mirror-reflection"></span><svg class="mirror-crack" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M58 46 52 38 47 24 44 6"/><path pathLength="1" d="M58 46 70 40 84 38 98 30"/><path pathLength="1" d="M58 46 61 60 56 78 60 98 55 124"/><path pathLength="1" d="M58 46 44 52 30 50 12 60 2 58"/><path pathLength="1" d="M58 46 72 58 80 74 94 84"/><path pathLength="1" d="M58 46 50 62 38 72 26 92"/><path pathLength="1" d="M47 24 38 22 30 14"/><path pathLength="1" d="M61 60 70 66"/><path pathLength="1" d="M44 52 46 64"/></svg></span>
-                    <span class="mirror-crown"></span>
-                    <span class="mirror-stud mirror-stud-left"></span>
-                    <span class="mirror-stud mirror-stud-right"></span>
+                    <!-- The mirror itself is three pictures (mirror and loose pieces); .mirror-surface is the glass on top of it that
+                         ripples, shows the visitor's reflection and cracks (realms-secret.js). -->
+                    <img class="mirror-art" src="../assets/images/realms/mirror.svg?v=3" alt="" width="640" height="608">
+                    <img class="mirror-art mirror-art-piece" src="../assets/images/realms/mirror-pieces-a.svg?v=3" alt="" width="640" height="608">
+                    <img class="mirror-art mirror-art-piece" src="../assets/images/realms/mirror-pieces-b.svg?v=3" alt="" width="640" height="608">
+                    <span class="mirror-surface"><i></i><b></b><b></b><span class="mirror-reflection"></span><svg class="mirror-crack" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M58 46 52 38 47 24 44 6"/><path pathLength="1" d="M58 46 70 40 84 38 98 30"/><path pathLength="1" d="M58 46 61 60 56 78 60 98 55 124"/><path pathLength="1" d="M58 46 44 52 30 50 12 60 2 58"/><path pathLength="1" d="M58 46 72 58 80 74 94 84"/><path pathLength="1" d="M58 46 50 62 38 72 26 92"/><path pathLength="1" d="M47 24 38 22 30 14"/><path pathLength="1" d="M61 60 70 66"/><path pathLength="1" d="M44 52 46 64"/></svg></span>
                     <span class="mirror-star mirror-star-one"></span>
                     <span class="mirror-star mirror-star-two"></span>
                     <span class="mirror-star mirror-star-three"></span>
@@ -362,7 +362,7 @@
 
         <p class="footer-wordmark" aria-hidden="true">REALMS</p>
     </footer>
-    <script src="../assets/js/translations.js?v=65"></script>
+    <script src="../assets/js/translations.js?v=66"></script>
     <script src="../assets/js/script.js?v=14"></script>
     <script src="../assets/js/motion.js?v=5"></script>
     <script src="../assets/js/die3d.js?v=4"></script>

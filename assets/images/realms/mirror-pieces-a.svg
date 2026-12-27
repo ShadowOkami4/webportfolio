@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 0 640 608" width="640" height="608">
+  <!-- Loose parts of mirror.svg, set one of two: pieces of the frame, an island and splinters. -->
+  <defs><linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cbff"/><stop offset=".5" stop-color="#8d86ad"/><stop offset="1" stop-color="#5f47a8"/></linearGradient></defs>
+  <g transform="translate(0 0) rotate(0 277 331)"><path fill="url(#fl)" d="M270 310L276 304 284 309V351L278 357 270 353Z"/><path fill="#fff" fill-opacity=".5" d="M270 310l2-2V353l-2 0Z"/></g>
+  <g transform="translate(16 0) rotate(14 555 430)"><path fill="url(#fl)" d="M548 418L554 412 562 417V441L556 447 548 443Z"/><path fill="#fff" fill-opacity=".5" d="M548 418l2-2V443l-2 0Z"/></g>
+  <g transform="translate(-10 0) rotate(5 277 449)"><path fill="url(#fl)" d="M270 432L276 426 284 431V465L278 471 270 467Z"/><path fill="#fff" fill-opacity=".5" d="M270 432l2-2V467l-2 0Z"/></g>
+  <g transform="translate(18 0) rotate(10 555 529)"><path fill="url(#fl)" d="M548 516L554 510 562 515V541L556 547 548 543Z"/><path fill="#fff" fill-opacity=".5" d="M548 516l2-2V543l-2 0Z"/></g>
+  <g transform="rotate(-4 330 566)"><path fill="url(#fl)" d="M258 572 274 552H360L352 560 366 572Z"/></g>
+  <g transform="matrix(1 0 0 -1 0 1000)"><path fill="#a48be8" d="M158 492L169.8 488.4 233.6 488.9 242 492 231.9 497.2 166.4 497.2Z"/>
+<path fill="#4a3490" d="M162.2 495.1L174.8 513.8 183.2 518 195 544 200 496.2Z"/><path fill="#33226b" d="M191.6 496.2L195 544 210.1 523.2 215.1 496.2Z"/><path fill="#23154e" d="M213.4 496.2L210.1 523.2 221.8 515.9 237.8 495.1Z"/><path fill="#170c34" d="M182 488v-20l5-6 5 8v-12l6-9 6 10v14l6-4v19Z"/></g>
+  <path fill="#4a3490" stroke="#fff" stroke-opacity=".6" d="M598 500 620 478 628 514 610 524Z"/>
+  <path fill="#8a6bdc" stroke="#fff" stroke-opacity=".6" d="M150 412 160 398 168 414 158 422Z"/>
+  <path fill="#a48be8" d="M586 420l7.2 -4 4.8 7.2 -6.4 5.6Z"/>
+  <path fill="#6d4fc0" d="M700 500l7.2 -4 4.8 7.2 -6.4 5.6Z"/>
+</svg>

@@ -161,19 +161,22 @@ body.mirrorgate-page::before {
 
 .mirrorgate-visual {
     width: min(100%, 980px);
-    min-height: 660px;
+    min-height: 780px;
     margin: 0;
     border-radius: 48% 48% var(--shape-xxl) var(--shape-xxl);
     background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 36%), linear-gradient(160deg, #13110c, #0b0d0d);
     box-shadow: inset 0 0 0 1px var(--gold-soft), var(--shadow);
 }
 .mirrorgate-visual::before { display: none; }
-.mirror-portal { position: absolute; top: 40%; left: 50%; width: min(58%, 330px); aspect-ratio: .7; transform: translate(-50%, -50%); }
-.mirror-arch { position: absolute; inset: 0; border-radius: 50% 50% 24% 24%; }
-.mirror-arch-outer { border: 2px solid color-mix(in srgb, var(--gold) 80%, transparent); box-shadow: 0 0 0 16px color-mix(in srgb, var(--gold) 4%, transparent), 0 30px 80px rgb(0 0 0 / .4); }
-.mirror-arch-inner { inset: 14px; border: 1px solid color-mix(in srgb, var(--teal) 50%, transparent); }
-.mirror-surface { position: absolute; inset: 28px; overflow: hidden; border-radius: 50% 50% 24% 24%; background: radial-gradient(circle at 42% 38%, color-mix(in srgb, var(--teal) 40%, transparent), rgb(5 15 16 / .96) 62%); box-shadow: inset 0 0 75px color-mix(in srgb, var(--teal) 14%, transparent); }
-.mirror-surface::after { position: absolute; top: 5%; left: 50%; width: 20%; height: 80%; border-radius: 50%; content: ""; background: rgb(230 255 250 / .1); filter: blur(12px); transform: rotate(10deg); }
+.mirror-portal { position: absolute; top: 43%; left: 50%; width: min(96%, 660px); aspect-ratio: 640 / 608; transform: translate(-50%, -50%); }
+.mirror-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The loose pieces and islands of the broken side: two layers that float against each other. */
+.mirror-art-piece { animation: mirror-float 8s ease-in-out infinite alternate; }
+.mirror-art-piece + .mirror-art-piece { animation-duration: 10s; animation-direction: alternate-reverse; }
+@keyframes mirror-float { from { translate: 0 -.5%; } to { translate: 0 1%; } }
+@media (prefers-reduced-motion: reduce) { .mirror-art-piece { animation: none; } }
+/* The glass on top of the pictures, cut to the inside of the frame in mirror.svg. */
+.mirror-surface { position: absolute; inset: 0; clip-path: polygon(29.4% 38.2%, 29.8% 33.2%, 31.1% 28.8%, 33.1% 24.8%, 35.7% 21.2%, 38.8% 18.1%, 42.3% 15.3%, 46.1% 12.8%, 50% 10.6%, 53.9% 12.8%, 57.7% 15.3%, 61.2% 18.1%, 64.3% 21.2%, 66.9% 24.8%, 68.9% 28.8%, 70.2% 33.2%, 70.6% 38.2%, 70.6% 84.2%, 68% 89%, 64.4% 85.5%, 60% 90.1%, 56.1% 86.7%, 51.9% 90.8%, 47.5% 87%, 42.8% 90%, 38.4% 86%, 33.9% 89.3%, 29.4% 84%); }
 .mirror-surface i { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / .1) 49%, transparent 57%); animation: mirror-sheen 7s ease-in-out infinite; }
 .mirror-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 14px var(--teal); animation: blink 2.4s ease-in-out infinite alternate; }
 .mirror-star-one { top: 12%; left: 5%; }
@@ -189,7 +192,7 @@ body.mirrorgate-page::before {
     74%, 100% { opacity: 0; transform: translateX(90%); }
 }
 
-/* The d20 resting at the foot of the mirror. */
+/* The d20 floating beside the whole half of the mirror. */
 .realm-d20 { width: 86px; height: 86px; overflow: visible; }
 .realm-d20 .d20-face { fill: color-mix(in srgb, var(--gold) 16%, #120f0a); }
 .realm-d20 .d20-edge { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linejoin: round; }
@@ -197,8 +200,8 @@ body.mirrorgate-page::before {
 .realm-d20 text { fill: var(--gold); font-family: var(--caps); font-size: 11.5px; font-weight: 800; text-anchor: middle; }
 .mirrorgate-visual .realm-d20 {
     position: absolute;
-    top: 64%;
-    left: 50%;
+    top: 24%;
+    left: calc(50% + min(33%, 280px));
     filter: drop-shadow(0 0 18px color-mix(in srgb, var(--gold) 35%, transparent));
     transform: translate(-50%, -50%);
     animation: d20-hover 6s ease-in-out infinite;
@@ -642,7 +645,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     position: absolute;
     top: 42%;
     left: 50%;
-    width: 70%;
+    width: 34%;
     aspect-ratio: 1;
     border: 1px solid color-mix(in srgb, var(--teal) 55%, transparent);
     border-radius: 50%;
@@ -740,7 +743,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .journey-grid,
     .ledger-grid { grid-template-columns: 1fr; }
     .journey-card { min-height: 0; }
-    .mirrorgate-visual { min-height: 580px; }
+    .mirrorgate-visual { min-height: 720px; }
     .vault-entry { grid-template-columns: minmax(0, 1fr); }
     .realm-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tool-group,
@@ -753,9 +756,9 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .mirrorgate-page .detail-hero::after { top: 70px; width: min(118vw, 460px); }
     .mirrorgate-page .detail-title { font-size: clamp(3.2rem, 15vw, 4.6rem); }
     .mirrorgate-page .detail-lead { font-size: 1.12rem; }
-    .mirrorgate-visual { min-height: 440px; border-radius: 38% 38% var(--shape-xl) var(--shape-xl); }
-    .mirror-portal { width: min(56%, 220px); top: 38%; }
-    .mirrorgate-visual .realm-d20 { top: 66%; width: 64px; height: 64px; }
+    .mirrorgate-visual { min-height: 520px; border-radius: 38% 38% var(--shape-xl) var(--shape-xl); }
+    .mirror-portal { width: 116%; top: 39%; }
+    .mirrorgate-visual .realm-d20 { top: 24%; left: 86%; width: 54px; height: 54px; }
     .mirror-quote { right: 18px; bottom: 44px; left: 18px; font-size: 1rem; }
     .mirrorgate-page .detail-stats { grid-template-columns: 1fr; }
     .vault-entry-copy { padding: 26px 22px; }
@@ -943,67 +946,8 @@ body.mirrorgate-page::before {
 .journey-card::after,
 .tool-card::after { background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--silver-hi) 14%, transparent) 48%, color-mix(in srgb, var(--silver) 8%, transparent) 52%, transparent 65%); }
 
-/* ─── The mirror: a standing glass in a brushed-silver frame ──────────── */
+/* ─── The mirror: silver realm above, amethyst realm below (mirror.svg) ── */
 .mirrorgate-visual { background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--silver) 12%, transparent), transparent 40%), radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--amethyst) 8%, transparent), transparent 30%), linear-gradient(160deg, #10141d, #07090e); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow); }
-/* the frame: a ring of brushed silver, lit from the upper left */
-.mirror-arch-outer {
-    border: 0;
-    padding: 11px;
-    background: conic-gradient(from 210deg, #f4f7fb, #8d99a9 12%, #e6ecf3 24%, #6f7b8b 38%, #dfe6ee 52%, #8995a5 66%, #f7f9fc 80%, #7f8b9b 90%, #f4f7fb);
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--silver) 35%, transparent));
-    box-shadow: none;
-}
-.mirror-arch-inner { inset: 16px; border: 1px solid color-mix(in srgb, var(--silver-hi) 40%, transparent); box-shadow: inset 0 0 0 4px rgb(0 0 0 / .35); }
-.mirror-surface {
-    inset: 22px;
-    background:
-        radial-gradient(1px 1px at 22% 18%, #fff, transparent),
-        radial-gradient(1.4px 1.4px at 70% 26%, #fff, transparent),
-        radial-gradient(1px 1px at 38% 62%, rgb(255 255 255 / .8), transparent),
-        radial-gradient(1.2px 1.2px at 80% 72%, rgb(220 228 255 / .9), transparent),
-        radial-gradient(1px 1px at 56% 40%, rgb(255 255 255 / .7), transparent),
-        radial-gradient(1px 1px at 14% 80%, rgb(255 255 255 / .6), transparent),
-        radial-gradient(circle at 42% 34%, color-mix(in srgb, var(--silver) 26%, transparent), transparent 46%),
-        radial-gradient(circle at 60% 70%, color-mix(in srgb, var(--amethyst) 16%, transparent), transparent 50%),
-        linear-gradient(180deg, #0d111a, #05060b);
-    box-shadow: inset 0 0 60px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(255 255 255 / .06);
-}
-/* an endless corridor of doors inside the glass */
-.mirror-depth { position: absolute; inset: 0; pointer-events: none; }
-.mirror-depth i {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: var(--d);
-    height: var(--d);
-    border: 1px solid color-mix(in srgb, var(--silver) 30%, transparent);
-    border-radius: 50% 50% 24% 24%;
-    opacity: var(--o);
-    animation: mirror-corridor 9s ease-in-out infinite alternate;
-}
-.mirror-depth i:nth-child(1) { --d: 78%; --o: .55; }
-.mirror-depth i:nth-child(2) { --d: 58%; --o: .38; animation-delay: -1s; }
-.mirror-depth i:nth-child(3) { --d: 40%; --o: .24; animation-delay: -2s; }
-.mirror-depth i:nth-child(4) { --d: 25%; --o: .14; animation-delay: -3s; }
-@keyframes mirror-corridor { to { scale: 1.06; } }
-/* the crown gem and two side studs */
-.mirror-crown {
-    position: absolute;
-    top: -20px;
-    left: 50%;
-    width: 30px;
-    height: 30px;
-    translate: -50% 0;
-    rotate: 45deg;
-    background: linear-gradient(135deg, #fff 0 30%, #c9d3e0 31% 50%, var(--amethyst) 51% 72%, #5f47a8 73%);
-    box-shadow: 0 0 0 2px #dfe6ee, 0 0 22px color-mix(in srgb, var(--amethyst) 60%, transparent), 0 0 40px color-mix(in srgb, var(--silver) 30%, transparent);
-    border-radius: 3px;
-}
-.mirror-stud { position: absolute; top: 52%; width: 12px; height: 12px; rotate: 45deg; background: linear-gradient(135deg, #fff 0 45%, #8d99a9 46%); box-shadow: 0 0 10px color-mix(in srgb, var(--silver) 60%, transparent); }
-.mirror-stud-left { left: -6px; }
-.mirror-stud-right { right: -6px; }
 .mirror-surface b { border-color: color-mix(in srgb, var(--silver-hi) 45%, transparent); }
 .mirror-surface i { background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / .16) 49%, transparent 57%); z-index: 1; }
 .mirror-star { background: var(--silver-hi); box-shadow: 0 0 14px var(--silver); }
@@ -1023,7 +967,7 @@ body.mirrorgate-page::before {
    and it cracks; behind the crack the Professor left a note in mirror
    writing, and a way to step through to the other side of the page. */
 .mirror-portal { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.mirror-portal:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 10px; border-radius: 50% 50% 24% 24%; }
+.mirror-portal:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 10px; border-radius: 50%; }
 .mirror-portal.is-knocked { animation: mirror-knock 380ms ease-out; }
 @keyframes mirror-knock {
     0%, 100% { translate: 0 0; }
@@ -1032,7 +976,8 @@ body.mirrorgate-page::before {
     70% { translate: -1px 0; }
 }
 .mirror-portal.is-knocked .mirror-surface b { animation: mirror-ripple 1.4s ease-out 1; }
-.mirror-crack { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+/* The crack covers the glass, not the whole picture. */
+.mirror-crack { position: absolute; top: 10%; left: 29.4%; z-index: 2; width: 41.2%; height: 80%; pointer-events: none; }
 .mirror-crack path { fill: none; stroke: #f4f7fb; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgb(255 255 255 / .8)); transition: stroke-dashoffset 900ms cubic-bezier(.2, .8, .2, 1); }
 .mirror-crack path:nth-child(n + 4) { stroke-width: .7; opacity: .8; transition-delay: 220ms; }
 .mirror-portal.remembers .mirror-crack path { stroke-dashoffset: 0; opacity: .14; filter: none; transition: none; }
@@ -1089,7 +1034,6 @@ html.is-through .mirror-return { display: inline-flex; align-items: center; anim
 html.is-through .mirror-secret { transform: scaleX(-1); }
 
 @media (prefers-reduced-motion: reduce) {
-    .mirror-depth i,
     .mirror-portal.is-knocked,
     .mirror-portal.is-cracked .mirror-surface { animation: none; }
     .mirror-crack path,
@@ -1593,7 +1537,7 @@ html.is-through .mirror-whisper::before {
     top: var(--ry, 46%);
     left: var(--rx, 50%);
     z-index: 1;
-    width: 26%;
+    width: 12%;
     aspect-ratio: .7;
     translate: -50% -50%;
     background:
