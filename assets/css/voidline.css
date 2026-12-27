@@ -77,102 +77,79 @@
 
 /* ─── Release card: "Starlight" ──────────────────────────────────────────── */
 
-/* A night-sky card lit by its own star: the gold glow starts behind the star (--star-x/--star-y)
-   and cools from amber through rose into the violet surface. Going straight from gold to
-   violet would mix to a dull grey. */
+/* A star rising over the lit edge of a planet. The planet is one huge circle (--planet wide)
+   whose top peeks into the card; --ground is how much of the card's bottom it takes.
+   The star sits on that edge: --star-x is its distance from the middle, --star-drop how far
+   the edge has curved down there (radius - sqrt(radius² - star-x²)). Change them together. */
 .vl-release {
-    --star: 116px;
-    --star-x: 86px;
-    --star-y: 86px;
+    --planet: 1500px;
+    --ground: 84px;
+    --star-x: 215px;
+    --star-drop: 31px;
     position: relative;
     display: grid;
     overflow: hidden;
     max-width: 620px;
     margin: 22px 0;
-    padding: 28px;
+    padding: 30px 34px calc(var(--ground) + 26px);
     grid-column: 2;
-    grid-template-columns: var(--star) minmax(0, 1fr);
-    align-items: center;
-    gap: 22px 26px;
+    justify-items: start;
     isolation: isolate;
     border-radius: var(--shape-xxl);
-    background:
-        radial-gradient(330px circle at var(--star-x) var(--star-y), #8a4a2c, #6b3357 38%, rgb(74 42 110 / .55) 68%, transparent),
-        linear-gradient(120deg, #2a2145, #1a1530 60%, #211a3d);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-lilac) 16%, transparent);
+    background: linear-gradient(180deg, #0d0a1a, #1a1236);
 }
-/* The star: the number on a gold sunny, slow rays turning behind it. */
-.vl-release-star {
-    position: relative;
-    display: grid;
-    width: var(--star);
-    height: var(--star);
-    place-items: center;
-    color: #2b1c00;
-    font-size: 2.3rem;
-    font-stretch: var(--display-stretch);
-    font-weight: var(--display-weight);
-    line-height: 1;
+/* The planet: a thin bright rim, its light fading into the dark ground and into the sky. */
+.vl-release::before {
+    position: absolute;
+    z-index: -2;
+    top: calc(100% - var(--ground));
+    left: 50%;
+    width: var(--planet);
+    height: var(--planet);
+    border-radius: 50%;
+    translate: -50% 0;
+    content: "";
+    background: #07050d;
+    box-shadow:
+        inset 0 2px 1px #f3e9ff,
+        inset 0 5px 16px color-mix(in srgb, var(--vl-lilac) 75%, transparent),
+        inset 0 18px 60px color-mix(in srgb, var(--vl-violet) 45%, transparent),
+        0 -6px 46px color-mix(in srgb, var(--vl-violet) 50%, transparent);
 }
+/* A hairline over everything, so the planet does not cover the card's edge. */
+.vl-release::after { position: absolute; inset: 0; border-radius: inherit; content: ""; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-lilac) 16%, transparent); pointer-events: none; }
+
+/* The star: a zero-size point on the planet's edge that carries the glow and the light cross. */
+.vl-release-star { position: absolute; z-index: -1; top: calc(100% - var(--ground) + var(--star-drop)); left: calc(50% + var(--star-x)); width: 0; height: 0; }
 .vl-release-star::before,
-.vl-release-star::after { position: absolute; z-index: -1; inset: 6px; content: ""; background: linear-gradient(150deg, #ffe3a6, var(--vl-gold) 60%); clip-path: var(--shape-sunny); transition: rotate var(--spring-slow-duration) var(--spring-slow), scale var(--spring-slow-duration) var(--spring-slow); }
-.vl-release-star::before { inset: -14px; background: rgb(255 176 74 / .42); clip-path: var(--shape-burst); animation: spin 60s linear infinite; }
-.vl-release:hover .vl-release-star::after { rotate: 45deg; scale: 1.05; }
+.vl-release-star::after { position: absolute; content: ""; translate: -50% -50%; }
+.vl-release-star::before { width: 170px; height: 170px; background: radial-gradient(closest-side, #fff 0 3%, rgb(255 232 188 / .8) 9%, color-mix(in srgb, var(--vl-lilac) 32%, transparent) 34%, transparent); animation: vl-shimmer 7s ease-in-out infinite; }
+.vl-release-star::after { width: 150px; height: 150px; background: #fffaf0; clip-path: polygon(50% 0, 50.9% 49.1%, 100% 50%, 50.9% 50.9%, 50% 100%, 49.1% 50.9%, 0 50%, 49.1% 49.1%); animation: vl-shimmer 7s ease-in-out -2.5s infinite; }
+@keyframes vl-shimmer { 50% { opacity: .7; scale: .82; } }
+/* When the card scrolls into view the star comes up from behind the planet once. */
+.js .vl-release.is-visible .vl-release-star { animation: vl-star-rise 1.8s cubic-bezier(.2, .8, .2, 1) .25s backwards; }
+@keyframes vl-star-rise { from { opacity: 0; transform: translate(34px, 46px) scale(.3); } }
 
-.vl-release-copy { display: grid; gap: 8px; }
-.vl-release-copy p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.5; }
-.vl-release-copy .vl-release-name { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-.vl-release-name strong { color: var(--ink); font-size: 2.7rem; font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; }
-.vl-release-name span { padding: 5px 12px; border-radius: var(--shape-full); color: #2b1c00; background: var(--vl-gold); font-size: .8rem; font-weight: 700; line-height: 1.3; }
-.vl-release-copy .vl-release-hint { font-size: .85rem; } /* same tone as the text above: --muted is too faint on the glow */
-
-/* What is new, as chips in a row: round at rest, squarer under the pointer (M3 shape change). */
-.vl-release-chips { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; }
-.vl-release-chips a {
-    display: inline-flex;
-    min-height: 44px;
-    padding: 0 18px 0 14px;
-    flex: 1 1 auto;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border-radius: 22px;
-    color: var(--ink);
-    background: color-mix(in srgb, var(--chip) 16%, transparent);
-    font-size: .92rem;
-    font-weight: 650;
-    white-space: nowrap;
-    transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects);
-}
-.vl-release-chips a::before { width: 18px; aspect-ratio: 1; content: ""; background: var(--chip); clip-path: var(--chip-shape); transition: rotate var(--spring-default-duration) var(--spring-default); }
-.vl-release-chips a:nth-child(1) { --chip: var(--vl-teal); --chip-shape: var(--shape-clover); }
-.vl-release-chips a:nth-child(2) { --chip: var(--vl-pink); --chip-shape: var(--shape-sunny); }
-.vl-release-chips a:nth-child(3) { --chip: var(--vl-lilac); --chip-shape: var(--shape-cookie9); }
-.vl-release-chips a:hover { border-radius: var(--shape-md); background: color-mix(in srgb, var(--chip) 26%, transparent); }
-.vl-release-chips a:active { border-radius: var(--shape-sm); }
-.vl-release-chips a:hover::before { rotate: 90deg; }
-.vl-release-chips a:focus-visible { outline: 2px solid var(--chip); outline-offset: 2px; }
-#wallpapers { scroll-margin-top: 110px; }
-
-/* Three small four-pointed stars in the free corner that glimmer one after another. */
-.vl-release-twinkle { position: absolute; z-index: -1; top: 24px; right: 34px; width: 16px; aspect-ratio: 1; background: #fff3d6; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); animation: vl-twinkle 5s ease-in-out infinite; }
-.vl-release-twinkle:nth-of-type(2) { top: 52px; right: 78px; width: 9px; animation-delay: -1.7s; }
-.vl-release-twinkle:nth-of-type(3) { top: 66px; right: 22px; width: 11px; animation-delay: -3.3s; }
-@keyframes vl-twinkle { 50% { opacity: .25; scale: .6; } }
+.vl-release p { max-width: 27.5rem; margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
+.vl-release .vl-release-version { color: var(--vl-lilac); font-size: .95rem; font-weight: 650; }
+.vl-release-name { margin: 6px 0 14px; color: #fff; font-size: 4.5rem; font-stretch: var(--display-stretch); font-weight: var(--display-weight); letter-spacing: -.005em; line-height: .94; }
+.vl-release .vl-release-hint { margin-top: 8px; font-size: .88rem; }
 
 /* The hero is one column here, so the card is too. */
 @media (max-width: 920px) { .vl-release { grid-column: 1; } }
-/* Phones: the star moves above the text. */
+/* Small windows with two columns: a narrower card, so the star moves in. */
+@media (min-width: 921px) and (max-width: 1120px) { .vl-release { --star-x: 150px; --star-drop: 15px; } }
+/* Phones: the star moves in and its glow gets smaller. */
 @media (max-width: 680px) {
-    .vl-release { --star: 96px; --star-x: 70px; --star-y: 70px; padding: 24px 22px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .vl-release-star { font-size: 1.9rem; }
+    .vl-release { --planet: 900px; --ground: 64px; --star-x: 88px; --star-drop: 9px; padding: 26px 24px calc(var(--ground) + 34px); }
+    .vl-release-name { font-size: 3.9rem; }
+    .vl-release-star::before { width: 120px; height: 120px; }
+    .vl-release-star::after { width: 104px; height: 104px; }
 }
 @media (prefers-reduced-motion: reduce) {
+    .js .vl-release.is-visible .vl-release-star,
     .vl-release-star::before,
-    .vl-release-twinkle { animation: none; }
-    .vl-release-star::after,
-    .vl-release-chips a,
-    .vl-release-chips a::before { transition: none; }
+    .vl-release-star::after { animation: none; }
 }
 
 /* ─── Facts: each with its own little shape ─────────────────────────────── */
