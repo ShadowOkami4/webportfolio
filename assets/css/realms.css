@@ -81,7 +81,6 @@ body.mirrorgate-page::before {
 .mirrorgate-page .detail-badge,
 .mirrorgate-page .journey-status,
 .mirrorgate-page .ledger-status,
-.mirrorgate-page .artwork-note > span,
 .mirrorgate-page .detail-visual-label,
 .mirrorgate-page .mirror-quote cite,
 .mirrorgate-page .detail-stats span { font-family: var(--caps); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
@@ -332,24 +331,15 @@ body.mirrorgate-page::before {
 .ledger-status { display: inline-flex; padding: 5px 12px; border-radius: var(--shape-full); }
 .status-present { color: #a9e6de; background: rgb(75 155 146 / .18); }
 .status-progress { color: #f1d795; background: rgb(180 134 40 / .18); }
-.status-planned { color: #cfc6b3; background: rgb(180 170 150 / .1); }
 
 .mirrorgate-page .code-box { background: #0c0b08; box-shadow: inset 0 0 0 1px var(--gold-soft); }
 .mirrorgate-page .code-box code { color: var(--gold); }
 .mirrorgate-page .copy-code { color: #1d1405; background: var(--gold); font-family: var(--font); }
-.artwork-note { display: grid; margin-top: 16px; padding: 22px 26px; grid-template-columns: 150px 1fr; gap: 24px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container-low); }
-.artwork-note > span { color: var(--gold); }
-.artwork-note p { margin: 0; color: var(--ink-soft); font-size: 1rem; font-style: italic; }
 
 /* ─── The Scriptorium: tools in use, tools on the horizon ────────────────── */
 
 /* Tools in use stand in a row of three; planned ones wait, outlined, below. */
-.tool-groups { display: grid; gap: 40px; }
-.tool-group { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 14px; }
-.tool-group-planned { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.mirrorgate-page .tool-group-title { display: flex; margin: 0 0 4px; grid-column: 1 / -1; align-items: center; gap: 16px; color: var(--gold); font-family: var(--caps); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.mirrorgate-page .tool-group-title::after { height: 1px; flex: 1; content: ""; background: linear-gradient(90deg, var(--gold-soft), transparent); }
-.tool-group-planned .tool-group-title { color: var(--muted); }
+
 .tool-card {
     display: flex;
     min-width: 0;
@@ -362,8 +352,6 @@ body.mirrorgate-page::before {
     transition: border-radius var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default), box-shadow var(--effects-duration) var(--effects);
 }
 .tool-card:hover { border-radius: var(--shape-xxl); box-shadow: inset 0 0 0 1px var(--gold-soft), 0 18px 40px rgb(0 0 0 / .35); translate: 0 -3px; }
-.tool-group-planned .tool-card { background: transparent; box-shadow: none; outline: 1px dashed color-mix(in srgb, var(--gold) 22%, transparent); outline-offset: -1px; }
-.tool-group-planned .tool-card:hover { background: color-mix(in srgb, var(--gold) 4%, transparent); box-shadow: none; }
 .tool-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
 /* Each tool carries a line icon in a gold diamond that softens on hover. */
 .tool-icon {
@@ -379,8 +367,7 @@ body.mirrorgate-page::before {
 }
 .tool-card:hover .tool-icon { clip-path: var(--shape-cookie9); }
 .tool-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tool-group-planned .tool-icon { color: var(--muted); background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent); }
-.tool-card h4 { margin: 20px 0 10px; color: var(--ink); font-family: var(--caps); font-size: 1.5rem; font-weight: 600; }
+.tool-card h3 { margin: 20px 0 10px; color: var(--ink); font-family: var(--caps); font-size: 1.5rem; font-weight: 600; }
 .tool-card p { margin: 0 0 18px; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; }
 .tool-badge { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 0 14px; }
 
@@ -685,8 +672,6 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .journey-card { min-height: 0; }
     .mirrorgate-page .mirrorgate-visual { min-height: 760px; }
     .realm-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tool-group,
-    .tool-group-planned { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 680px) {
@@ -699,7 +684,6 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .mirror-portal { width: 150%; }
     .mirror-quote { right: 18px; bottom: 16px; left: 18px; font-size: 1rem; }
     .mirrorgate-page .detail-stats { grid-template-columns: 1fr; }
-    .artwork-note { grid-template-columns: 1fr; }
     .realm-glance { padding: 22px; grid-template-columns: 1fr; }
     .production { padding: 24px 20px; }
 }
@@ -788,7 +772,7 @@ body.mirrorgate-page::before {
 /* brushed silver headings with the reflected rule */
 .mirrorgate-page h2,
 .mirrorgate-page .journey-card h3,
-.mirrorgate-page .tool-card h4 {
+.mirrorgate-page .tool-card h3 {
     color: var(--silver-hi);
     background: linear-gradient(180deg, var(--silver-hi) 0%, var(--silver-hi) 45%, var(--silver-lo) 100%);
     -webkit-background-clip: text;
@@ -838,7 +822,6 @@ body.mirrorgate-page::before {
 .journey-card,
 .realm-glance,
 .production,
-.artwork-note,
 .tool-card,
 .mirrorgate-page .plan-note,
 .realm-marks li,
@@ -859,11 +842,9 @@ body.mirrorgate-page::before {
 .realm-glance dt { color: var(--silver-lo); }
 .status-present { color: #dde6f1; background: rgb(201 211 224 / .14); }
 .status-progress { color: #f4f7fb; background: rgb(244 247 251 / .12); box-shadow: inset 0 0 0 1px rgb(244 247 251 / .18); }
-.status-planned { color: #9aa6b4; background: rgb(154 166 180 / .08); }
 .mirrorgate-page .code-box { background: #080a10; box-shadow: inset 0 0 0 1px var(--glass-edge); }
 .mirrorgate-page .code-box code { color: var(--silver); }
 .mirrorgate-page .copy-code { background: var(--brushed); }
-.tool-group-planned .tool-card { background: transparent; backdrop-filter: none; box-shadow: none; outline-color: color-mix(in srgb, var(--silver-lo) 25%, transparent); }
 .tool-icon { color: var(--silver-hi); background: linear-gradient(150deg, color-mix(in srgb, var(--silver-hi) 22%, transparent), color-mix(in srgb, var(--silver-lo) 12%, transparent)); }
 .tool-link, .realm-license-link { color: var(--silver); }
 .journey-card::after,
@@ -1083,15 +1064,6 @@ body.mirrorgate-page::before {
 .realm-shards i:nth-child(8n + 7) { --sx: 66.667%; --sy: 100%; }
 .realm-shards i:nth-child(8n) { --sx: 100%; --sy: 100%; }
 
-/* tools: four in use stand two by two, TaleSpire waits alone */
-.tool-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tool-group-planned { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* Phones: one card per row, otherwise the status labels are cut off. */
-@media (max-width: 680px) {
-    .tool-group,
-    .tool-group-planned { grid-template-columns: minmax(0, 1fr); }
-}
-
 /* facts strip: a word instead of a number, and one row of four facts */
 .mirrorgate-page .detail-stats > .stat-word strong { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.35; }
 
@@ -1215,4 +1187,33 @@ body.mirrorgate-page::before {
     .tale > img,
     .upcoming li { transition: none; }
     .tale:hover > img { scale: none; }
+}
+
+/* ─── The Scriptorium: the two tools, side by side ───────────────────── */
+.tool-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* Made by hand: the one light panel on this dark page, so nobody misses it */
+.handmade { display: grid; margin-top: 16px; padding: clamp(28px, 4.4vw, 60px); grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 32px clamp(28px, 5vw, 72px); border-radius: var(--shape-xxl); color: #14171f; background: linear-gradient(135deg, #f6f8fc, #cfd8e5 58%, #b4bfcf); }
+.handmade-mark { display: grid; width: 72px; height: 72px; margin-bottom: 20px; place-items: center; clip-path: var(--shape-cookie9); color: #f2f5fa; background: #1b2030; }
+.handmade-mark svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mirrorgate-page .handmade h3 { margin: 0 0 16px; color: #14171f; font: 600 clamp(2.3rem, 5vw, 4rem)/1.04 var(--caps); text-wrap: balance; }
+.mirrorgate-page .handmade-lead { margin: 0 0 12px; color: #14171f; font-size: clamp(1.35rem, 2.1vw, 1.7rem); line-height: 1.35; text-wrap: pretty; }
+.mirrorgate-page .handmade-by { margin: 0; color: #232936; font-size: 1.15rem; line-height: 1.5; }
+.handmade-ai { padding: clamp(22px, 2.6vw, 32px); border-radius: var(--shape-xl); background: rgb(255 255 255 / .5); }
+.mirrorgate-page .handmade-ai h4 { margin: 0 0 14px; color: #14171f; font: 600 1.3rem/1.25 var(--caps); }
+.handmade-ai ul { display: grid; margin: 0; padding: 0; gap: 10px; list-style: none; }
+.handmade-ai li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; color: #262c39; font-size: 1.12rem; line-height: 1.4; }
+/* a small tick in front of each task */
+.handmade-ai li::before { width: 11px; height: 6px; margin: 8px 0 0 5px; content: ""; rotate: -45deg; border-bottom: 2px solid #4a5470; border-left: 2px solid #4a5470; }
+
+@media (max-width: 860px) {
+    .tool-pair,
+    .handmade { grid-template-columns: minmax(0, 1fr); }
+    .handmade { border-radius: 36px; }
+}
+
+/* medium widths: the label column is narrow, so long German labels get smaller type to stay clear of the title */
+@media (min-width: 761px) and (max-width: 1240px) {
+    .mirrorgate-page .detail-section-head .section-label { gap: 9px; font-size: .64rem; letter-spacing: .05em; }
+    .mirrorgate-page .detail-section-head .section-label span { width: 42px; height: 42px; }
 }
