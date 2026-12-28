@@ -610,33 +610,38 @@
 .project-bigify .project-open { color: #2a1b40; background: linear-gradient(120deg, #c49bff, #ab73ff 38%, #ff8ad0); box-shadow: 0 8px 24px -8px rgb(255 138 208 / .7); }
 .project-bigify .project-number { background: linear-gradient(150deg, #f1e6ff, #ab73ff 50%, #ff8ad0); }
 @media (prefers-reduced-motion: reduce) { .bigify-card-glow i { animation: none; } }
-/* The Mirrored Realms: one whole mirror, two worlds. On top the material realm, below the broken
-   other side of the Mirrorgate, upside down like a reflection. The islands and crystals around
-   the mirror float slowly; on hover they move further apart. */
+/* The Mirrored Realms: a glass d20 above a cracked mirror. The die shows a 20, its broken
+   reflection a 1. The die and the reflection float exactly against each other, like in a real
+   mirror; on hover they move further apart and the splinters spread. */
 .mirrorgate-media {
     background:
         radial-gradient(1.5px 1.5px at 9% 24%, #fff, transparent), radial-gradient(1px 1px at 21% 11%, rgb(255 255 255 / .8), transparent),
         radial-gradient(1px 1px at 17% 46%, rgb(255 255 255 / .7), transparent), radial-gradient(1.5px 1.5px at 72% 17%, #fff, transparent),
         radial-gradient(1px 1px at 84% 34%, rgb(255 255 255 / .8), transparent), radial-gradient(1px 1px at 93% 47%, rgb(255 255 255 / .6), transparent),
         radial-gradient(1px 1px at 28% 30%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 66% 8%, rgb(255 255 255 / .6), transparent),
-        radial-gradient(42% 58% at 50% 30%, rgb(201 211 224 / .26), transparent),
-        radial-gradient(46% 56% at 50% 74%, rgb(138 107 220 / .5), transparent),
+        radial-gradient(42% 58% at 50% 30%, rgb(201 211 224 / .1), transparent),
+        radial-gradient(46% 50% at 50% 70%, rgb(138 107 220 / .24), transparent),
         #07080e;
 }
 .mirrorgate-media::after { display: none; }
 .mirror-card-art { position: absolute; inset: 0; overflow: hidden; container-type: size; }
-/* As tall as the picture, but never wider than it; the splinters may reach the edge. */
-.mirror-card-glass { position: absolute; top: 50%; left: 50%; height: min(98cqh, 98cqw); aspect-ratio: 640 / 608; translate: -50% -50%; }
-.mirror-card-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The two layers of pieces float against each other. They spread from the middle of the broken half. */
-.mirror-card-layer-piece { transform-origin: 50% 66%; animation: mirror-float 8s ease-in-out infinite alternate; transition: scale var(--spring-slow-duration) var(--spring-slow); }
-.mirror-card-layer-piece + .mirror-card-layer-piece { animation-duration: 10s; animation-direction: alternate-reverse; }
-.project:hover .mirror-card-layer-piece { scale: 1.07; }
-@keyframes mirror-float { from { translate: 0 -.5%; } to { translate: 0 1%; } }
+/* The box around the four pictures: as tall as the card's picture area. They fade out at the sides, so they may be wider than it. */
+.mirror-card-glass { position: absolute; top: 50%; left: 50%; height: min(100cqh, 120cqw); aspect-ratio: 1664 / 1216; translate: -50% -50%; }
+.mirror-card-layer { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform var(--spring-slow-duration) var(--spring-slow), scale var(--spring-slow-duration) var(--spring-slow); }
+.mirror-card-layer-whole { animation: die-float 7s ease-in-out infinite alternate; }
+.mirror-card-layer-broken { animation: die-float-mirrored 7s ease-in-out infinite alternate; }
+.mirror-card-layer-splinters { transform-origin: 51% 71%; animation: die-float-mirrored 10s ease-in-out infinite alternate-reverse; }
+.project:hover .mirror-card-layer-whole { transform: translateY(-1.6%); }
+.project:hover .mirror-card-layer-broken { transform: translateY(1.6%); }
+.project:hover .mirror-card-layer-splinters { scale: 1.1; }
+@keyframes die-float { from { translate: 0 .5%; } to { translate: 0 -1%; } }
+@keyframes die-float-mirrored { from { translate: 0 -.5%; } to { translate: 0 1%; } }
 .project-mirrorgate .project-open { color: #10141c; background: linear-gradient(180deg, #ffffff 0%, #dfe6ef 22%, #aab6c5 50%, #e8eef5 74%, #9aa6b4 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4), 0 8px 24px -8px rgb(201 211 224 / .6); }
 .project-mirrorgate .project-number { background: linear-gradient(150deg, #fff 0 22%, #d5dde7 23% 50%, #9eaabb 51% 100%); }
 .project-mirrorgate .project-extra { padding-left: 14px; border-left: 2px solid var(--project-accent); color: var(--muted); font-size: .95rem; }
-@media (prefers-reduced-motion: reduce) { .mirror-card-layer-piece { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+    .mirror-card-layer { transition: none; animation: none; }
+}
 
 /* ═══ Contact ════════════════════════════════════════════════════════════════ */
 
@@ -1034,7 +1039,7 @@
     /* Everything sits a bit higher, so the button has its own space under the laptop. */
     .void-card-art { --horizon: 38%; }
     .void-card-laptop { bottom: 11%; left: 50%; width: min(80cqw, 92cqh); }
-    .mirror-card-glass { left: 40%; } /* beside the button, not under it */
+    .mirror-card-glass { left: 38%; } /* beside the label and the button, not under them */
     .contact-channels { grid-template-columns: 1fr; }
     .contact-compose { border-radius: var(--shape-xl-inc); }
     /* The clock stacks again: title, dial, text. */

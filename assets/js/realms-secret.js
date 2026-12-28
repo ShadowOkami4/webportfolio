@@ -1,9 +1,9 @@
-// The Mirrored Realms: a secret in the hero mirror.
-// Move over the glass and a faint reflection follows you, mirrored. Hold
+// The Mirrored Realms: a secret in the hero picture (the glass die over the mirror).
+// Move over the picture and a faint reflection follows you, mirrored. Hold
 // still long enough and it stops following: it keeps moving on its own,
-// comes to the middle of the glass and breaks it from the inside.
-// Touch: press and hold the glass. Keyboard: focus the mirror and press
-// Enter. The glass remembers being broken.
+// goes into the whole die and breaks it from the inside.
+// Touch: press and hold the picture. Keyboard: focus it and press
+// Enter. The die remembers being broken.
 (() => {
     'use strict';
     const portal = document.querySelector('.mirror-portal');
@@ -28,9 +28,9 @@
         if (awake) return;
         awake = true;
         window.clearTimeout(stillTimer);
-        // The reflection takes over: it drifts to the centre, then breaks out.
+        // The reflection takes over: it drifts into the whole die, then breaks out.
         portal.classList.add('is-watched', 'is-waking');
-        place(58, 34);
+        place(50, 28);
         window.setTimeout(() => {
             portal.classList.remove('remembers', 'is-waking');
             portal.classList.add('is-cracked');

@@ -370,7 +370,7 @@
         'Enter the vault ↗': 'Das Archiv betreten ↗',
         'Read the records ↓': 'Die Aufzeichnungen lesen ↓',
         'Obsidian vault': 'Obsidian-Vault',
-        'An abstract mirror doorway leading into the Library of Kagami': 'Ein abstraktes Spiegeltor, das in die Bibliothek von Kagami führt',
+        'A glass d20 showing a 20 floats above a cracked mirror; its broken reflection shows a 1': 'Ein W20 aus Glas zeigt eine 20 und schwebt über einem gesprungenen Spiegel; sein zerbrochenes Spiegelbild zeigt eine 1',
         'Open the archive': 'Das Archiv öffnen',
         'Enter through': 'Betritt es durch',
         'Obsidian.': 'Obsidian.',

@@ -168,16 +168,28 @@ body.mirrorgate-page::before {
     box-shadow: inset 0 0 0 1px var(--gold-soft), var(--shadow);
 }
 .mirrorgate-visual::before { display: none; }
-.mirror-portal { position: absolute; top: 43%; left: 50%; width: min(96%, 660px); aspect-ratio: 640 / 608; transform: translate(-50%, -50%); }
-.mirror-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The islands and crystals around the mirror: two layers that float against each other. */
-.mirror-art-piece { animation: mirror-float 8s ease-in-out infinite alternate; }
-.mirror-art-piece + .mirror-art-piece { animation-duration: 10s; animation-direction: alternate-reverse; }
-@keyframes mirror-float { from { translate: 0 -.5%; } to { translate: 0 1%; } }
-@media (prefers-reduced-motion: reduce) { .mirror-art-piece { animation: none; } }
-/* The glass on top of the pictures, cut to the inside of the frame in mirror.svg. */
-.mirror-surface { position: absolute; inset: 0; clip-path: polygon(29.4% 38.2%, 29.8% 33.2%, 31.1% 28.8%, 33.1% 24.8%, 35.7% 21.2%, 38.8% 18.1%, 42.3% 15.3%, 46.1% 12.8%, 50% 10.6%, 53.9% 12.8%, 57.7% 15.3%, 61.2% 18.1%, 64.3% 21.2%, 66.9% 24.8%, 68.9% 28.8%, 70.2% 33.2%, 70.6% 38.2%, 70.6% 88.5%, 29.4% 88.5%); }
-.mirror-surface i { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / .1) 49%, transparent 57%); animation: mirror-sheen 7s ease-in-out infinite; }
+.mirror-portal { position: absolute; top: 43%; left: 50%; width: min(128%, 880px); aspect-ratio: 1664 / 1216; transform: translate(-50%, -50%); }
+.mirror-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The die and its broken reflection float exactly against each other, like in a real mirror. */
+.mirror-art-whole { animation: die-float 7s ease-in-out infinite alternate; }
+.mirror-art-broken { animation: die-float-mirrored 7s ease-in-out infinite alternate; }
+.mirror-art-splinters { animation: die-float-mirrored 10s ease-in-out infinite alternate-reverse; }
+@keyframes die-float { from { translate: 0 .5%; } to { translate: 0 -1%; } }
+@keyframes die-float-mirrored { from { translate: 0 -.5%; } to { translate: 0 1%; } }
+@media (prefers-reduced-motion: reduce) { .mirror-art { animation: none; } }
+/* The area that reacts to the visitor: an oval around the die, the mirror and the reflection. */
+.mirror-surface { position: absolute; inset: 0; clip-path: ellipse(27% 46% at 50% 50%); }
+/* A streak of light that runs over the whole die. The box and its cut follow the outline of the die in die-whole.webp. */
+.mirror-surface i {
+    position: absolute;
+    top: 10%;
+    left: 37.6%;
+    width: 24.9%;
+    height: 35.7%;
+    clip-path: polygon(48% 0, 92.7% 16%, 100% 69%, 52% 100%, 10% 78%, 0 28%);
+    background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / .26) 50%, transparent 58%) 120% 0 / 300% 100% no-repeat;
+    animation: mirror-sheen 7s ease-in-out infinite;
+}
 .mirror-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 14px var(--teal); animation: blink 2.4s ease-in-out infinite alternate; }
 .mirror-star-one { top: 12%; left: 5%; }
 .mirror-star-two { top: 25%; right: 7%; animation-delay: -.7s; }
@@ -186,27 +198,16 @@ body.mirrorgate-page::before {
 .mirror-quote cite { display: block; margin-top: 10px; color: var(--muted); font-style: normal; }
 .mirrorgate-page .detail-visual-label { color: color-mix(in srgb, var(--gold) 60%, transparent); }
 @keyframes mirror-sheen {
-    0%, 24% { opacity: 0; transform: translateX(-90%); }
-    30% { opacity: 1; }
-    68% { opacity: 1; transform: translateX(90%); }
-    74%, 100% { opacity: 0; transform: translateX(90%); }
+    0%, 24% { background-position: 120% 0; }
+    68%, 100% { background-position: -20% 0; }
 }
 
-/* The d20 floating beside the upper half of the mirror. */
+/* The flat d20 at the foot of the page; die3d.js replaces it with a real 3D die. */
 .realm-d20 { width: 86px; height: 86px; overflow: visible; }
 .realm-d20 .d20-face { fill: color-mix(in srgb, var(--gold) 16%, #120f0a); }
 .realm-d20 .d20-edge { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linejoin: round; }
 /* Sized to stay inside the centre triangle, also for two-digit rolls. */
 .realm-d20 text { fill: var(--gold); font-family: var(--caps); font-size: 11.5px; font-weight: 800; text-anchor: middle; }
-.mirrorgate-visual .realm-d20 {
-    position: absolute;
-    top: 24%;
-    left: calc(50% + min(33%, 280px));
-    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--gold) 35%, transparent));
-    transform: translate(-50%, -50%);
-    animation: d20-hover 6s ease-in-out infinite;
-}
-@keyframes d20-hover { 50% { transform: translate(-50%, calc(-50% - 10px)) rotate(8deg); } }
 
 /* ─── Ability scores (project facts) ─────────────────────────────────────── */
 
@@ -640,13 +641,13 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
 .mirror-inscription text { fill: color-mix(in srgb, var(--gold) 42%, transparent); font-family: var(--caps); font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 @keyframes inscription-turn { to { rotate: 360deg; } }
 
-/* Rings spread over the mirror's surface, as if something stirred behind it. */
+/* Rings spread over the mirror between the two dice, as if something stirred behind it. They are flat, because the mirror lies on the floor. */
 .mirror-surface b {
     position: absolute;
-    top: 42%;
+    top: 49.3%;
     left: 50%;
     width: 34%;
-    aspect-ratio: 1;
+    aspect-ratio: 5;
     border: 1px solid color-mix(in srgb, var(--teal) 55%, transparent);
     border-radius: 50%;
     opacity: 0;
@@ -757,8 +758,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .mirrorgate-page .detail-title { font-size: clamp(3.2rem, 15vw, 4.6rem); }
     .mirrorgate-page .detail-lead { font-size: 1.12rem; }
     .mirrorgate-visual { min-height: 520px; border-radius: 38% 38% var(--shape-xl) var(--shape-xl); }
-    .mirror-portal { width: 106%; top: 39%; }
-    .mirrorgate-visual .realm-d20 { top: 24%; left: 86%; width: 54px; height: 54px; }
+    .mirror-portal { width: 138%; top: 39%; }
     .mirror-quote { right: 18px; bottom: 44px; left: 18px; font-size: 1rem; }
     .mirrorgate-page .detail-stats { grid-template-columns: 1fr; }
     .vault-entry-copy { padding: 26px 22px; }
@@ -946,17 +946,16 @@ body.mirrorgate-page::before {
 .journey-card::after,
 .tool-card::after { background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--silver-hi) 14%, transparent) 48%, color-mix(in srgb, var(--silver) 8%, transparent) 52%, transparent 65%); }
 
-/* ─── The mirror: silver realm above, amethyst realm below (mirror.svg) ── */
+/* ─── The mirror: silver realm above, amethyst realm below (the die-*.webp pictures) ── */
 .mirrorgate-visual { background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--silver) 12%, transparent), transparent 40%), radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--amethyst) 8%, transparent), transparent 30%), linear-gradient(160deg, #10141d, #07090e); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow); }
 .mirror-surface b { border-color: color-mix(in srgb, var(--silver-hi) 45%, transparent); }
-.mirror-surface i { background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / .16) 49%, transparent 57%); z-index: 1; }
+.mirror-surface i { z-index: 1; }
 .mirror-star { background: var(--silver-hi); box-shadow: 0 0 14px var(--silver); }
 .mirror-inscription text { fill: color-mix(in srgb, var(--silver) 46%, transparent); }
 .mirrorgate-page .detail-visual-label { color: color-mix(in srgb, var(--silver) 55%, transparent); }
 .realm-d20 .d20-face { fill: color-mix(in srgb, var(--silver) 14%, #0d1018); }
 .realm-d20 .d20-edge { stroke: var(--silver-hi); }
 .realm-d20 text { fill: var(--silver-hi); }
-.mirrorgate-visual .realm-d20 { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--silver) 45%, transparent)); }
 .mirror-quote { color: var(--silver); }
 .realm-map-frame { background: #080a10; }
 .realm-map-switch { background: rgb(12 15 22 / .82); }
@@ -967,7 +966,7 @@ body.mirrorgate-page::before {
    and it cracks; behind the crack the Professor left a note in mirror
    writing, and a way to step through to the other side of the page. */
 .mirror-portal { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.mirror-portal:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 10px; border-radius: 50%; }
+.mirror-portal:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: -40px; border-radius: 50%; }
 .mirror-portal.is-knocked { animation: mirror-knock 380ms ease-out; }
 @keyframes mirror-knock {
     0%, 100% { translate: 0 0; }
@@ -976,13 +975,18 @@ body.mirrorgate-page::before {
     70% { translate: -1px 0; }
 }
 .mirror-portal.is-knocked .mirror-surface b { animation: mirror-ripple 1.4s ease-out 1; }
-/* The crack covers the glass, not the whole picture. */
-.mirror-crack { position: absolute; top: 10%; left: 29.4%; z-index: 2; width: 41.2%; height: 78.5%; pointer-events: none; }
+/* The crack covers the whole die, cut to its outline, and floats with it. Same box as the streak of light above. */
+.mirror-crack { position: absolute; top: 10%; left: 37.6%; z-index: 2; width: 24.9%; height: 35.7%; clip-path: polygon(48% 0, 92.7% 16%, 100% 69%, 52% 100%, 10% 78%, 0 28%); pointer-events: none; animation: die-float-crack 7s ease-in-out infinite alternate; }
+/* The same way as die-float, but in shares of this smaller box. */
+@keyframes die-float-crack { from { translate: 0 1.4%; } to { translate: 0 -2.8%; } }
+@media (prefers-reduced-motion: reduce) { .mirror-crack { animation: none; } }
 .mirror-crack path { fill: none; stroke: #f4f7fb; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgb(255 255 255 / .8)); transition: stroke-dashoffset 900ms cubic-bezier(.2, .8, .2, 1); }
 .mirror-crack path:nth-child(n + 4) { stroke-width: .7; opacity: .8; transition-delay: 220ms; }
 .mirror-portal.remembers .mirror-crack path { stroke-dashoffset: 0; opacity: .14; filter: none; transition: none; }
 .mirror-portal.is-cracked .mirror-crack path { stroke-dashoffset: 0; opacity: 1; }
 .mirror-portal.is-cracked .mirror-surface { animation: mirror-flash 900ms ease-out; }
+/* The die itself lights up when it breaks (it keeps floating meanwhile). */
+.mirror-portal.is-cracked .mirror-art-whole { animation: die-float 7s ease-in-out infinite alternate, mirror-flash 900ms ease-out; }
 @keyframes mirror-flash { 0% { filter: brightness(2.4); } 100% { filter: none; } }
 
 .mirror-secret {
@@ -1035,6 +1039,7 @@ html.is-through .mirror-secret { transform: scaleX(-1); }
 
 @media (prefers-reduced-motion: reduce) {
     .mirror-portal.is-knocked,
+    .mirror-portal.is-cracked .mirror-art-whole,
     .mirror-portal.is-cracked .mirror-surface { animation: none; }
     .mirror-crack path,
     .mirror-secret,
@@ -1537,7 +1542,7 @@ html.is-through .mirror-whisper::before {
     top: var(--ry, 46%);
     left: var(--rx, 50%);
     z-index: 1;
-    width: 12%;
+    width: 7.5%;
     aspect-ratio: .7;
     translate: -50% -50%;
     background:
