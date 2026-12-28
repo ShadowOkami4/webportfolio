@@ -170,13 +170,13 @@ body.mirrorgate-page::before {
 .mirrorgate-visual::before { display: none; }
 .mirror-portal { position: absolute; top: 43%; left: 50%; width: min(96%, 660px); aspect-ratio: 640 / 608; transform: translate(-50%, -50%); }
 .mirror-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* The loose pieces and islands of the broken side: two layers that float against each other. */
+/* The islands and crystals around the mirror: two layers that float against each other. */
 .mirror-art-piece { animation: mirror-float 8s ease-in-out infinite alternate; }
 .mirror-art-piece + .mirror-art-piece { animation-duration: 10s; animation-direction: alternate-reverse; }
 @keyframes mirror-float { from { translate: 0 -.5%; } to { translate: 0 1%; } }
 @media (prefers-reduced-motion: reduce) { .mirror-art-piece { animation: none; } }
 /* The glass on top of the pictures, cut to the inside of the frame in mirror.svg. */
-.mirror-surface { position: absolute; inset: 0; clip-path: polygon(29.4% 38.2%, 29.8% 33.2%, 31.1% 28.8%, 33.1% 24.8%, 35.7% 21.2%, 38.8% 18.1%, 42.3% 15.3%, 46.1% 12.8%, 50% 10.6%, 53.9% 12.8%, 57.7% 15.3%, 61.2% 18.1%, 64.3% 21.2%, 66.9% 24.8%, 68.9% 28.8%, 70.2% 33.2%, 70.6% 38.2%, 70.6% 84.2%, 68% 89%, 64.4% 85.5%, 60% 90.1%, 56.1% 86.7%, 51.9% 90.8%, 47.5% 87%, 42.8% 90%, 38.4% 86%, 33.9% 89.3%, 29.4% 84%); }
+.mirror-surface { position: absolute; inset: 0; clip-path: polygon(29.4% 38.2%, 29.8% 33.2%, 31.1% 28.8%, 33.1% 24.8%, 35.7% 21.2%, 38.8% 18.1%, 42.3% 15.3%, 46.1% 12.8%, 50% 10.6%, 53.9% 12.8%, 57.7% 15.3%, 61.2% 18.1%, 64.3% 21.2%, 66.9% 24.8%, 68.9% 28.8%, 70.2% 33.2%, 70.6% 38.2%, 70.6% 88.5%, 29.4% 88.5%); }
 .mirror-surface i { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / .1) 49%, transparent 57%); animation: mirror-sheen 7s ease-in-out infinite; }
 .mirror-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 14px var(--teal); animation: blink 2.4s ease-in-out infinite alternate; }
 .mirror-star-one { top: 12%; left: 5%; }
@@ -192,7 +192,7 @@ body.mirrorgate-page::before {
     74%, 100% { opacity: 0; transform: translateX(90%); }
 }
 
-/* The d20 floating beside the whole half of the mirror. */
+/* The d20 floating beside the upper half of the mirror. */
 .realm-d20 { width: 86px; height: 86px; overflow: visible; }
 .realm-d20 .d20-face { fill: color-mix(in srgb, var(--gold) 16%, #120f0a); }
 .realm-d20 .d20-edge { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linejoin: round; }
@@ -757,7 +757,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .mirrorgate-page .detail-title { font-size: clamp(3.2rem, 15vw, 4.6rem); }
     .mirrorgate-page .detail-lead { font-size: 1.12rem; }
     .mirrorgate-visual { min-height: 520px; border-radius: 38% 38% var(--shape-xl) var(--shape-xl); }
-    .mirror-portal { width: 116%; top: 39%; }
+    .mirror-portal { width: 106%; top: 39%; }
     .mirrorgate-visual .realm-d20 { top: 24%; left: 86%; width: 54px; height: 54px; }
     .mirror-quote { right: 18px; bottom: 44px; left: 18px; font-size: 1rem; }
     .mirrorgate-page .detail-stats { grid-template-columns: 1fr; }
@@ -977,7 +977,7 @@ body.mirrorgate-page::before {
 }
 .mirror-portal.is-knocked .mirror-surface b { animation: mirror-ripple 1.4s ease-out 1; }
 /* The crack covers the glass, not the whole picture. */
-.mirror-crack { position: absolute; top: 10%; left: 29.4%; z-index: 2; width: 41.2%; height: 80%; pointer-events: none; }
+.mirror-crack { position: absolute; top: 10%; left: 29.4%; z-index: 2; width: 41.2%; height: 78.5%; pointer-events: none; }
 .mirror-crack path { fill: none; stroke: #f4f7fb; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgb(255 255 255 / .8)); transition: stroke-dashoffset 900ms cubic-bezier(.2, .8, .2, 1); }
 .mirror-crack path:nth-child(n + 4) { stroke-width: .7; opacity: .8; transition-delay: 220ms; }
 .mirror-portal.remembers .mirror-crack path { stroke-dashoffset: 0; opacity: .14; filter: none; transition: none; }

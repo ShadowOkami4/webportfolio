@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="96 0 640 608" width="640" height="608">
-  <!-- The Mirrored Realms: the mirror. Above: the whole world, a castle under the full moon in a clean
-       silver frame. Below, upside down like a reflection: the other side of the Mirrorgate, in pieces:
-       flying islands, the same castle broken into four pieces, a breaking moon. The loose parts are in
-       mirror-pieces-a.svg and mirror-pieces-b.svg; all three have the same size and lie on top of each
-       other (homepage card: home.css, project page: realms.css, link preview: tools/og-card.html).  -->
+  <!-- The Mirrored Realms: one whole mirror, two worlds. Above: the material realm, a castle under the full
+       moon. Below, upside down like a reflection: the other side of the Mirrorgate, in pieces: flying
+       islands, the same castle broken into four, a breaking moon. Between them lies the gate itself, a
+       glowing water surface where one world fades into the other. The islands and crystals around the
+       mirror are in mirror-pieces-a.svg and mirror-pieces-b.svg; all three have the same size and lie on
+       top of each other (homepage card: home.css, project page: realms.css, link preview: tools/og-card.html).  -->
   <defs>
     <linearGradient id="sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#c9d3e0"/><stop offset=".55" stop-color="#6f7b8b"/><stop offset=".78" stop-color="#dfe6ee"/><stop offset="1" stop-color="#8d99a9"/></linearGradient>
     <linearGradient id="su" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1322"/><stop offset=".55" stop-color="#344566"/><stop offset="1" stop-color="#b9c9e0"/></linearGradient>
@@ -11,12 +12,17 @@
     <linearGradient id="wf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1eaff" stop-opacity=".95"/><stop offset="1" stop-color="#c3b1ff" stop-opacity="0"/></linearGradient>
     <radialGradient id="mg"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <radialGradient id="dg"><stop offset="0" stop-color="#c39bff" stop-opacity=".6"/><stop offset="1" stop-color="#c39bff" stop-opacity="0"/></radialGradient>
-    <clipPath id="in"><path d="M284 511V232C284 147.6 348 98 416 64.2C484 98 548 147.6 548 232L548 512 531 541 508 520 480 548 455 527 428 552 400 529 370 547 342 523 313 543 284 511Z"/></clipPath>
+    <!-- the light of the gate: strongest on the surface (y = 304), fading into both worlds -->
+    <linearGradient id="ga" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="0" y2="386"><stop offset="0" stop-color="#6d55c4" stop-opacity="0"/><stop offset=".28" stop-color="#6d55c4" stop-opacity=".34"/><stop offset=".453" stop-color="#7a60d2"/><stop offset=".56" stop-color="#7a60d2" stop-opacity=".7"/><stop offset="1" stop-color="#7a60d2" stop-opacity="0"/></linearGradient>
+    <radialGradient id="gl"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e3d8ff" stop-opacity=".75"/><stop offset="1" stop-color="#c3b1ff" stop-opacity="0"/></radialGradient>
+    <!-- violet that climbs into the lower half of the frame -->
+    <linearGradient id="fv" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="580"><stop offset="0" stop-color="#7f5fe0" stop-opacity="0"/><stop offset="1" stop-color="#7f5fe0" stop-opacity=".42"/></linearGradient>
+    <linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f4f8"/><stop offset=".45" stop-color="#b9c3d0"/><stop offset="1" stop-color="#76819a"/></linearGradient>
+    <clipPath id="in"><path d="M284 538V232C284 147.6 348 98 416 64.2C484 98 548 147.6 548 232V538Z"/></clipPath>
     <clipPath id="lo"><path d="M0 304H832V608H0Z"/></clipPath>
-    <clipPath id="tp"><path d="M0 0H832V304H0Z"/></clipPath>
   </defs>
   <g clip-path="url(#in)">
-    <!-- the whole world -->
+    <!-- the material realm -->
     <rect x="250" y="30" width="332" height="274" fill="url(#su)"/><g fill="#fff"><circle cx="372" cy="120" r="0.9"/><circle cx="395" cy="92" r="0.9"/><circle cx="340" cy="170" r="1.2"/><circle cx="440" cy="112" r="1.3"/><circle cx="318" cy="200" r="1.1"/><circle cx="505" cy="205" r="0.9"/><circle cx="360" cy="146" r="1"/><circle cx="418" cy="76" r="1.4"/></g>
 <circle cx="486" cy="168" r="70" fill="url(#mg)"/><circle cx="486" cy="168" r="25" fill="#fff"/><circle cx="479" cy="162" r="4.500" fill="#dde5ef"/><circle cx="493" cy="175" r="3" fill="#dde5ef"/>
 <path fill="#8497b6" d="M250 304V246L286 212 306 234 334 196 362 232 392 214 424 240 462 206 494 238 524 214 582 250V304Z"/><path fill="#cfdaea" d="M334 196 346 212 337 209 330 214 324 209ZM462 206 473 219 464 216 457 221 451 217Z"/>
@@ -39,12 +45,17 @@
 <path fill="#a48be8" d="M426 82L431.6 79.9 462 80.2 466 82 461.2 85 430 85Z"/>
 <path fill="#4a3490" d="M428 83.8L434 94.6 438 97 443.6 112 446 84.4Z"/><path fill="#33226b" d="M442 84.4L443.6 112 450.8 100 453.2 84.4Z"/><path fill="#23154e" d="M452.4 84.4L450.8 100 456.4 95.8 464 83.8Z"/><path fill="#150a30" d="M437 79V68h4l2-8 4 8h6v11Z"/>
 <path fill="#a48be8" d="M352 96l7.2 -4 4.8 7.2 -6.4 5.6Z"/><path fill="#7c5fd0" d="M452 124l6.3 -3.5 4.2 6.3 -5.6 4.9Z"/><path fill="#a48be8" d="M476 206l5.4 -3 3.6 5.4 -4.8 4.2Z"/><path fill="#a48be8" d="M462 268l5.4 -3 3.6 5.4 -4.8 4.2Z"/><path fill="#7c5fd0" d="M296 216l5.4 -3 3.6 5.4 -4.8 4.2Z"/></g></g>
-    <!-- the broken line between them, and the cracks -->
-    <path d="M250 304H352L362 299 372 309 384 304H470L478 311 488 300 498 304H582" fill="none" stroke="#fff" stroke-width="2.5"/>
-    <path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.4" d="M368 304 346 334 322 352 326 400 308 446 318 486 313 543M322 352 284 344M480 306 494 344 480 384 506 424 498 470 508 520M494 344 530 362 562 356"/>
+    <!-- the gate: light, ripples, the moon's glitter and sparks rising from the other side -->
+    <path fill="url(#ga)" d="M250 236H582V386H250Z"/>
+    <path fill="url(#gl)" fill-opacity="0.95" d="M240 304Q416 299 592 304 416 309 240 304Z"/><path fill="url(#gl)" fill-opacity="0.6" d="M276 314Q350 311.6 424 314 350 316.4 276 314Z"/><path fill="url(#gl)" fill-opacity="0.5" d="M380 322Q470 319.4 560 322 470 324.6 380 322Z"/><path fill="url(#gl)" fill-opacity="0.4" d="M278 330Q330 328 382 330 330 332 278 330Z"/><path fill="url(#gl)" fill-opacity="0.3" d="M380 338Q440 336 500 338 440 340 380 338Z"/><path fill="url(#gl)" fill-opacity="0.45" d="M300 296Q360 294.2 420 296 360 297.8 300 296Z"/>
+    <rect x="477" y="297.1" width="18" height="1.8" rx=".9" fill="#fff" fill-opacity="0.45"/><rect x="475" y="301.1" width="30" height="1.8" rx=".9" fill="#fff" fill-opacity="0.8"/><rect x="464" y="308.1" width="40" height="1.8" rx=".9" fill="#fff" fill-opacity="0.75"/><rect x="476" y="314.1" width="30" height="1.8" rx=".9" fill="#fff" fill-opacity="0.55"/><rect x="475" y="320.1" width="20" height="1.8" rx=".9" fill="#fff" fill-opacity="0.38"/><rect x="483" y="326.1" width="12" height="1.8" rx=".9" fill="#fff" fill-opacity="0.22"/>
+    <g fill="#e3d8ff" fill-opacity=".85"><path d="M318 281.92l2.4 4.08-2.4 4.08-2.4-4.08Z"/><path d="M352 269.11l1.7 2.8899999999999997-1.7 2.8899999999999997-1.7-2.8899999999999997Z"/><path d="M446 276.6l2 3.4-2 3.4-2-3.4Z"/><path d="M534 279.92l2.4 4.08-2.4 4.08-2.4-4.08Z"/><path d="M300 259.45l1.5 2.55-1.5 2.55-1.5-2.55Z"/><path d="M410 289.28l1.6 2.72-1.6 2.72-1.6-2.72Z"/><path d="M556 259.28l1.6 2.72-1.6 2.72-1.6-2.72Z"/></g>
   </g>
-  <path d="M548 512 531 541 508 520 480 548 455 527 428 552 400 529 370 547 342 523 313 543 284 511" fill="none" stroke="#e6dcff" stroke-opacity=".8" stroke-width="1.6"/>
-  <!-- the frame, whole on this side -->
-  <g clip-path="url(#tp)"><path d="M277 545V232C277 144.8 348 91 416 55.1C484 91 555 144.8 555 232V545Z" fill="none" stroke="url(#sv)" stroke-width="14"/><path d="M288 534V232C288 149.2 348 102 416 69.4C484 102 544 149.2 544 232V534Z" fill="none" stroke="#dfe6ee" stroke-width="1.5"/></g>
+  <!-- the frame, whole all the way round, on a stepped base -->
+  <g><path fill="url(#pl)" d="M258 551H574L582 565H250Z"/><path fill="url(#pl)" d="M242 565H590L598 581H234Z"/></g>
+  <path d="M277 545V232C277 144.8 348 91 416 55.1C484 91 555 144.8 555 232V545Z" fill="none" stroke="url(#sv)" stroke-width="14"/><path d="M288 534V232C288 149.2 348 102 416 69.4C484 102 544 149.2 544 232V534Z" fill="none" stroke="#dfe6ee" stroke-opacity=".8" stroke-width="1.5"/>
+  <path d="M277 545V232C277 144.8 348 91 416 55.1C484 91 555 144.8 555 232V545Z" fill="none" stroke="url(#fv)" stroke-width="14"/><path fill="url(#fv)" d="M258 551H574L582 565H590L598 581H234L242 565H250Z"/>
+  <!-- half silver, half amethyst: the stones that hold the gate -->
+  <path fill="#fff" d="M277 288 288 304H266Z"/><path fill="#9aa6b4" d="M277 288 288 304H277Z"/><path fill="#a48be8" d="M266 304H288L277 320Z"/><path fill="#5f47a8" d="M277 304H288L277 320Z"/><path fill="#fff" d="M555 288 566 304H544Z"/><path fill="#9aa6b4" d="M555 288 566 304H555Z"/><path fill="#a48be8" d="M544 304H566L555 320Z"/><path fill="#5f47a8" d="M555 304H566L555 320Z"/>
   <g fill="none" stroke="url(#sv)" stroke-width="5" stroke-linecap="round"><path d="M416 46C388 40 362 52 358 76 356 92 374 96 378 82M416 46C444 40 470 52 474 76 476 92 458 96 454 82M271 250C244 243 236 270 250 281 263 287 270 274 259 267M561 250C588 243 596 270 582 281 569 287 562 274 573 267"/></g><path d="M416 8 431 31 416 56 401 31Z" fill="#fff"/><path d="M416 8 431 31 416 56Z" fill="#9aa6b4"/>
 </svg>

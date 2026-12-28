@@ -1,16 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="96 0 640 608" width="640" height="608">
-  <!-- Loose parts of mirror.svg, set two of two: pieces of the frame, an island and splinters. -->
-  <defs><linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9cbff"/><stop offset=".5" stop-color="#8d86ad"/><stop offset="1" stop-color="#5f47a8"/></linearGradient></defs>
-  <g transform="translate(0 0) rotate(0 555 325)"><path fill="url(#fl)" d="M548 310L554 304 562 309V339L556 345 548 341Z"/><path fill="#fff" fill-opacity=".5" d="M548 310l2-2V341l-2 0Z"/></g>
-  <g transform="translate(5 0) rotate(4 555 377)"><path fill="url(#fl)" d="M548 358L554 352 562 357V395L556 401 548 397Z"/><path fill="#fff" fill-opacity=".5" d="M548 358l2-2V397l-2 0Z"/></g>
-  <g transform="translate(-4 0) rotate(-3 277 391)"><path fill="url(#fl)" d="M270 368L276 362 284 367V413L278 419 270 415Z"/><path fill="#fff" fill-opacity=".5" d="M270 368l2-2V415l-2 0Z"/></g>
-  <g transform="translate(9 0) rotate(-6 555 481)"><path fill="url(#fl)" d="M548 466L554 460 562 465V495L556 501 548 497Z"/><path fill="#fff" fill-opacity=".5" d="M548 466l2-2V497l-2 0Z"/></g>
-  <g transform="translate(-5 0) rotate(-4 277 512)"><path fill="url(#fl)" d="M270 488L276 482 284 487V535L278 541 270 537Z"/><path fill="#fff" fill-opacity=".5" d="M270 488l2-2V537l-2 0Z"/></g>
-  <g transform="translate(6 6) rotate(5 490 566)"><path fill="url(#fl)" d="M400 572 392 562 404 552H466L476 564 468 572ZM488 572 480 560 492 552H556L572 572Z"/></g>
-  <g transform="matrix(1 0 0 -1 0 1000)"><path fill="#a48be8" d="M617 548L625.7 545.2 672.8 545.6 679 548 671.6 552 623.2 552Z"/>
-<path fill="#4a3490" d="M620.1 550.4L629.4 564.8 635.6 568 644.3 588 648 551.2Z"/><path fill="#33226b" d="M641.8 551.2L644.3 588 655.4 572 659.2 551.2Z"/><path fill="#23154e" d="M657.9 551.2L655.4 572 664.1 566.4 675.9 550.4Z"/><path fill="#170c34" d="M634 545l7-24 7 24ZM648 546l6-18 6 18Z"/></g>
-  <path fill="#6d4fc0" stroke="#fff" stroke-opacity=".6" d="M236 420 250 398 260 428 246 436Z"/>
-  <path fill="#33226b" stroke="#fff" stroke-opacity=".6" d="M690 372 704 356 710 378Z"/>
-  <path fill="#8a6bdc" d="M262 512l8.1 -4.5 5.4 8.1 -7.2 6.3Z"/>
-  <path fill="#6d4fc0" d="M120 500l6.3 -3.5 4.2 6.3 -5.6 4.9Z"/>
+  <!-- Floating around mirror.svg, set two of two: an island of the other side and crystals. -->
+  <g transform="matrix(1 0 0 -1 0 1000)"><path fill="#a48be8" d="M628 560L637.5 556.9 689.2 557.4 696 560 687.8 564.4 634.8 564.4Z"/>
+<path fill="#4a3490" d="M631.4 562.6L641.6 578.5 648.4 582 657.9 604 662 563.5Z"/><path fill="#33226b" d="M655.2 563.5L657.9 604 670.2 586.4 674.2 563.5Z"/><path fill="#23154e" d="M672.9 563.5L670.2 586.4 679.7 580.2 692.6 562.6Z"/><path fill="#170c34" d="M647 557l7-26 7 26ZM662 558l6-20 6 20Z"/></g>
+  <path fill="#6d4fc0" stroke="#fff" stroke-opacity=".6" d="M218 424 232 402 242 432 228 440Z"/>
+  <path fill="#33226b" stroke="#fff" stroke-opacity=".6" d="M690 356 704 340 710 362Z"/>
+  <path fill="#8a6bdc" d="M222 532l8.1 -4.5 5.4 8.1 -7.2 6.3Z"/>
+  <path fill="#6d4fc0" d="M116 480l6.3 -3.5 4.2 6.3 -5.6 4.9Z"/>
+  <path fill="#8a6bdc" d="M634 560l6.3 -3.5 4.2 6.3 -5.6 4.9Z"/>
 </svg>

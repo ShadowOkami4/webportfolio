@@ -610,9 +610,9 @@
 .project-bigify .project-open { color: #2a1b40; background: linear-gradient(120deg, #c49bff, #ab73ff 38%, #ff8ad0); box-shadow: 0 8px 24px -8px rgb(255 138 208 / .7); }
 .project-bigify .project-number { background: linear-gradient(150deg, #f1e6ff, #ab73ff 50%, #ff8ad0); }
 @media (prefers-reduced-motion: reduce) { .bigify-card-glow i { animation: none; } }
-/* The Mirrored Realms: one mirror, two worlds. On top the whole one, below the other side of the
-   Mirrorgate, broken and upside down like a reflection. The frame's loose pieces and the islands
-   that drifted out float slowly; on hover they move further apart. */
+/* The Mirrored Realms: one whole mirror, two worlds. On top the material realm, below the broken
+   other side of the Mirrorgate, upside down like a reflection. The islands and crystals around
+   the mirror float slowly; on hover they move further apart. */
 .mirrorgate-media {
     background:
         radial-gradient(1.5px 1.5px at 9% 24%, #fff, transparent), radial-gradient(1px 1px at 21% 11%, rgb(255 255 255 / .8), transparent),
