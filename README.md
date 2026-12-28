@@ -61,7 +61,13 @@ git commit -m "Describe the change"
 git push
 ```
 
-2. Pull it on the server and publish it (this runs `setup-nginx.sh`, which copies the files to `/var/www/webportfolio` and reloads nginx):
+2. Publish it. The script updates the server, copies the files and checks the live site:
+
+```powershell
+npm run deploy
+```
+
+   It needs the SSH key remembered by Windows (`ssh-add`) and no `sudo`. If `nginx.conf` changed, it stops; then use this instead (it runs `setup-nginx.sh`, which copies the files to `/var/www/webportfolio` and reloads nginx):
 
 ```powershell
 ssh -t okami@87.106.48.87 "cd ~/webportfolio && git pull --ff-only && sudo bash setup-nginx.sh shadowokami.com"
