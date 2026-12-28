@@ -159,16 +159,58 @@ body.mirrorgate-page::before {
 .realm-marks strong { display: block; color: var(--ink); font-family: var(--caps); font-size: .92rem; font-weight: 700; letter-spacing: .04em; line-height: 1.2; }
 .realm-marks small { display: block; margin-top: 2px; color: var(--muted); font-size: .9rem; line-height: 1.3; }
 
-.mirrorgate-visual {
-    width: min(100%, 980px);
+/* The stage of the glass die. It has no box: the light above and the violet depth below run out into the page.
+   --mirror is the height of the mirror floor, where the die and its reflection meet. */
+.mirrorgate-page .mirrorgate-visual {
+    --mirror: 330px;
+    position: relative;
+    width: 100%;
     min-height: 780px;
     margin: 0;
-    border-radius: 48% 48% var(--shape-xxl) var(--shape-xxl);
-    background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 36%), linear-gradient(160deg, #13110c, #0b0d0d);
-    box-shadow: inset 0 0 0 1px var(--gold-soft), var(--shadow);
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
 }
-.mirrorgate-visual::before { display: none; }
-.mirror-portal { position: absolute; top: 43%; left: 50%; width: min(128%, 880px); aspect-ratio: 1664 / 1216; transform: translate(-50%, -50%); }
+/* The light: silver from above, violet from the other side, and a thin glow along the floor. */
+.mirrorgate-page .mirrorgate-visual::before {
+    position: absolute;
+    inset: -60px auto -40px 50%;
+    z-index: 0;
+    width: 100vw;
+    border-radius: 0;
+    content: "";
+    clip-path: none;
+    pointer-events: none;
+    background:
+        radial-gradient(46% 2px at 50% calc(var(--mirror) + 60px), color-mix(in srgb, var(--amethyst) 55%, transparent), transparent),
+        radial-gradient(min(620px, 46vw) 300px at 50% 200px, rgb(150 178 232 / .17), transparent),
+        radial-gradient(min(820px, 46vw) 150px at 50% calc(var(--mirror) + 60px), rgb(140 104 236 / .2), transparent),
+        radial-gradient(min(760px, 46vw) 340px at 50% calc(var(--mirror) + 230px), rgb(104 62 206 / .2), transparent);
+    transform: translateX(-50%);
+}
+/* The seal on the floor: rings and ticks drawn as a circle, then laid flat. It turns slowly. */
+.mirrorgate-page .mirrorgate-visual::after {
+    position: absolute;
+    top: var(--mirror);
+    left: 50%;
+    z-index: 0;
+    width: min(104vw, 1080px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+    background: repeating-conic-gradient(from 0deg, var(--silver-hi) 0deg .7deg, rgb(201 211 224 / .34) .7deg 7.5deg);
+    opacity: .5;
+    -webkit-mask: radial-gradient(closest-side, transparent 47.4%, #000 47.6% 48.2%, transparent 48.4% 66%, #000 66.2% 66.7%, transparent 66.9% 69%, #000 69.2% 72.6%, transparent 72.8% 96.6%, rgb(0 0 0 / .5) 96.9% 97.5%, transparent 97.8%);
+    mask: radial-gradient(closest-side, transparent 47.4%, #000 47.6% 48.2%, transparent 48.4% 66%, #000 66.2% 66.7%, transparent 66.9% 69%, #000 69.2% 72.6%, transparent 72.8% 96.6%, rgb(0 0 0 / .5) 96.9% 97.5%, transparent 97.8%);
+    transform: translate(-50%, -50%) scaleY(.2) rotate(0deg);
+    animation: floor-seal 120s linear infinite;
+}
+@keyframes floor-seal { to { transform: translate(-50%, -50%) scaleY(.2) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mirrorgate-page .mirrorgate-visual::after { animation: none; } }
+/* The mirror sits at 49.3% of the pictures; this puts it exactly on the floor line. */
+.mirror-portal { position: absolute; top: var(--mirror); left: 50%; z-index: 1; width: min(100%, 900px); aspect-ratio: 1664 / 1216; transform: translate(-50%, -49.3%); }
 .mirror-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* The die and its broken reflection float exactly against each other, like in a real mirror. */
 .mirror-art-whole { animation: die-float 7s ease-in-out infinite alternate; }
@@ -176,31 +218,11 @@ body.mirrorgate-page::before {
 .mirror-art-splinters { animation: die-float-mirrored 10s ease-in-out infinite alternate-reverse; }
 @keyframes die-float { from { translate: 0 .5%; } to { translate: 0 -1%; } }
 @keyframes die-float-mirrored { from { translate: 0 -.5%; } to { translate: 0 1%; } }
-@media (prefers-reduced-motion: reduce) { .mirror-art { animation: none; } }
-/* The area that reacts to the visitor: an oval around the die, the mirror and the reflection. */
-.mirror-surface { position: absolute; inset: 0; clip-path: ellipse(27% 46% at 50% 50%); }
-/* A streak of light that runs over the whole die. The box and its cut follow the outline of the die in die-whole.webp. */
-.mirror-surface i {
-    position: absolute;
-    top: 10%;
-    left: 37.6%;
-    width: 24.9%;
-    height: 35.7%;
-    clip-path: polygon(48% 0, 92.7% 16%, 100% 69%, 52% 100%, 10% 78%, 0 28%);
-    background: linear-gradient(115deg, transparent 42%, rgb(255 255 255 / .26) 50%, transparent 58%) 120% 0 / 300% 100% no-repeat;
-    animation: mirror-sheen 7s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) { .mirror-art { animation: none; }
 }
-.mirror-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 14px var(--teal); animation: blink 2.4s ease-in-out infinite alternate; }
-.mirror-star-one { top: 12%; left: 5%; }
-.mirror-star-two { top: 25%; right: 7%; animation-delay: -.7s; }
-.mirror-star-three { right: 12%; bottom: 18%; animation-delay: -1.3s; }
-.mirror-quote { position: absolute; right: 30px; bottom: 58px; left: 30px; margin: 0; color: var(--ink-soft); font-size: 1.2rem; font-style: italic; text-align: center; }
+.mirror-quote { position: absolute; right: 30px; bottom: 40px; left: 30px; z-index: 1; margin: 0; color: var(--ink-soft); font-size: 1.2rem; font-style: italic; text-align: center; }
 .mirror-quote cite { display: block; margin-top: 10px; color: var(--muted); font-style: normal; }
 .mirrorgate-page .detail-visual-label { color: color-mix(in srgb, var(--gold) 60%, transparent); }
-@keyframes mirror-sheen {
-    0%, 24% { background-position: 120% 0; }
-    68%, 100% { background-position: -20% 0; }
-}
 
 /* The flat d20 at the foot of the page; die3d.js replaces it with a real 3D die. */
 .realm-d20 { width: 86px; height: 86px; overflow: visible; }
@@ -327,24 +349,9 @@ body.mirrorgate-page::before {
 .status-progress { color: #f1d795; background: rgb(180 134 40 / .18); }
 .status-planned { color: #cfc6b3; background: rgb(180 170 150 / .1); }
 
-/* ─── Entering the vault: a quest log ────────────────────────────────────── */
-
-.vault-entry { display: grid; overflow: hidden; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr); border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container); box-shadow: inset 0 0 0 1px var(--gold-soft); }
-.vault-entry-copy { padding: 36px; }
-.vault-entry-copy h3 { margin: 16px 0; color: var(--gold); font-size: 2.4rem; }
-.vault-entry-copy > p { color: var(--ink-soft); }
 .mirrorgate-page .code-box { background: #0c0b08; box-shadow: inset 0 0 0 1px var(--gold-soft); }
 .mirrorgate-page .code-box code { color: var(--gold); }
 .mirrorgate-page .copy-code { color: #1d1405; background: var(--gold); font-family: var(--font); }
-.vault-steps { margin: 0; padding: 8px 0; list-style: none; counter-reset: quest; background: var(--md-sys-color-surface-container-low); }
-.vault-steps li { position: relative; display: flex; min-height: 120px; padding: 22px 26px 22px 80px; align-items: start; counter-increment: quest; }
-.vault-steps li + li { border-top: 1px solid var(--line); }
-/* A checkbox-diamond like a quest objective. */
-.vault-steps li::before { position: absolute; top: 24px; left: 28px; display: grid; width: 32px; height: 32px; place-items: center; color: #1d1405; background: var(--gold); clip-path: var(--shape-diamond); content: counter(quest, upper-roman); font-family: var(--caps); font-size: .78rem; font-weight: 800; }
-.vault-steps li > span { display: none; }
-.vault-steps strong { font-family: var(--caps); font-size: 1.1rem; font-weight: 700; }
-.vault-steps p { margin: 5px 0 0; color: var(--ink-soft); font-size: 1rem; }
-.vault-steps code { color: var(--gold); font-size: .85em; overflow-wrap: anywhere; }
 .artwork-note { display: grid; margin-top: 16px; padding: 22px 26px; grid-template-columns: 150px 1fr; gap: 24px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container-low); }
 .artwork-note > span { color: var(--gold); }
 .artwork-note p { margin: 0; color: var(--ink-soft); font-size: 1rem; font-style: italic; }
@@ -626,37 +633,6 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     will-change: transform;
 }
 
-/* An inscription circles the mirror, too faint to read at a glance. */
-.mirror-inscription {
-    position: absolute;
-    top: 41%;
-    left: 50%;
-    width: min(78%, 500px);
-    aspect-ratio: 1;
-    overflow: visible;
-    pointer-events: none;
-    translate: -50% -50%;
-    animation: inscription-turn 140s linear infinite;
-}
-.mirror-inscription text { fill: color-mix(in srgb, var(--gold) 42%, transparent); font-family: var(--caps); font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-@keyframes inscription-turn { to { rotate: 360deg; } }
-
-/* Rings spread over the mirror between the two dice, as if something stirred behind it. They are flat, because the mirror lies on the floor. */
-.mirror-surface b {
-    position: absolute;
-    top: 49.3%;
-    left: 50%;
-    width: 34%;
-    aspect-ratio: 5;
-    border: 1px solid color-mix(in srgb, var(--teal) 55%, transparent);
-    border-radius: 50%;
-    opacity: 0;
-    translate: -50% -50%;
-    animation: mirror-ripple 9s ease-out infinite;
-}
-.mirror-surface b + b { animation-delay: -4.5s; }
-@keyframes mirror-ripple { 0% { opacity: 0; scale: .1; } 15% { opacity: .7; } 100% { opacity: 0; scale: 1.6; } }
-
 /* Sections surface out of the mist instead of merely fading in. */
 .js .mirrorgate-page .reveal { filter: blur(10px); transition: opacity 1100ms var(--effects), transform 1100ms var(--spring-slow), filter 1300ms var(--effects); }
 .js .mirrorgate-page .reveal.is-visible { filter: none; }
@@ -714,11 +690,6 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
 .journey-card:hover::after,
 .tool-card:hover::after { transform: translateX(110%); }
 
-/* On phones the mirror is taller than any circle that fits around it. */
-@media (max-width: 680px) {
-    .mirror-inscription { display: none; }
-}
-
 @media (pointer: coarse) {
     /* No pointer to carry the lantern: keep a gentle, fixed vignette. */
     .realm-lantern { transition: none; }
@@ -726,10 +697,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
 
 @media (prefers-reduced-motion: reduce) {
     .realm-mist i,
-    .mirror-inscription,
-    .mirror-surface b,
     .mirrorgate-page .section-label::before { animation: none !important; }
-    .mirror-surface b { display: none; }
     .realm-lantern { transition: none; }
     .js .mirrorgate-page .reveal { filter: none; }
 }
@@ -744,8 +712,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .journey-grid,
     .ledger-grid { grid-template-columns: 1fr; }
     .journey-card { min-height: 0; }
-    .mirrorgate-visual { min-height: 720px; }
-    .vault-entry { grid-template-columns: minmax(0, 1fr); }
+    .mirrorgate-page .mirrorgate-visual { min-height: 760px; }
     .realm-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tool-group,
     .tool-group-planned { grid-template-columns: 1fr; }
@@ -757,12 +724,10 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     .mirrorgate-page .detail-hero::after { top: 70px; width: min(118vw, 460px); }
     .mirrorgate-page .detail-title { font-size: clamp(3.2rem, 15vw, 4.6rem); }
     .mirrorgate-page .detail-lead { font-size: 1.12rem; }
-    .mirrorgate-visual { min-height: 520px; border-radius: 38% 38% var(--shape-xl) var(--shape-xl); }
-    .mirror-portal { width: 138%; top: 39%; }
-    .mirror-quote { right: 18px; bottom: 44px; left: 18px; font-size: 1rem; }
+    .mirrorgate-page .mirrorgate-visual { --mirror: 210px; min-height: 500px; padding: 0; }
+    .mirror-portal { width: 150%; }
+    .mirror-quote { right: 18px; bottom: 16px; left: 18px; font-size: 1rem; }
     .mirrorgate-page .detail-stats { grid-template-columns: 1fr; }
-    .vault-entry-copy { padding: 26px 22px; }
-    .vault-steps li { padding-left: 72px; }
     .artwork-note { grid-template-columns: 1fr; }
     .realm-glance { padding: 22px; grid-template-columns: 1fr; }
     .production { padding: 24px 20px; }
@@ -853,7 +818,6 @@ body.mirrorgate-page::before {
 /* brushed silver headings with the reflected rule */
 .mirrorgate-page h2,
 .mirrorgate-page .production-head h3,
-.mirrorgate-page .vault-entry-copy h3,
 .mirrorgate-page .journey-card h3,
 .mirrorgate-page .tool-card h4,
 .mirrorgate-page .production-card h4 {
@@ -898,7 +862,6 @@ body.mirrorgate-page::before {
 .mirrorgate-page .button-ghost { color: var(--silver); box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 var(--glass-shine); background: var(--glass); backdrop-filter: blur(10px); text-shadow: none; }
 .mirrorgate-page .button-ghost:hover { color: var(--silver-hi); background: color-mix(in srgb, var(--silver) 10%, var(--glass)); }
 #roadmap .detail-section-head > p::first-letter { color: var(--on-accent); background: linear-gradient(150deg, #fff 0 30%, #b9c4d2 31%); }
-.vault-steps li::before { color: var(--on-accent); background: linear-gradient(150deg, #fff 0 30%, #b9c4d2 31%); }
 .mirrorgate-page .copy-code { color: var(--on-accent); }
 .realm-map-open, .realm-map-option[aria-pressed="true"] { color: var(--on-accent); }
 
@@ -908,7 +871,6 @@ body.mirrorgate-page::before {
 .realm-glance,
 .production,
 .production-card,
-.vault-entry,
 .artwork-note,
 .tool-card,
 .mirrorgate-page .plan-note,
@@ -936,10 +898,8 @@ body.mirrorgate-page::before {
 .status-progress { color: #f4f7fb; background: rgb(244 247 251 / .12); box-shadow: inset 0 0 0 1px rgb(244 247 251 / .18); }
 .status-planned { color: #9aa6b4; background: rgb(154 166 180 / .08); }
 .mirrorgate-page .code-box { background: #080a10; box-shadow: inset 0 0 0 1px var(--glass-edge); }
-.mirrorgate-page .code-box code,
-.vault-steps code { color: var(--silver); }
+.mirrorgate-page .code-box code { color: var(--silver); }
 .mirrorgate-page .copy-code { background: var(--brushed); }
-.vault-steps { background: rgb(10 13 19 / .55); }
 .tool-group-planned .tool-card { background: transparent; backdrop-filter: none; box-shadow: none; outline-color: color-mix(in srgb, var(--silver-lo) 25%, transparent); }
 .tool-icon { color: var(--silver-hi); background: linear-gradient(150deg, color-mix(in srgb, var(--silver-hi) 22%, transparent), color-mix(in srgb, var(--silver-lo) 12%, transparent)); }
 .tool-link, .realm-license-link { color: var(--silver); }
@@ -947,11 +907,6 @@ body.mirrorgate-page::before {
 .tool-card::after { background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--silver-hi) 14%, transparent) 48%, color-mix(in srgb, var(--silver) 8%, transparent) 52%, transparent 65%); }
 
 /* ─── The mirror: silver realm above, amethyst realm below (the die-*.webp pictures) ── */
-.mirrorgate-visual { background: radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--silver) 12%, transparent), transparent 40%), radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--amethyst) 8%, transparent), transparent 30%), linear-gradient(160deg, #10141d, #07090e); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow); }
-.mirror-surface b { border-color: color-mix(in srgb, var(--silver-hi) 45%, transparent); }
-.mirror-surface i { z-index: 1; }
-.mirror-star { background: var(--silver-hi); box-shadow: 0 0 14px var(--silver); }
-.mirror-inscription text { fill: color-mix(in srgb, var(--silver) 46%, transparent); }
 .mirrorgate-page .detail-visual-label { color: color-mix(in srgb, var(--silver) 55%, transparent); }
 .realm-d20 .d20-face { fill: color-mix(in srgb, var(--silver) 14%, #0d1018); }
 .realm-d20 .d20-edge { stroke: var(--silver-hi); }
@@ -961,136 +916,7 @@ body.mirrorgate-page::before {
 .realm-map-switch { background: rgb(12 15 22 / .82); }
 .realm-die3d.is-crit { filter: drop-shadow(0 0 28px var(--silver-hi)) drop-shadow(0 0 40px color-mix(in srgb, var(--amethyst) 60%, transparent)); }
 
-/* ─── The secret: knock three times ─────────────────────────────────────
-   The mirror is a door pretending to be furniture. Knock on it three times
-   and it cracks; behind the crack the Professor left a note in mirror
-   writing, and a way to step through to the other side of the page. */
 .mirror-portal { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.mirror-portal:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: -40px; border-radius: 50%; }
-.mirror-portal.is-knocked { animation: mirror-knock 380ms ease-out; }
-@keyframes mirror-knock {
-    0%, 100% { translate: 0 0; }
-    20% { translate: -3px 0; }
-    45% { translate: 3px 0; }
-    70% { translate: -1px 0; }
-}
-.mirror-portal.is-knocked .mirror-surface b { animation: mirror-ripple 1.4s ease-out 1; }
-/* The crack covers the whole die, cut to its outline, and floats with it. Same box as the streak of light above. */
-.mirror-crack { position: absolute; top: 10%; left: 37.6%; z-index: 2; width: 24.9%; height: 35.7%; clip-path: polygon(48% 0, 92.7% 16%, 100% 69%, 52% 100%, 10% 78%, 0 28%); pointer-events: none; animation: die-float-crack 7s ease-in-out infinite alternate; }
-/* The same way as die-float, but in shares of this smaller box. */
-@keyframes die-float-crack { from { translate: 0 1.4%; } to { translate: 0 -2.8%; } }
-@media (prefers-reduced-motion: reduce) { .mirror-crack { animation: none; } }
-.mirror-crack path { fill: none; stroke: #f4f7fb; stroke-width: 1.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 3px rgb(255 255 255 / .8)); transition: stroke-dashoffset 900ms cubic-bezier(.2, .8, .2, 1); }
-.mirror-crack path:nth-child(n + 4) { stroke-width: .7; opacity: .8; transition-delay: 220ms; }
-.mirror-portal.remembers .mirror-crack path { stroke-dashoffset: 0; opacity: .14; filter: none; transition: none; }
-.mirror-portal.is-cracked .mirror-crack path { stroke-dashoffset: 0; opacity: 1; }
-.mirror-portal.is-cracked .mirror-surface { animation: mirror-flash 900ms ease-out; }
-/* The die itself lights up when it breaks (it keeps floating meanwhile). */
-.mirror-portal.is-cracked .mirror-art-whole { animation: die-float 7s ease-in-out infinite alternate, mirror-flash 900ms ease-out; }
-@keyframes mirror-flash { 0% { filter: brightness(2.4); } 100% { filter: none; } }
-
-.mirror-secret {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: 6;
-    width: min(88%, 420px);
-    padding: 24px 26px 20px;
-    translate: -50% -50%;
-    border-radius: 18px;
-    color: var(--silver-hi);
-    background: linear-gradient(160deg, rgb(24 29 40 / .9), rgb(8 10 16 / .94));
-    box-shadow: inset 0 0 0 1px rgb(244 247 251 / .22), inset 0 1px 0 rgb(255 255 255 / .1), 0 30px 70px rgb(0 0 0 / .7), 0 0 50px -10px color-mix(in srgb, var(--silver) 50%, transparent);
-    backdrop-filter: blur(14px);
-    text-align: center;
-    opacity: 0;
-    scale: .92;
-    transition: opacity 600ms ease 500ms, scale 700ms cubic-bezier(.2, .8, .2, 1) 500ms;
-}
-.mirror-secret.is-open { opacity: 1; scale: 1; }
-.mirror-secret[hidden] { display: none; }
-.mirror-secret-label { margin: 0 0 8px; color: var(--silver-lo); font-family: var(--caps); font-size: .7rem; font-weight: 700; letter-spacing: .16em; }
-/* written backwards: hover, focus or tap to read it the right way round */
-.mirror-secret-text { display: block; margin: 0; outline: none; transform: scaleX(-1); transition: transform 700ms cubic-bezier(.2, .8, .2, 1); cursor: help; }
-.mirror-secret-text:hover,
-.mirror-secret-text:focus { transform: none; }
-.mirror-secret-text strong { display: block; margin-bottom: 6px; font-family: var(--caps); font-size: 1.3rem; font-weight: 700; background: var(--brushed); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.mirror-secret-text span { display: block; color: var(--ink-soft); font-size: 1.02rem; font-style: italic; line-height: 1.5; }
-.mirror-secret-text em { display: block; margin-top: 8px; color: var(--silver-lo); font-family: var(--caps); font-size: .72rem; font-style: normal; letter-spacing: .12em; }
-.mirror-secret-hint { margin: 10px 0 14px; color: var(--muted); font-family: var(--font); font-size: .74rem; }
-.mirror-through { display: inline-flex; min-height: 38px; padding: 0 18px; align-items: center; border: 0; border-radius: var(--shape-full); color: var(--on-accent); background: var(--brushed); cursor: pointer; font-family: var(--caps); font-size: .8rem; font-weight: 700; letter-spacing: .05em; box-shadow: 0 0 0 1px rgb(255 255 255 / .35) inset, 0 8px 22px -8px color-mix(in srgb, var(--silver) 70%, transparent); }
-.mirror-through:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 3px; }
-.mirror-through .through-out { display: none; }
-html.is-through .mirror-through .through-in { display: none; }
-html.is-through .mirror-through .through-out { display: inline; }
-
-/* the other side: the whole page is its own reflection, tinted and cold */
-.mirrorgate-page main { transition: transform 1100ms cubic-bezier(.6, 0, .2, 1), filter 1100ms ease; }
-html.is-through .mirrorgate-page main { transform: scaleX(-1); filter: hue-rotate(-12deg) saturate(.6) brightness(.92); }
-html.is-through body.mirrorgate-page::before { transform: scaleX(-1); filter: hue-rotate(40deg) brightness(1.15); }
-html.is-through .realm-shards { animation-direction: reverse; }
-html.is-through .realm-shards i { animation-direction: reverse; }
-.mirror-return { position: fixed; left: 50%; bottom: 24px; z-index: 120; display: none; min-height: 44px; padding: 0 22px; translate: -50% 0; border: 0; border-radius: var(--shape-full); color: var(--on-accent); background: var(--brushed); cursor: pointer; font-family: var(--caps); font-size: .85rem; font-weight: 700; letter-spacing: .05em; box-shadow: 0 0 0 1px rgb(255 255 255 / .4) inset, 0 14px 40px -10px rgb(0 0 0 / .8), 0 0 30px -6px color-mix(in srgb, var(--silver) 70%, transparent); }
-html.is-through .mirror-return { display: inline-flex; align-items: center; animation: return-in 500ms cubic-bezier(.2, .8, .2, 1); }
-.mirror-return:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 3px; }
-@keyframes return-in { from { opacity: 0; translate: -50% 20px; } }
-/* the note itself stays readable from the other side */
-html.is-through .mirror-secret { transform: scaleX(-1); }
-
-@media (prefers-reduced-motion: reduce) {
-    .mirror-portal.is-knocked,
-    .mirror-portal.is-cracked .mirror-art-whole,
-    .mirror-portal.is-cracked .mirror-surface { animation: none; }
-    .mirror-crack path,
-    .mirror-secret,
-    .mirror-secret-text,
-    .mirrorgate-page main { transition: none; }
-}
-
-/* ─── Inside the vault: screenshots ─────────────────────────────────────── */
-.realm-gallery {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-flow: dense;
-    gap: 16px;
-}
-.realm-shot {
-    position: relative;
-    display: flex;
-    margin: 0;
-    flex-direction: column;
-    overflow: hidden;
-    grid-column: span 2;
-    border-radius: var(--shape-xl);
-    background: var(--glass);
-    box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 var(--glass-shine), 0 24px 50px -26px rgb(0 0 0 / .9);
-    transition: translate var(--spring-default-duration) var(--spring-default), box-shadow var(--effects-duration) var(--effects);
-}
-.realm-shot-wide { grid-column: span 4; }
-.realm-shot-full { grid-column: 1 / -1; }
-.realm-shot a { display: block; overflow: hidden; flex: 1; background: #06070b; }
-.realm-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: scale 900ms var(--effects); }
-.realm-shot:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--silver-hi) 40%, transparent), 0 28px 60px -24px rgb(0 0 0 / .9), 0 0 30px -10px color-mix(in srgb, var(--silver) 60%, transparent); }
-.realm-shot:hover img { scale: 1.03; }
-.realm-shot a:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: -2px; }
-.realm-shot figcaption { padding: 14px 18px 16px; color: var(--ink-soft); font-size: .98rem; line-height: 1.45; }
-.realm-shot figcaption strong { display: block; margin-bottom: 2px; color: var(--silver-hi); font-family: var(--caps); font-size: .78rem; font-weight: 700; letter-spacing: .1em; }
-.realm-shot-tall a { aspect-ratio: 4 / 5; }
-.realm-shot-land a { aspect-ratio: 16 / 10; }
-.realm-shot-full a { aspect-ratio: 21 / 10; }
-/* a struck-glass corner on the frames */
-.realm-shot::before {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 2;
-    width: 46px;
-    height: 46px;
-    content: "";
-    pointer-events: none;
-    background: linear-gradient(225deg, color-mix(in srgb, var(--silver-hi) 22%, transparent) 0 30%, transparent 31%);
-    clip-path: polygon(100% 0, 30% 0, 62% 22%, 78% 46%, 100% 70%);
-}
 
 /* ─── Mirrored Pages: the theme behind the vault ────────────────────────── */
 .mp-promo {
@@ -1161,64 +987,15 @@ html.is-through .mirror-secret { transform: scaleX(-1); }
 .mp-promo:hover .mp-promo-shots img:last-child { rotate: 5deg; translate: 6px 4px; }
 
 @media (max-width: 920px) {
-    .realm-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .realm-shot,
-    .realm-shot-wide { grid-column: span 1; }
-    .realm-shot-full { grid-column: 1 / -1; }
     .mp-promo { grid-template-columns: 1fr; padding: 32px 26px; }
     .mp-promo-shots { height: 400px; }
 }
 @media (max-width: 680px) {
-    .realm-gallery { grid-template-columns: 1fr; }
-    .realm-shot-full a { aspect-ratio: 16 / 10; }
     .mp-promo-shots { height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .realm-shot, .realm-shot img, .mp-promo-shots img { transition: none; }
+    .mp-promo-shots img { transition: none; }
 }
-
-/* Whispers: lines that exist only on the mirror side. The page is reversed
-   there, so they are turned back once more: the only words that read true. */
-.mirror-whisper { display: none; }
-html.is-through .mirror-whisper {
-    display: block;
-    width: fit-content;
-    max-width: min(100%, 620px);
-    margin: 14px 0 0;
-    padding: 10px 16px 10px 34px;
-    position: relative;
-    border-radius: 12px;
-    color: var(--silver-hi);
-    background: linear-gradient(90deg, rgb(244 247 251 / .1), rgb(244 247 251 / .02));
-    box-shadow: inset 0 0 0 1px rgb(244 247 251 / .18), 0 0 30px -8px color-mix(in srgb, var(--silver) 60%, transparent);
-    font-family: var(--serif);
-    font-size: 1.08rem;
-    font-style: italic;
-    line-height: 1.45;
-    text-align: left;
-    text-shadow: 0 0 12px rgb(244 247 251 / .45);
-    transform: scaleX(-1);
-    animation: whisper-in 1400ms ease both;
-}
-html.is-through .mirror-whisper::before {
-    position: absolute;
-    top: 50%;
-    left: 13px;
-    width: 8px;
-    height: 8px;
-    content: "";
-    translate: 0 -50%;
-    rotate: 45deg;
-    background: linear-gradient(135deg, #fff 0 45%, #9eaabb 46%);
-    box-shadow: 0 0 8px rgb(244 247 251 / .8);
-}
-.detail-copy > .mirror-whisper,
-.mirrorgate-cta > .mirror-whisper { margin-inline: auto; }
-@keyframes whisper-in {
-    0% { opacity: 0; filter: blur(6px); letter-spacing: .08em; }
-    100% { opacity: 1; filter: none; letter-spacing: normal; }
-}
-@media (prefers-reduced-motion: reduce) { html.is-through .mirror-whisper { animation: none; } }
 
 /* ─── Section I: the quest ledger, as Atlas VTT statblocks ──────────────
    The same build as the vault's statblocks: a rank pill (◆ / ◆◆ / ◆◆◆),
@@ -1313,89 +1090,93 @@ html.is-through .mirror-whisper::before {
 .vault-callout > p:last-child { margin: 0; padding-left: 38px; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
 .vault-callout code { color: var(--silver-hi); font-size: .88em; }
 .vault-callout-info { --cc: #8fb6e0; margin-top: 16px; }
-.vault-callout-clone { --cc: #c9d3e0; --ci: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%226%22 cy=%226%22 r=%223%22/%3E%3Ccircle cx=%226%22 cy=%2218%22 r=%223%22/%3E%3Ccircle cx=%2218%22 cy=%229%22 r=%223%22/%3E%3Cpath d=%22M6 9v6M18 12c0 3-3 4-6 4H9%22/%3E%3C/svg%3E"); }
-.vault-callout-open { --cc: #a98ae6; --ci: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 3h12l4 6-10 13L2 9Z%22/%3E%3Cpath d=%22M11 3 8 9l4 13 4-13-3-6M2 9h20%22/%3E%3C/svg%3E"); }
-.vault-callout-home { --cc: #4a90e2; --ci: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z%22/%3E%3C/svg%3E"); }
-.vault-callout-gm { --cc: #d0706a; --ci: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223%22/%3E%3C/svg%3E"); }
-.vault-callout-legal { --cc: #9aa6b4; --ci: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3v18M5 21h14M3 7h18M6 7l-3 7a3 3 0 0 0 6 0ZM18 7l-3 7a3 3 0 0 0 6 0Z%22/%3E%3C/svg%3E"); margin-top: 16px; }
-.vault-callouts { display: grid; margin: 18px 0 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; counter-reset: way; }
-.vault-callouts .vault-callout { counter-increment: way; }
-.vault-callouts .vault-callout-title { justify-content: flex-start; }
-.vault-callouts .vault-callout::after { position: absolute; top: 14px; right: 18px; content: counter(way, upper-roman); color: color-mix(in srgb, var(--cc) 45%, transparent); font-family: var(--caps); font-size: 1.6rem; font-weight: 700; }
 
-/* ─── Section II: the vault, open in a window ─────────────────────────── */
-.vault-showcase { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); gap: 34px; align-items: center; }
-.vault-pitch h3 { margin: 14px 0 12px; font-size: 2.3rem; line-height: 1.05; color: var(--silver-hi); background: var(--brushed); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.vault-pitch > p:not(.detail-badge) { color: var(--ink-soft); font-size: 1.08rem; line-height: 1.6; }
-.vault-terminal { margin: 22px 0 18px; overflow: hidden; border-radius: 14px; background: #06080c; box-shadow: inset 0 0 0 1px var(--glass-edge), 0 20px 40px -20px rgb(0 0 0 / .9); }
-.vault-terminal-bar { display: flex; padding: 9px 12px; align-items: center; gap: 6px; background: #0e121a; box-shadow: inset 0 -1px 0 var(--glass-edge); }
-.vault-terminal-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a313d; }
-.vault-terminal-bar span { margin-left: 8px; color: var(--silver-lo); font-family: var(--font); font-size: .72rem; font-weight: 600; }
-.vault-terminal .code-box { display: flex; margin: 0; padding: 14px 12px 14px 16px; align-items: center; gap: 12px; overflow: visible; border-radius: 0; background: transparent; box-shadow: none; }
-.vault-terminal .code-box code { flex: 1; min-width: 0; overflow: visible; color: var(--silver-hi); font-size: .84rem; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
-.vault-terminal .copy-code { flex: none; min-height: 34px; padding: 0 14px; border-radius: 999px; }
-.vault-terminal .code-box code::before { content: "> "; color: var(--silver-lo); }
-
-.vault-window {
+/* ─── Section II: how to get the vault ─────────────────────────────────────
+   Built from Material 3 parts: two filled cards (the first is highlighted), a row of steps and two notes.
+   Depth comes from tone, not from outlines. Shapes and springs are the site's own tokens. */
+.get-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.get-way {
     position: relative;
-    margin: 0;
-    overflow: hidden;
-    border-radius: 16px;
-    background: #0b0e14;
-    box-shadow: inset 0 0 0 1px rgb(200 215 235 / .14), 0 40px 80px -30px rgb(0 0 0 / .95), 0 0 60px -20px color-mix(in srgb, var(--silver) 35%, transparent);
-    transform: perspective(1400px) rotateY(-6deg) rotateX(2deg);
-    transition: transform 900ms var(--spring-default);
-}
-.vault-window:hover { transform: none; }
-.vw-bar { display: flex; padding: 9px 12px; align-items: center; gap: 6px; background: #10141c; box-shadow: inset 0 -1px 0 rgb(200 215 235 / .08); }
-.vw-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a313d; }
-.vw-tab { margin-left: 12px; padding: 3px 14px; border-radius: 6px 6px 0 0; color: var(--silver-hi); background: linear-gradient(180deg, rgb(255 255 255 / .06), transparent); box-shadow: inset 0 2px 0 var(--silver); font-family: var(--font); font-size: .72rem; font-weight: 600; }
-.vw-body { display: grid; grid-template-columns: 150px 1fr; min-height: 360px; }
-.vw-tree { margin: 0; padding: 12px 10px; list-style: none; box-shadow: inset -1px 0 0 rgb(200 215 235 / .06); background: linear-gradient(270deg, rgb(255 255 255 / .015), transparent); }
-.vw-tree li { display: flex; padding: 3px 6px; align-items: center; gap: 7px; overflow: hidden; color: var(--silver-lo); font-family: var(--font); font-size: .7rem; white-space: nowrap; text-overflow: ellipsis; }
-.vw-tree li::before { width: 11px; height: 11px; flex: none; content: ""; background: var(--c); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-.vw-page { padding: 14px 16px 16px; }
-.vw-title {
-    margin: 0;
-    padding: 18px 10px;
-    border-radius: 10px;
-    background: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent), radial-gradient(1px 1px at 85% 70%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 40% 75%, rgb(255 255 255 / .6), transparent), radial-gradient(ellipse 80% 70% at 50% 100%, rgb(150 120 230 / .22), transparent 70%), linear-gradient(180deg, #121a2c, #0b0f19);
-    box-shadow: inset 0 0 0 1px rgb(200 215 235 / .14);
-    color: var(--silver-hi);
-    font-family: var(--caps);
-    font-size: 1.15rem;
-    font-weight: 600;
-    text-align: center;
-}
-.vw-tagline { margin: 8px 0 0; color: var(--muted); font-size: .72rem; font-style: italic; text-align: center; }
-.vw-h2 { margin: 12px 0 8px; padding-bottom: 4px; color: var(--silver-hi); font-family: var(--caps); font-size: .82rem; font-weight: 600; background: linear-gradient(90deg, var(--silver-lo), transparent 70%) bottom / 100% 1px no-repeat; }
-.vw-cards { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; list-style: none; }
-.vw-card {
-    position: relative;
-    display: grid;
+    display: flex;
     min-width: 0;
-    padding: 8px 8px 8px 34px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, #0f131b), #0d1017 80%);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 34%, transparent);
-    transition: box-shadow 200ms ease, translate 200ms ease;
+    min-height: 380px;
+    padding: 36px;
+    align-items: flex-start;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--shape-xxl);
+    background: #141924;
 }
-.vw-card:hover { translate: 0 -1px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, transparent), 0 0 14px -4px var(--c); }
-.vw-icon { position: absolute; top: 9px; left: 8px; width: 20px; height: 20px; border-radius: 6px; background: color-mix(in srgb, var(--c) 20%, transparent); }
-.vw-icon::after { position: absolute; inset: 4px; content: ""; background: var(--c); -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
-.vw-card strong { overflow: hidden; color: var(--ink); font-family: var(--caps); font-size: .68rem; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; }
-.vw-card small { overflow: hidden; color: var(--muted); font-family: var(--font); font-size: .56rem; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
-.vw-atlas { --c: #4a90e2; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z%22/%3E%3Cpath d=%22M15 5.764v15%22/%3E%3Cpath d=%22M9 3.236v15%22/%3E%3C/svg%3E"); }
-.vw-characters { --c: #3fb6a8; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2%22/%3E%3Cpath d=%22M16 3.128a4 4 0 0 1 0 7.744%22/%3E%3Cpath d=%22M22 21v-2a4 4 0 0 0-3-3.87%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3C/svg%3E"); }
-.vw-factions { --c: #e08a3c; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z%22/%3E%3C/svg%3E"); }
-.vw-history { --c: #9b59b6; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 22h14%22/%3E%3Cpath d=%22M5 2h14%22/%3E%3Cpath d=%22M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22%22/%3E%3Cpath d=%22M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2%22/%3E%3C/svg%3E"); }
-.vw-faiths-cosmos { --c: #6c6fe0; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z%22/%3E%3Cpath d=%22M20 2v4%22/%3E%3Cpath d=%22M22 4h-4%22/%3E%3Ccircle cx=%224%22 cy=%2220%22 r=%222%22/%3E%3C/svg%3E"); }
-.vw-peoples { --c: #7fb05a; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z%22/%3E%3Cpath d=%22M7 16v6%22/%3E%3Cpath d=%22M13 19v3%22/%3E%3Cpath d=%22M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5%22/%3E%3C/svg%3E"); }
-.vw-secrets { --c: #e04a4a; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%2211%22 width=%2218%22 height=%2211%22 rx=%222%22 ry=%222%22/%3E%3Cpath d=%22M7 11V7a5 5 0 0 1 10 0v4%22/%3E%3C/svg%3E"); }
-.vw-adventures { --c: #e0b040; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%2214.5 17.5 3 6 3 3 6 3 17.5 14.5%22/%3E%3Cline x1=%2213%22 y1=%2219%22 x2=%2219%22 y2=%2213%22/%3E%3Cline x1=%2216%22 y1=%2216%22 x2=%2220%22 y2=%2220%22/%3E%3Cline x1=%2219%22 y1=%2221%22 x2=%2221%22 y2=%2219%22/%3E%3Cpolyline points=%2214.5 6.5 18 3 21 3 21 6 17.5 9.5%22/%3E%3Cline x1=%225%22 y1=%2214%22 x2=%229%22 y2=%2218%22/%3E%3Cline x1=%227%22 y1=%2217%22 x2=%224%22 y2=%2220%22/%3E%3Cline x1=%223%22 y1=%2219%22 x2=%225%22 y2=%2221%22/%3E%3C/svg%3E"); }
-.vw-rules { --c: #4caf50; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%222%22 y=%2210%22 width=%2212%22 height=%2212%22 rx=%222%22 ry=%222%22/%3E%3Cpath d=%22m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6%22/%3E%3Cpath d=%22M6 18h.01%22/%3E%3Cpath d=%22M10 14h.01%22/%3E%3Cpath d=%22M15 6h.01%22/%3E%3Cpath d=%22M18 9h.01%22/%3E%3C/svg%3E"); }
-.vw-books { --c: #d06aa8; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m16 6 4 14%22/%3E%3Cpath d=%22M12 6v14%22/%3E%3Cpath d=%22M8 8v12%22/%3E%3Cpath d=%22M4 4v16%22/%3E%3C/svg%3E"); }
-.vw-meta { --c: #8a96a6; --i: url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%223%22/%3E%3C/svg%3E"); }
+/* The recommended way: a brighter, silver-blue tone. */
+.get-way-main { background: radial-gradient(120% 130% at 100% 0%, #44536f, #2a3449 46%, #202839); }
+/* The icon sits in a Material shape that turns a little when the card is hovered. */
+.get-shape { position: relative; display: grid; width: 84px; height: 84px; margin-bottom: auto; place-items: center; color: var(--silver-hi); }
+.get-shape::before { position: absolute; inset: 0; content: ""; background: #2a3347; clip-path: var(--shape-cookie9); transition: rotate var(--spring-slow-duration) var(--spring-slow); }
+.get-way-main .get-shape { color: var(--on-accent); }
+.get-way-main .get-shape::before { background: var(--brushed); clip-path: var(--shape-sunny); }
+.get-way:hover .get-shape::before { rotate: 40deg; }
+.get-shape svg,
+.get-note-icon svg { position: relative; width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.get-tag { position: absolute; top: 36px; right: 36px; padding: 7px 14px; border-radius: var(--shape-full); color: var(--silver); background: rgb(201 211 224 / .1); font-family: var(--font); font-size: .78rem; font-weight: 600; }
+.get-way-main .get-tag { color: var(--silver-hi); background: rgb(244 247 251 / .16); }
+.mirrorgate-page .get-way h3 { margin: 32px 0 8px; color: var(--silver-hi); font-size: clamp(1.5rem, 2.6vw, 2.05rem); line-height: 1.15; }
+.get-way > p { max-width: 40ch; margin: 0; color: var(--ink-soft); font-size: 1.08rem; line-height: 1.5; }
+.get-way-main > p { color: #d3dae6; }
+.mirrorgate-page .get-button { min-height: 56px; margin-top: 26px; padding-inline: 28px; }
+/* The Git command: one line in a tonal field, the copy button inside it. */
+.mirrorgate-page .get-code { width: 100%; min-height: 56px; margin-top: 26px; padding: 6px; align-items: center; flex-direction: row; gap: 4px; border-radius: var(--shape-xl); background: #090c13; box-shadow: none; }
+.mirrorgate-page .get-code code { padding: 2px 6px 2px 16px; overflow: visible; color: var(--silver); font-size: .8rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.mirrorgate-page .get-code .copy-code { flex: none; min-width: 92px; min-height: 44px; border-radius: var(--shape-full); color: var(--silver-hi); background: #2a3347; transition: background var(--effects-duration) var(--effects), border-radius var(--spring-fast-duration) var(--spring-fast); }
+.mirrorgate-page .get-code .copy-code:hover { background: #364159; }
+/* Pressed buttons get squarer, as in Material 3 Expressive. */
+.mirrorgate-page .get-code .copy-code:active { border-radius: 12px; }
+.mirrorgate-page .get-code .copy-code:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 2px; }
+
+/* Three steps, joined by a line that runs from number to number. */
+.get-steps { display: grid; margin: 16px 0 0; padding: 34px 36px 36px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-radius: var(--shape-xxl); background: #0f131c; list-style: none; counter-reset: get-step; }
+.get-steps li { position: relative; counter-increment: get-step; }
+.get-steps li::before { display: grid; width: 48px; height: 48px; margin-bottom: 18px; place-items: center; border-radius: 50%; color: var(--silver-hi); background: #2a3347; content: counter(get-step); font-family: var(--font); font-size: 1.05rem; font-weight: 700; }
+.get-steps li:not(:last-child)::after { position: absolute; top: 23px; right: -20px; left: 60px; height: 2px; border-radius: 1px; content: ""; background: #2a3347; }
+.get-steps strong { display: block; color: var(--silver-hi); font-family: var(--caps); font-size: 1.12rem; font-weight: 700; }
+.get-steps p { margin: 6px 0 0; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.5; }
+
+/* Good to know: quieter than everything above. */
+.get-notes { display: grid; margin-top: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.get-note { display: flex; padding: 26px 30px 28px; gap: 18px; border-radius: var(--shape-xl); background: #0f131c; }
+.get-note-icon { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: var(--shape-lg); color: var(--silver); background: #1c2331; }
+.get-note-icon svg { width: 24px; height: 24px; }
+.mirrorgate-page .get-note h3 { margin: 2px 0 6px; color: var(--silver-hi); font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+.get-note p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.5; }
+.get-note .tool-link { margin-top: 12px; }
+
+@media (max-width: 920px) {
+    .get-ways,
+    .get-notes { grid-template-columns: minmax(0, 1fr); }
+    .get-way { min-height: 0; padding: 28px; border-radius: 40px; }
+    .get-tag { top: 28px; right: 28px; }
+    /* The steps stand below each other: number on the left, the line runs downwards. */
+    .get-steps { padding: 28px; grid-template-columns: minmax(0, 1fr); gap: 26px; border-radius: 40px; }
+    .get-steps li { min-height: 48px; padding-left: 66px; }
+    .get-steps li::before { position: absolute; top: 0; left: 0; margin: 0; }
+    .get-steps li:not(:last-child)::after { top: 56px; right: auto; bottom: -18px; left: 23px; width: 2px; height: auto; }
+}
+@media (max-width: 560px) {
+    .get-way { padding: 22px; border-radius: var(--shape-xl-inc); }
+    .get-shape { width: 72px; height: 72px; }
+    .get-tag { top: 24px; right: 22px; }
+    .mirrorgate-page .get-button { width: 100%; }
+    /* The copy button moves below the command and fills the row. */
+    .mirrorgate-page .get-code { flex-direction: column; align-items: stretch; }
+    .mirrorgate-page .get-code code { padding: 12px 14px; }
+    .get-steps { padding: 24px 22px; border-radius: var(--shape-xl-inc); }
+    .get-steps li { padding-left: 62px; }
+    .get-note { padding: 22px; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .get-shape::before,
+    .mirrorgate-page .get-code .copy-code { transition: none; }
+}
+
 
 /* ─── The shards reflect the vault ───────────────────────────────────────
    Each drifting splinter carries a piece of a mirrored screenshot from the
@@ -1426,22 +1207,16 @@ html.is-through .mirror-whisper::before {
 
 @media (max-width: 1120px) {
     .quest-active-wrap { grid-template-columns: 1fr; }
-    .vault-showcase { grid-template-columns: 1fr; }
-    .vault-window { transform: none; }
 }
 @media (max-width: 920px) {
     .quest-ledger,
-    .quest-active-grid,
-    .vault-callouts { grid-template-columns: 1fr; }
+    .quest-active-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-    .vw-body { grid-template-columns: 1fr; }
-    .vw-tree { display: none; }
-    .vw-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .quest-active-wrap { padding: 22px 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .vault-window, .quest-block { transition: none; }
+    .quest-block { transition: none; }
 }
 
 /* ─── Section I, rewritten: what is on the desk, and what comes next ───── */
@@ -1516,7 +1291,8 @@ html.is-through .mirror-whisper::before {
     from { transform: translateY(0) rotate(-9deg); }
     to { transform: translateY(-8px) rotate(-5deg); }
 }
-@media (prefers-reduced-motion: reduce) { .quest-shard { animation: none; transform: rotate(-7deg); } }
+@media (prefers-reduced-motion: reduce) { .quest-shard { animation: none; transform: rotate(-7deg); }
+}
 
 /* the campaign card broke differently: a wider, flatter bite, and its shard
    drifts on the other side, slower, tilted the other way */
@@ -1534,35 +1310,8 @@ html.is-through .mirror-whisper::before {
     from { transform: translate(0, 0) rotate(7deg); }
     to { transform: translate(-4px, -6px) rotate(12deg); }
 }
-@media (prefers-reduced-motion: reduce) { .quest-campaign .quest-shard { animation: none; transform: rotate(9deg); } }
-
-/* ─── The reflection that lags (the hero secret) ───────────────────────── */
-.mirror-reflection {
-    position: absolute;
-    top: var(--ry, 46%);
-    left: var(--rx, 50%);
-    z-index: 1;
-    width: 7.5%;
-    aspect-ratio: .7;
-    translate: -50% -50%;
-    background:
-        radial-gradient(circle at 50% 26%, rgb(232 238 247 / .8) 0 15%, transparent 16.5%),
-        radial-gradient(ellipse 48% 34% at 50% 86%, rgb(232 238 247 / .62) 0 97%, transparent 100%);
-    filter: blur(5px);
-    opacity: 0;
-    pointer-events: none;
-    transition: top 900ms cubic-bezier(.2, .7, .2, 1), left 900ms cubic-bezier(.2, .7, .2, 1), opacity 700ms ease, scale 1.2s ease, filter 1.2s ease;
+@media (prefers-reduced-motion: reduce) { .quest-campaign .quest-shard { animation: none; transform: rotate(9deg); }
 }
-.mirror-portal.is-watched .mirror-reflection { opacity: .42; }
-.mirror-portal.remembers .mirror-reflection { opacity: .1; }
-.mirror-portal.is-waking .mirror-reflection {
-    opacity: .9;
-    scale: 1.25;
-    filter: blur(2px) drop-shadow(0 0 14px rgb(232 238 247 / .8));
-    transition-duration: 1300ms;
-}
-.mirror-portal.is-cracked .mirror-reflection { opacity: 0; scale: 1.6; transition: opacity 900ms ease, scale 900ms ease; }
-@media (prefers-reduced-motion: reduce) { .mirror-reflection { transition: opacity 300ms ease; } }
 
 /* facts strip: a word instead of a number, and one row of four facts */
 .mirrorgate-page .detail-stats > .stat-word strong { font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.35; }
@@ -1591,8 +1340,10 @@ html.is-through .mirror-whisper::before {
 .status-quill::after { position: absolute; right: -1px; top: -1px; width: 7px; height: 7px; border-radius: 50%; content: ""; background: #7be0a4; box-shadow: 0 0 8px #7be0a4; animation: quill-dot 2.4s ease-in-out infinite; }
 @keyframes quill-write { 0%, 100% { transform: rotate(0deg) translate(0, 0); } 30% { transform: rotate(-8deg) translate(-1px, 0); } 60% { transform: rotate(4deg) translate(1px, 0); } }
 @keyframes quill-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-@media (max-width: 900px) { .mirrorgate-page .realm-glance { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .status-quill svg, .status-quill::after { animation: none; } }
+@media (max-width: 900px) { .mirrorgate-page .realm-glance { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .status-quill svg, .status-quill::after { animation: none; }
+}
 .mirrorgate-page .detail-stats .stat-icon { width: 60px; height: 60px; margin: 0 0 16px; }
 .mirrorgate-page .detail-stats .stat-icon svg { width: 38px; height: 38px; stroke-width: 1.4; }
 .mirrorgate-page .detail-stats .stat-icon { display: flex; padding: 0; align-items: center; justify-content: center; line-height: 0; }
