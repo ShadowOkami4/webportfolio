@@ -520,8 +520,8 @@
 
 /* Media art per project (kept from the previous design). */
 /* Voidline: the Starlight scene from its project page. A star rises over the lit edge of a planet
-   and the desk (monitor, PC, keyboard) stands in front. Sizes are in cqw = 1% of the picture's
-   width, so planet, star and desk keep their places on every screen. */
+   and the laptop from the project page stands in front. Sizes are in cqw = 1% of the picture's
+   width, so planet, star and laptop keep their places on every screen. */
 .project-voidline { --project-accent: #c3b1ff; --project-on-accent: #1d1040; }
 .voidline-media {
     background:
@@ -534,7 +534,7 @@
 .voidline-media::after { display: none; }
 /* --horizon: how far down the planet's edge is. --star-x: the star's distance from the middle,
    --star-drop: how far the edge has curved down there (110 - sqrt(110² - 37²)). */
-.void-card-art { --horizon: 58%; --star-x: -37cqw; --star-drop: 6.4cqw; position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.void-card-art { --horizon: 40%; --star-x: -37cqw; --star-drop: 6.4cqw; position: absolute; inset: 0; overflow: hidden; container-type: size; }
 .void-card-art > * { position: absolute; }
 .void-card-planet {
     top: var(--horizon);
@@ -558,8 +558,9 @@
 .void-card-star::after { width: 25cqw; height: 25cqw; background: #fffaf0; clip-path: polygon(50% 0, 50.8% 49.2%, 100% 50%, 50.8% 50.8%, 50% 100%, 49.2% 50.8%, 0 50%, 49.2% 49.2%); animation-delay: -2.5s; }
 .project:hover .void-card-star { scale: 1.25; }
 @keyframes void-shimmer { 50% { opacity: .7; scale: .84; } }
-.void-card-desk { bottom: 5%; left: 53%; width: min(68cqw, 118cqh); height: auto; translate: -50% 0; transition: translate var(--spring-slow-duration) var(--spring-slow); }
-.project:hover .void-card-desk { translate: -50% -8px; }
+/* Never higher than the picture: 1600 x 1209, so 118cqh wide is about 89% of its height. */
+.void-card-laptop { bottom: 3%; left: 50%; width: min(84cqw, 118cqh); height: auto; translate: -50% 0; filter: drop-shadow(0 26px 30px rgb(0 0 0 / .55)); transition: translate var(--spring-slow-duration) var(--spring-slow); }
+.project:hover .void-card-laptop { translate: -50% -8px; }
 .void-card-logo { top: 20px; left: 22px; width: 52px; height: 52px; transition: rotate var(--spring-default-duration) var(--spring-default); }
 .project:hover .void-card-logo { rotate: -12deg; }
 .project-voidline .project-open { color: #1d1040; background: #c3b1ff; }
@@ -1030,9 +1031,9 @@
     .luna-media .project-status { top: auto; bottom: 10px; } /* top right would cover the cat */
     .bigify-media .project-status { top: auto; right: auto; bottom: 18px; left: 18px; } /* top right would run into the tagline */
     .void-card-logo { top: 12px; left: 14px; width: 42px; height: 42px; }
-    /* Everything sits a bit higher, so the button has its own space under the desk. */
-    .void-card-art { --horizon: 47%; }
-    .void-card-desk { bottom: 17%; }
+    /* Everything sits a bit higher, so the button has its own space under the laptop. */
+    .void-card-art { --horizon: 38%; }
+    .void-card-laptop { bottom: 11%; left: 50%; width: min(80cqw, 92cqh); }
     .mirror-card-glass { left: 40%; } /* beside the button, not under it */
     .contact-channels { grid-template-columns: 1fr; }
     .contact-compose { border-radius: var(--shape-xl-inc); }
