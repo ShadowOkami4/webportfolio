@@ -106,26 +106,6 @@ body.mirrorgate-page::before {
 
 .mirrorgate-page .detail-hero { padding: 58px 0 110px; grid-template-columns: 1fr; justify-items: center; gap: 48px; }
 .mirrorgate-page .detail-copy { display: flex; width: min(100%, 950px); align-items: center; flex-direction: column; text-align: center; }
-/* A slowly turning seal of runic ticks behind the title. */
-.mirrorgate-page .detail-hero::after {
-    position: absolute;
-    top: 6%;
-    right: 50%;
-    width: min(46vw, 620px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    content: "";
-    background:
-        repeating-conic-gradient(from 9deg, color-mix(in srgb, var(--teal) 45%, transparent) 0deg 1.2deg, transparent 1.2deg 40deg),
-        conic-gradient(from 24deg, transparent 0 15%, color-mix(in srgb, var(--gold) 55%, transparent) 18%, transparent 22% 48%, color-mix(in srgb, var(--teal) 40%, transparent) 52%, transparent 57% 82%, color-mix(in srgb, var(--gold) 38%, transparent) 86%, transparent 91%);
-    opacity: .55;
-    pointer-events: none;
-    -webkit-mask: radial-gradient(circle, transparent 0 55%, #000 55.4% 56%, transparent 56.5% 68%, #000 68.5% 69.2%, transparent 69.7% 79%, #000 79.4% 80%, transparent 80.5%);
-    mask: radial-gradient(circle, transparent 0 55%, #000 55.4% 56%, transparent 56.5% 68%, #000 68.5% 69.2%, transparent 69.7% 79%, #000 79.4% 80%, transparent 80.5%);
-    transform: translateX(50%);
-    animation: realm-seal 60s linear infinite;
-}
-@keyframes realm-seal { to { transform: translateX(50%) rotate(360deg); } }
 
 .mirrorgate-page .detail-title { display: grid; justify-items: center; margin: 18px 0 8px; font-size: clamp(4.4rem, 11vw, 9.6rem); font-weight: 600; line-height: .86; }
 /* German: "Spiegelreiche" is more than twice as long as "Realms" (about 7.4em
@@ -186,6 +166,9 @@ body.mirrorgate-page::before {
         radial-gradient(min(620px, 46vw) 300px at 50% 200px, rgb(150 178 232 / .17), transparent),
         radial-gradient(min(820px, 46vw) 150px at 50% calc(var(--mirror) + 60px), rgb(140 104 236 / .2), transparent),
         radial-gradient(min(760px, 46vw) 340px at 50% calc(var(--mirror) + 230px), rgb(104 62 206 / .2), transparent);
+    /* The light is taller than this box: fade it at both ends, or its cut-off edge shows as a line. */
+    -webkit-mask: linear-gradient(transparent, #000 220px calc(100% - 160px), transparent);
+    mask: linear-gradient(transparent, #000 220px calc(100% - 160px), transparent);
     transform: translateX(-50%);
 }
 /* The seal on the floor: rings and ticks drawn as a circle, then laid flat. It turns slowly. */
@@ -222,13 +205,6 @@ body.mirrorgate-page::before {
 .mirror-quote { position: absolute; right: 30px; bottom: 40px; left: 30px; z-index: 1; margin: 0; color: var(--ink-soft); font-size: 1.2rem; font-style: italic; text-align: center; }
 .mirror-quote cite { display: block; margin-top: 10px; color: var(--muted); font-style: normal; }
 .mirrorgate-page .detail-visual-label { color: color-mix(in srgb, var(--gold) 60%, transparent); }
-
-/* The flat d20 at the foot of the page; die3d.js replaces it with a real 3D die. */
-.realm-d20 { width: 86px; height: 86px; overflow: visible; }
-.realm-d20 .d20-face { fill: color-mix(in srgb, var(--gold) 16%, #120f0a); }
-.realm-d20 .d20-edge { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linejoin: round; }
-/* Sized to stay inside the centre triangle, also for two-digit rolls. */
-.realm-d20 text { fill: var(--gold); font-family: var(--caps); font-size: 11.5px; font-weight: 800; text-anchor: middle; }
 
 /* ─── Ability scores (project facts) ─────────────────────────────────────── */
 
@@ -380,45 +356,11 @@ body.mirrorgate-page::before {
 .tool-link:hover { border-bottom-color: var(--gold); }
 .tool-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
 
-/* ─── Closing invitation ─────────────────────────────────────────────────── */
-
-.mirrorgate-cta { text-align: center; background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 55%), var(--md-sys-color-surface-container-high); box-shadow: inset 0 0 0 1px var(--gold-soft); }
-.mirrorgate-cta::after { display: none; }
-.mirrorgate-cta > p:not(.detail-badge) { margin-inline: auto; font-size: 1.1rem; }
-.mirrorgate-cta .detail-actions { justify-content: center; }
-/* Open source and the licence, at the foot of the invitation. */
-.realm-license { display: flex; margin-top: 30px; padding-top: 24px; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; border-top: 1px solid var(--gold-soft); }
-.realm-license-chip { display: inline-flex; min-height: 40px; padding: 0 16px 0 10px; align-items: center; gap: 10px; border-radius: var(--shape-full); color: var(--ink-soft); box-shadow: inset 0 0 0 1px var(--gold-soft); font-family: var(--caps); font-size: .78rem; font-weight: 700; letter-spacing: .06em; }
-.realm-license-chip > span { display: grid; color: var(--gold); }
-.realm-license-chip svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, var(--gold) 8%, transparent); }
-.realm-license-link { display: inline-flex; min-height: 32px; align-items: center; color: var(--gold); font-family: var(--caps); font-size: .8rem; font-weight: 700; letter-spacing: .04em; border-bottom: 1px solid var(--gold-soft); }
-.realm-license-link:hover { border-bottom-color: var(--gold); }
-
 /* Terms page: the attribution statement as a quotable block. */
 .realm-attribution { margin: 18px 0; padding: 20px 24px; border-radius: var(--shape-lg); color: var(--ink); background: color-mix(in srgb, var(--gold) 7%, var(--md-sys-color-surface-container)); box-shadow: inset 3px 0 0 var(--gold); font-style: italic; }
 /* Cinzel runs much wider than the condensed sans; keep the title inside its column. */
 .realm-legal-page .legal-title { font-size: clamp(2.8rem, 5.6vw, 5.4rem); line-height: .95; overflow-wrap: anywhere; }
 .realm-legal-page .legal-section-number { font-family: var(--caps); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
-.realm-d20-cta { width: 96px; height: 96px; margin: 0 auto 10px; animation: spin 40s linear infinite; }
-/* The real 3D die that die3d.js puts in its place: press it to roll. */
-.realm-die3d {
-    display: block;
-    width: 168px;
-    height: 168px;
-    margin: -18px auto 0;
-    cursor: pointer;
-    filter: drop-shadow(0 14px 22px rgb(0 0 0 / .45));
-    touch-action: manipulation;
-    transition: scale var(--spring-fast-duration) var(--spring-fast), filter var(--effects-duration) var(--effects);
-    -webkit-tap-highlight-color: transparent;
-}
-.realm-die3d:hover { scale: 1.06; }
-.realm-die3d:active { scale: .95; }
-.realm-die3d:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 50%; }
-.realm-die3d.is-crit { filter: drop-shadow(0 0 28px var(--gold)); }
-.realm-die3d.is-fumble { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--ember) 70%, transparent)); }
-
 /* ─── The known world: Kagameru on a framed map ─────────────────────────── */
 
 .realm-map { position: relative; margin: 0; }
@@ -486,7 +428,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
 
 /* ─── Mirror shards ──────────────────────────────────────────────────────── */
 
-/* Splinters of the broken mirror drift up through the page behind the content,
+/* Splinters of the broken mirror drift down through the page behind the content,
    turning and tilting so they catch the light. Only transform and opacity are animated. */
 .realm-shards {
     position: fixed;
@@ -503,7 +445,6 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     --time: 40s;
     --start: 0s;
     --ax: .4;
-   
     --sway: 6vw;
     --glow: .5;
     --y: 40vh;
@@ -512,44 +453,42 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     left: var(--x);
     display: block;
     width: var(--size);
-    height: calc(var(--size) * 1.35);
-    /* A soft sheen that fades across the surface, over the teal-to-gold tint of the glass. */
-    background:
-        linear-gradient(112deg, rgb(255 255 255 / .34), transparent 34%, transparent 66%, rgb(255 255 255 / .1)),
-        linear-gradient(200deg, color-mix(in srgb, var(--teal) 46%, transparent), color-mix(in srgb, var(--gold) 16%, transparent) 70%, transparent);
-    clip-path: polygon(38% 0, 100% 22%, 78% 100%, 0 64%);
+    height: var(--size);
+    /* Eight glass pieces in one picture (4 x 2); --sx and --sy choose the piece, set further below. */
+    background: url("../images/realms/shards.webp?v=1") var(--sx, 0%) var(--sy, 0%) / 400% 200% no-repeat;
     opacity: 0;
     animation: shard-flow var(--time) linear var(--start) infinite;
     will-change: transform, opacity;
 }
-.realm-shards i:nth-child(3n + 1) { clip-path: polygon(50% 0, 100% 38%, 62% 100%, 0 72%, 14% 20%); }
-.realm-shards i:nth-child(3n + 2) { clip-path: polygon(12% 0, 100% 10%, 58% 100%, 0 46%); }
-.realm-shards i:nth-child(4n) { clip-path: polygon(64% 0, 100% 58%, 30% 100%, 0 28%); }
 
-.realm-shards i:nth-child(1) { --x: 4%; --size: 96px; --time: 46s; --start: -4s; --ax: .3; --sway: 7vw; --glow: .5; --y: 18vh; }
-.realm-shards i:nth-child(2) { --x: 14%; --size: 44px; --time: 34s; --start: -21s; --ax: .8; --sway: -5vw; --glow: .62; --y: 62vh; }
-.realm-shards i:nth-child(3) { --x: 23%; --size: 130px; --time: 62s; --start: -38s; --ax: .2; --sway: 5vw; --glow: .34; --y: 80vh; }
-.realm-shards i:nth-child(4) { --x: 33%; --size: 58px; --time: 39s; --start: -9s; --ax: .7; --sway: -8vw; --glow: .55; --y: 30vh; }
-.realm-shards i:nth-child(5) { --x: 44%; --size: 36px; --time: 29s; --start: -17s; --ax: .5; --sway: 6vw; --glow: .66; --y: 52vh; }
-.realm-shards i:nth-child(6) { --x: 54%; --size: 108px; --time: 55s; --start: -46s; --ax: .9; --sway: -6vw; --glow: .38; --y: 8vh; }
-.realm-shards i:nth-child(7) { --x: 63%; --size: 50px; --time: 36s; --start: -27s; --ax: .4; --sway: 9vw; --glow: .58; --y: 70vh; }
-.realm-shards i:nth-child(8) { --x: 72%; --size: 82px; --time: 48s; --start: -12s; --ax: .6; --sway: -7vw; --glow: .46; --y: 40vh; }
-.realm-shards i:nth-child(9) { --x: 81%; --size: 40px; --time: 31s; --start: -2s; --ax: .2; --sway: 5vw; --glow: .64; --y: 88vh; }
-.realm-shards i:nth-child(10) { --x: 90%; --size: 118px; --time: 58s; --start: -33s; --ax: .7; --sway: -5vw; --glow: .36; --y: 24vh; }
-.realm-shards i:nth-child(11) { --x: 9%; --size: 62px; --time: 42s; --start: -30s; --ax: .9; --sway: 8vw; --glow: .5; --y: 46vh; }
-.realm-shards i:nth-child(12) { --x: 48%; --size: 70px; --time: 44s; --start: -24s; --ax: .3; --sway: -9vw; --glow: .48; --y: 92vh; }
-.realm-shards i:nth-child(13) { --x: 68%; --size: 32px; --time: 27s; --start: -14s; --ax: .6; --sway: 6vw; --glow: .7; --y: 14vh; }
-.realm-shards i:nth-child(14) { --x: 95%; --size: 54px; --time: 37s; --start: -19s; --ax: .5; --sway: -6vw; --glow: .56; --y: 58vh; }
+.realm-shards i:nth-child(1) { --x: 4%; --size: 168px; --time: 87s; --start: -8s; --ax: .3; --sway: 4vw; --glow: 0.72; --y: 18vh; }
+.realm-shards i:nth-child(2) { --x: 14%; --size: 77px; --time: 65s; --start: -40s; --ax: .8; --sway: -3vw; --glow: 0.84; --y: 62vh; }
+.realm-shards i:nth-child(3) { --x: -3%; --size: 228px; --time: 118s; --start: -72s; --ax: .2; --sway: 3vw; --glow: 0.56; --y: 80vh; }
+.realm-shards i:nth-child(4) { --x: 86%; --size: 102px; --time: 74s; --start: -17s; --ax: .7; --sway: -5vw; --glow: 0.77; --y: 30vh; }
+.realm-shards i:nth-child(5) { --x: 19%; --size: 63px; --time: 55s; --start: -32s; --ax: .5; --sway: 4vw; --glow: 0.88; --y: 52vh; }
+.realm-shards i:nth-child(6) { --x: 97%; --size: 189px; --time: 105s; --start: -87s; --ax: .9; --sway: -4vw; --glow: 0.60; --y: 8vh; }
+.realm-shards i:nth-child(7) { --x: 76%; --size: 88px; --time: 68s; --start: -51s; --ax: .4; --sway: 5vw; --glow: 0.80; --y: 70vh; }
+.realm-shards i:nth-child(8) { --x: 72%; --size: 144px; --time: 91s; --start: -23s; --ax: .6; --sway: -4vw; --glow: 0.68; --y: 40vh; }
+.realm-shards i:nth-child(9) { --x: 81%; --size: 70px; --time: 59s; --start: -4s; --ax: .2; --sway: 3vw; --glow: 0.86; --y: 88vh; }
+.realm-shards i:nth-child(10) { --x: 89%; --size: 207px; --time: 110s; --start: -63s; --ax: .7; --sway: -3vw; --glow: 0.58; --y: 24vh; }
+.realm-shards i:nth-child(11) { --x: 9%; --size: 109px; --time: 80s; --start: -57s; --ax: .9; --sway: 5vw; --glow: 0.72; --y: 46vh; }
+.realm-shards i:nth-child(12) { --x: 1%; --size: 123px; --time: 84s; --start: -46s; --ax: .3; --sway: -5vw; --glow: 0.70; --y: 92vh; }
+.realm-shards i:nth-child(13) { --x: 80%; --size: 56px; --time: 51s; --start: -27s; --ax: .6; --sway: 4vw; --glow: 0.92; --y: 14vh; }
+.realm-shards i:nth-child(14) { --x: 95%; --size: 95px; --time: 70s; --start: -36s; --ax: .5; --sway: -4vw; --glow: 0.78; --y: 58vh; }
 
-/* The shards spin in the plane and only tilt up to about 45 degrees, so they
-   never turn fully edge-on (which would show them as a thin line). */
+/* Glass in the distance is small, dim and out of focus; what is close is large and blurred too. */
+.realm-shards i:nth-child(5n + 2) { filter: blur(1.6px); }
+.realm-shards i:nth-child(3),
+.realm-shards i:nth-child(10) { filter: blur(3px); }
+
+/* The shards sink slowly, turn a little and tilt only a few degrees: the light in the pictures
+   is fixed, so a full turn would give them away. */
 @keyframes shard-flow {
-    0% { opacity: 0; transform: translate3d(0, 112vh, 0) rotateZ(0deg) rotateX(-40deg) rotateY(30deg); }
-    10% { opacity: var(--glow); }
-    50% { transform: translate3d(var(--sway), 46vh, 0) rotateZ(calc(var(--ax) * 200deg)) rotateX(44deg) rotateY(-36deg); }
-    90% { opacity: var(--glow); }
-    100% { opacity: 0; transform: translate3d(calc(var(--sway) * -.5), -24vh, 0) rotateZ(calc(var(--ax) * 400deg)) rotateX(-40deg) rotateY(30deg); }
-}
+    0% { opacity: 0; transform: translate3d(0, -26vh, 0) rotateZ(calc(var(--ax) * -70deg)) rotateX(-16deg) rotateY(14deg); }
+    12% { opacity: var(--glow); }
+    50% { transform: translate3d(var(--sway), 42vh, 0) rotateZ(0deg) rotateX(18deg) rotateY(-20deg); }
+    88% { opacity: var(--glow); }
+    100% { opacity: 0; transform: translate3d(calc(var(--sway) * .4), 110vh, 0) rotateZ(calc(var(--ax) * 80deg)) rotateX(-14deg) rotateY(16deg); }
 }
 
 /* The whole field slides a little against the scroll, so the shards feel like
@@ -562,7 +501,7 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
 @media (max-width: 680px) {
     /* Fewer and smaller on phones. */
     .realm-shards i:nth-child(n + 8) { display: none; }
-    .realm-shards i { width: calc(var(--size) * .7); height: calc(var(--size) * .95); }
+    .realm-shards i { width: calc(var(--size) * .7); height: calc(var(--size) * .7); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -677,7 +616,6 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
 @media (max-width: 680px) {
     .mirrorgate-page { font-size: 17px; }
     .mirrorgate-page .detail-hero { padding: 36px 0 60px; gap: 34px; }
-    .mirrorgate-page .detail-hero::after { top: 70px; width: min(118vw, 460px); }
     .mirrorgate-page .detail-title { font-size: clamp(3.2rem, 15vw, 4.6rem); }
     .mirrorgate-page .detail-lead { font-size: 1.12rem; }
     .mirrorgate-page .mirrorgate-visual { --mirror: 210px; min-height: 500px; padding: 0; }
@@ -724,14 +662,13 @@ a.realm-license-chip:hover { color: var(--ink); background: color-mix(in srgb, v
     --bg: #05060b;
 }
 
-/* the night sky and the cracked glass from the graph view */
+/* The night sky behind a struck pane of glass. The pane is one picture: long cracks run outwards from
+   two blows, shorter ones join them in rings, and the later (left) cracks stop at the earlier ones. */
 body.mirrorgate-page::before {
     background-image:
-        url("data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 1000%22 preserveAspectRatio=%22xMidYMid slice%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M1130 330L1177 342L1227 344L1255 337L1276 341L1296 331L1328 322L1359 310L1398 290L1435 312L1462 349L1510 345L1530 351L1575 336L1607 371L1648 320L1684 385L1713 372 M1130 330L1153 336L1195 342L1218 344L1241 346L1277 369L1309 365L1341 376L1360 376L1388 411L1418 430L1425 465L1455 508L1498 489L1532 456L1550 469L1592 496L1622 487 M1130 330L1175 351L1197 353L1219 369L1243 386L1285 398L1297 420L1342 435L1373 470L1394 483L1427 460L1444 485L1454 535L1502 549L1501 610L1485 658L1483 713L1536 708L1528 757L1559 769L1623 761L1640 801 M1130 330L1151 340L1188 363L1230 378L1258 383L1284 390L1324 406L1375 402L1404 431L1443 430L1468 464L1508 481L1528 537L1562 555L1600 568L1600 634L1601 712L1583 785L1640 756L1682 736L1677 778 M1130 330L1173 354L1200 368L1244 381L1278 389L1305 398L1333 410L1386 404L1402 436L1436 419L1473 459L1478 502L1531 482L1571 513L1572 559L1576 623L1592 638L1576 699L1630 687L1682 681L1762 639 M1130 330L1147 357L1169 399L1202 429L1221 469L1259 490L1298 498L1317 540L1331 574L1333 606L1339 642L1348 681L1358 722L1358 767L1369 793L1428 797 M1130 330L1143 376L1146 421L1158 445L1162 470L1171 513L1194 549L1232 571L1253 607L1274 621L1294 643L1344 642L1392 638L1455 641L1455 700L1453 727L1418 780L1402 823L1474 815L1444 870L1511 856L1514 892L1580 888 M1130 330L1110 367L1098 389L1085 407L1064 428L1052 462L1042 507L1043 534L1025 563L1007 599L1019 652L997 677L959 691L956 714L892 730 M1130 330L1098 365L1072 386L1033 414L1002 443L980 446L970 470L956 513L957 562L910 565L880 601L887 657L879 690L836 708L867 767L894 832L851 838L782 827L803 870L723 863L712 901 M1130 330L1089 345L1048 358L1023 371L1008 388L992 413L984 440L967 458L942 504L895 513L862 505L838 534L832 566L841 613L821 629 M1130 330L1111 331L1086 334L1040 343L995 352L951 340L930 355L892 351L862 346L845 375L808 369L757 360L736 339L709 389L664 378L630 329L609 377 M1130 330L1107 292L1094 276L1070 239L1051 230L1040 203L1015 199L974 183L950 144L950 111L923 100L889 67L855 33L809 25L784 16L751 13L699 9L713 -40L691 -63L632 -66L621 -124 M1130 330L1140 310L1152 287L1164 263L1196 225L1229 191L1236 165L1246 134L1230 105L1230 82L1242 46L1223 18L1256 1L1289 -6L1312 -36L1327 -68L1313 -108L1290 -168 M260 780L227 781L205 778L160 782L134 784L104 780L71 774L41 795L12 771L-17 764L-41 794L-79 789 M260 780L278 762L304 729L330 698L349 672L364 633L365 588L394 566L429 555L451 530 M260 780L286 762L311 750L338 729L381 706L402 685L436 670L459 670L475 629%22 stroke=%22rgba(170,200,255,0.05)%22 stroke-width=%224%22/%3E%3Cpath d=%22M1255 337L1300 367 M1276 341L1297 331 M1462 349L1496 364 M1607 371L1644 347 M1130 330L1177 342L1227 344L1255 337L1276 341L1296 331L1328 322L1359 310L1398 290L1435 312L1462 349L1510 345L1530 351L1575 336L1607 371L1648 320L1684 385L1713 372 M1195 342L1224 376 M1309 365L1340 359 M1532 456L1582 453 M1592 496L1619 491 M1130 330L1153 336L1195 342L1218 344L1241 346L1277 369L1309 365L1341 376L1360 376L1388 411L1418 430L1425 465L1455 508L1498 489L1532 456L1550 469L1592 496L1622 487 M1219 369L1286 371 M1342 435L1369 478 M1373 470L1429 464 M1502 549L1539 550 M1483 713L1491 770 M1623 761L1666 769 M1130 330L1175 351L1197 353L1219 369L1243 386L1285 398L1297 420L1342 435L1373 470L1394 483L1427 460L1444 485L1454 535L1502 549L1501 610L1485 658L1483 713L1536 708L1528 757L1559 769L1623 761L1640 801 M1188 363L1251 366 M1284 390L1311 435 M1375 402L1430 381 M1404 431L1460 423 M1468 464L1502 464 M1682 736L1702 797 M1130 330L1151 340L1188 363L1230 378L1258 383L1284 390L1324 406L1375 402L1404 431L1443 430L1468 464L1508 481L1528 537L1562 555L1600 568L1600 634L1601 712L1583 785L1640 756L1682 736L1677 778 M1278 389L1306 414 M1402 436L1448 473 M1531 482L1555 479 M1572 559L1609 559 M1592 638L1625 635 M1762 639L1794 637 M1130 330L1173 354L1200 368L1244 381L1278 389L1305 398L1333 410L1386 404L1402 436L1436 419L1473 459L1478 502L1531 482L1571 513L1572 559L1576 623L1592 638L1576 699L1630 687L1682 681L1762 639 M1202 414L1236 428 M1223 421L1230 442 M1379 507L1394 532 M1469 531L1504 534 M1130 330L1157 358L1181 398L1202 414L1223 421L1254 445L1287 482L1313 482L1332 487L1379 507L1420 496L1464 495L1469 531L1522 512L1578 495L1614 521L1653 535L1704 501 M1259 490L1259 528 M1298 498L1317 503 M1331 574L1338 597 M1333 606L1338 645 M1348 681L1392 710 M1358 722L1365 755 M1130 330L1147 357L1169 399L1202 429L1221 469L1259 490L1298 498L1317 540L1331 574L1333 606L1339 642L1348 681L1358 722L1358 767L1369 793L1428 797 M1162 470L1150 494 M1232 571L1225 611 M1514 892L1521 957 M1130 330L1143 376L1146 421L1158 445L1162 470L1171 513L1194 549L1232 571L1253 607L1274 621L1294 643L1344 642L1392 638L1455 641L1455 700L1453 727L1418 780L1402 823L1474 815L1444 870L1511 856L1514 892L1580 888 M1085 407L1048 428 M1052 462L1048 500 M1042 507L997 542 M1130 330L1110 367L1098 389L1085 407L1064 428L1052 462L1042 507L1043 534L1025 563L1007 599L1019 652L997 677L959 691L956 714L892 730 M1072 386L1057 438 M980 446L968 479 M956 513L947 543 M880 601L863 637 M887 657L861 675 M851 838L806 874 M723 863L706 874 M1130 330L1098 365L1072 386L1033 414L1002 443L980 446L970 470L956 513L957 562L910 565L880 601L887 657L879 690L836 708L867 767L894 832L851 838L782 827L803 870L723 863L712 901 M1079 365L1028 380 M1014 416L987 468 M985 422L939 431 M931 460L910 465 M1130 330L1095 350L1079 365L1056 384L1046 408L1014 416L985 422L962 447L931 460L901 448L852 441L816 417L786 407L772 456L723 458L715 491L653 457L630 473 M992 413L952 421 M942 504L889 514 M832 566L801 624 M1130 330L1089 345L1048 358L1023 371L1008 388L992 413L984 440L967 458L942 504L895 513L862 505L838 534L832 566L841 613L821 629 M1040 343L1014 372 M951 340L915 327 M892 351L861 378 M862 346L825 376 M808 369L780 388 M609 377L584 366 M1130 330L1111 331L1086 334L1040 343L995 352L951 340L930 355L892 351L862 346L845 375L808 369L757 360L736 339L709 389L664 378L630 329L609 377 M946 281L925 289 M748 196L723 176 M725 143L689 148 M586 129L558 98 M1130 330L1093 318L1057 308L1034 306L985 309L946 281L898 279L856 298L821 264L779 245L755 241L748 196L725 143L695 135L664 101L634 102L586 129 M1040 203L1037 144 M974 183L950 127 M1130 330L1107 292L1094 276L1070 239L1051 230L1040 203L1015 199L974 183L950 144L950 111L923 100L889 67L855 33L809 25L784 16L751 13L699 9L713 -40L691 -63L632 -66L621 -124 M1246 134L1288 103 M1230 82L1254 63 M1242 46L1234 4 M1327 -68L1334 -114 M1313 -108L1318 -155 M1290 -168L1313 -185 M1130 330L1140 310L1152 287L1164 263L1196 225L1229 191L1236 165L1246 134L1230 105L1230 82L1242 46L1223 18L1256 1L1289 -6L1312 -36L1327 -68L1313 -108L1290 -168 M1155 336L1156 338L1154 339 M1160 342L1162 343L1159 344 M1153 341L1154 342L1153 341 M1159 344L1160 347L1157 347 M1157 347L1157 351L1153 353 M1150 349L1149 352L1146 352 M1134 355L1126 357L1118 353 M1116 359L1111 358L1109 354 M1108 355L1102 351L1101 345 M1105 343L1103 343L1104 341 M1103 342L1099 336L1101 329 M1100 329L1098 326L1101 323 M1100 323L1102 312L1112 305 M1114 308L1128 301L1143 306 M1142 307L1155 319L1155 336 M1193 345L1195 350L1190 353 M1204 358L1207 363L1202 364 M1190 358L1193 360L1190 359 M1190 359L1191 365L1186 366 M1196 372L1195 382L1186 385 M1183 382L1181 390L1173 390 M1177 395L1163 408L1143 409 M1143 406L1118 411L1095 399 M1095 399L1084 398L1078 388 M1080 386L1067 379L1064 364 M1071 360L1067 360L1070 357 M1064 359L1054 344L1058 327 M1069 316L1075 293L1094 279 M1246 358L1251 367L1241 372 M1239 400L1238 416L1223 421 M1225 424L1222 438L1208 439 M1150 448L1111 456L1076 437 M1069 453L1049 450L1039 432 M1058 411L1039 401L1033 380 M1005 394L996 394L1001 387 M1029 375L1015 352L1020 325 M1020 325L1014 314L1022 305 M1050 219L1120 185L1193 209 M1194 208L1262 270L1263 362 M1303 372L1310 386L1296 393 M1286 406L1290 420L1276 423 M1286 430L1284 453L1262 460 M1234 474L1203 504L1160 505 M1161 510L1102 521L1048 493 M1033 524L1001 520L986 492 M990 487L954 466L943 426 M985 405L974 405L981 396 M960 405L936 366L944 321 M949 322L940 304L953 289 M943 287L960 217L1018 174 M1007 159L1114 107L1228 143 M1367 387L1376 406L1357 417 M1394 454L1408 463L1392 458 M1336 431L1342 449L1324 454 M1357 475L1353 508L1322 519 M1304 502L1298 527L1273 529 M1280 539L1235 582L1173 584 M1172 577L1091 593L1018 554 M1017 556L980 552L962 519 M940 544L890 516L875 461 M918 439L902 439L912 427 M914 426L884 376L894 319 M844 317L830 289L851 266 M857 267L883 165L967 102 M977 117L1111 53L1252 98 M1270 63L1421 198L1423 400 M400 805L424 827 M260 780L292 785L333 795L363 792L400 805L426 803L466 809 M361 895L386 907 M260 780L291 801L324 826L338 850L361 895L382 906L414 911L420 944L417 972L408 1010L432 1016L458 1019L478 1055 M279 853L303 880 M260 780L267 818L279 853L299 887L306 930L316 954L333 988L367 1026L392 1062 M259 863L232 912 M260 780L260 815L259 863L255 898L257 933L249 957 M208 836L157 843 M179 863L113 876 M152 926L152 978 M130 950L119 1001 M260 780L225 815L208 836L179 863L162 895L152 926L130 950 M134 784L86 821 M71 774L38 761 M260 780L227 781L205 778L160 782L134 784L104 780L71 774L41 795L12 771L-17 764L-41 794L-79 789 M381 625L406 616 M260 780L290 749L316 725L342 682L369 659L381 625L391 605L414 581 M365 588L387 577 M394 566L393 515 M260 780L278 762L304 729L330 698L349 672L364 633L365 588L394 566L429 555L451 530 M260 780L286 762L311 750L338 729L381 706L402 685L436 670L459 670L475 629 M282 793L277 802L267 805 M267 806L263 809L258 807 M258 806L248 805L241 798 M241 798L234 790L234 780 M234 780L250 754L279 763 M277 765L278 764L277 765 M279 764L281 764L280 766 M278 767L283 775L282 783 M278 845L267 851L254 847 M255 837L234 835L218 820 M213 825L196 805L195 780 M204 780L239 725L302 743 M304 741L307 739L305 742 M305 742L309 742L308 746 M315 741L330 764L327 791 M341 829L321 860L286 871 M251 892L208 887L178 857 M181 854L153 822L152 779 M344 705L350 701L346 707 M356 699L365 698L362 707 M347 718L371 754L366 797%22 stroke=%22rgba(215,228,255,0.17)%22 stroke-width=%220.9%22/%3E%3Ccircle cx=%221130%22 cy=%22330%22 r=%226%22 fill=%22rgba(215,228,255,0.17)%22/%3E%3Ccircle cx=%22260%22 cy=%22780%22 r=%224%22 fill=%22rgba(215,228,255,0.17)%22/%3E%3C/g%3E%3C/svg%3E"),
         radial-gradient(48rem 34rem at 80% 2%, color-mix(in srgb, var(--silver) 10%, transparent), transparent 70%),
         radial-gradient(30rem 24rem at 92% 10%, color-mix(in srgb, var(--amethyst) 6%, transparent), transparent 70%),
         radial-gradient(40rem 34rem at 8% 64%, color-mix(in srgb, var(--teal) 6%, transparent), transparent 72%),
-        var(--mp-sky-cracks, none),
     radial-gradient(0.6px 0.6px at 163px 28px, rgba(255,255,255,0.62), transparent),
     radial-gradient(0.7px 0.7px at 57px 35px, rgba(255,255,255,0.59), transparent),
     radial-gradient(0.6px 0.6px at 151px 108px, rgba(255,255,255,0.26), transparent),
@@ -755,19 +692,17 @@ body.mirrorgate-page::before {
     radial-gradient(1.2px 1.2px at 598px 438px, rgba(255,255,255,0.71), transparent),
     linear-gradient(118deg, transparent 28%, color-mix(in srgb, var(--mp-accent-2) 5%, transparent) 44%, color-mix(in srgb, var(--mp-accent) 4%, transparent) 52%, transparent 66%),
     radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
-    linear-gradient(180deg, #04050a 0%, #06070f 55%, #090b16 100%);
-    background-size: min(1400px, 140vw) auto, 100% 100%, 100% 100%, 100% 100%, cover, 197px 197px, 197px 197px, 197px 197px, 197px 197px, 313px 313px, 313px 313px, 313px 313px, 313px 313px, 313px 313px, 487px 487px, 487px 487px, 487px 487px, 487px 487px, 487px 487px, 487px 487px, 701px 701px, 701px 701px, 701px 701px, 701px 701px, 701px 701px, 701px 701px, 100% 100%, 100% 100%, 100% 100%;
-    background-position: 100% 0, 0 0, 0 0, 0 0, center;
-    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    url("../images/realms/pane.webp?v=1");
+    background-size: 100% 100%, 100% 100%, 100% 100%, 197px 197px, 197px 197px, 197px 197px, 197px 197px, 313px 313px, 313px 313px, 313px 313px, 313px 313px, 313px 313px, 487px 487px, 487px 487px, 487px 487px, 487px 487px, 487px 487px, 487px 487px, 701px 701px, 701px 701px, 701px 701px, 701px 701px, 701px 701px, 701px 701px, 100% 100%, 100% 100%, cover;
+    background-position: 0 0;
+    background-repeat: repeat;
+    /* On narrow screens the picture is cropped: show the calm middle, so few cracks cross the text. */
+    background-position-x: 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50%;
 }
-.mirrorgate-page .site-grid { opacity: .22; }
+/* No square grid here: it would lie across the broken glass. */
+.mirrorgate-page .site-grid { display: none; }
 .realm-lantern { background: radial-gradient(closest-side, transparent 0 13%, rgb(3 4 9 / .14) 24%, rgb(3 4 9 / .34) 46%, rgb(3 4 9 / .4)); }
 .realm-mist i { background: radial-gradient(closest-side, color-mix(in srgb, var(--silver) 6%, transparent), color-mix(in srgb, var(--silver) 2%, transparent) 45%, transparent); }
-.realm-shards i {
-    background:
-        linear-gradient(112deg, rgb(255 255 255 / .5), transparent 34%, transparent 66%, rgb(255 255 255 / .16)),
-        linear-gradient(200deg, color-mix(in srgb, var(--silver-hi) 42%, transparent), color-mix(in srgb, var(--silver-lo) 30%, transparent) 60%, color-mix(in srgb, var(--amethyst) 14%, transparent));
-}
 
 /* brushed silver headings with the reflected rule */
 .mirrorgate-page h2,
@@ -800,7 +735,11 @@ body.mirrorgate-page::before {
 /* "Realms": an outlined word with its reflection below, like the title card */
 .mirrorgate-page .detail-title .outline {
     position: relative;
-    -webkit-text-stroke: 1.3px var(--silver);
+    /* The letters are built from overlapping parts. The fill covers the inner half of the outline and
+       with it the seams, so the line is set twice as thick as it looks. */
+    -webkit-text-stroke: max(1.6px, .019em) var(--silver);
+    paint-order: stroke fill;
+    color: #0a0c14;
     text-shadow: 0 0 44px color-mix(in srgb, var(--silver) 22%, transparent), 0 0 90px color-mix(in srgb, var(--amethyst) 14%, transparent);
     -webkit-box-reflect: below -.14em linear-gradient(transparent 58%, rgb(0 0 0 / .22));
 }
@@ -824,8 +763,7 @@ body.mirrorgate-page::before {
 .production,
 .tool-card,
 .mirrorgate-page .plan-note,
-.realm-marks li,
-.mirrorgate-cta {
+.realm-marks li {
     background-color: var(--glass);
     backdrop-filter: blur(12px);
     box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 var(--glass-shine), 0 18px 40px -22px rgb(0 0 0 / .8);
@@ -846,21 +784,16 @@ body.mirrorgate-page::before {
 .mirrorgate-page .code-box code { color: var(--silver); }
 .mirrorgate-page .copy-code { background: var(--brushed); }
 .tool-icon { color: var(--silver-hi); background: linear-gradient(150deg, color-mix(in srgb, var(--silver-hi) 22%, transparent), color-mix(in srgb, var(--silver-lo) 12%, transparent)); }
-.tool-link, .realm-license-link { color: var(--silver); }
+.tool-link { color: var(--silver); }
 .journey-card::after,
 .tool-card::after { background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--silver-hi) 14%, transparent) 48%, color-mix(in srgb, var(--silver) 8%, transparent) 52%, transparent 65%); }
 
 /* ─── The mirror: silver realm above, amethyst realm below (the die-*.webp pictures) ── */
 .mirrorgate-page .detail-visual-label { color: color-mix(in srgb, var(--silver) 55%, transparent); }
-.realm-d20 .d20-face { fill: color-mix(in srgb, var(--silver) 14%, #0d1018); }
-.realm-d20 .d20-edge { stroke: var(--silver-hi); }
-.realm-d20 text { fill: var(--silver-hi); }
 .mirror-quote { color: var(--silver); }
 .realm-map-frame { background: #080a10; }
 .realm-map-switch { background: rgb(12 15 22 / .82); }
-.realm-die3d.is-crit { filter: drop-shadow(0 0 28px var(--silver-hi)) drop-shadow(0 0 40px color-mix(in srgb, var(--amethyst) 60%, transparent)); }
 
-.mirror-portal { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 
 /* ─── Mirrored Pages: the theme behind the vault ────────────────────────── */
 .mp-promo {
@@ -1046,15 +979,7 @@ body.mirrorgate-page::before {
     .mirrorgate-page .get-code .copy-code { transition: none; }
 }
 
-/* ─── The shards reflect the vault ───────────────────────────────────────
-   Each drifting splinter carries a piece of a mirrored screenshot from the
-   vault, under a sheen, like a broken mirror still showing the room. */
-.realm-shards i {
-    background:
-        linear-gradient(112deg, rgb(255 255 255 / .42), transparent 30%, transparent 70%, rgb(255 255 255 / .18)),
-        linear-gradient(200deg, rgb(201 211 224 / .2), rgb(5 7 12 / .35)),
-        url("../images/realms/reflections.webp") var(--sx, 0%) var(--sy, 0%) / 400% 200% no-repeat;
-}
+/* ─── Which piece of glass each shard shows ─────────────────────────────── */
 .realm-shards i:nth-child(8n + 1) { --sx: 0%; --sy: 0%; }
 .realm-shards i:nth-child(8n + 2) { --sx: 33.333%; --sy: 0%; }
 .realm-shards i:nth-child(8n + 3) { --sx: 66.667%; --sy: 0%; }
@@ -1216,4 +1141,115 @@ body.mirrorgate-page::before {
 @media (min-width: 761px) and (max-width: 1240px) {
     .mirrorgate-page .detail-section-head .section-label { gap: 9px; font-size: .64rem; letter-spacing: .05em; }
     .mirrorgate-page .detail-section-head .section-label span { width: 42px; height: 42px; }
+}
+
+/* ─── Story testers: two sides of one cracked mirror ─────────────────────── */
+
+.testers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border-radius: var(--shape-xxl); background: linear-gradient(140deg, #2c3547, #161c28 70%); }
+.tester { height: 100%; padding: 44px; }
+.tester-dm { padding-right: 60px; }
+.tester .get-shape { margin-bottom: 34px; }
+.tester-dm .get-shape { color: var(--on-accent); }
+.tester-dm .get-shape::before { background: var(--brushed); clip-path: var(--shape-sunny); }
+.tester-player .get-shape::before { background: #6a45c4; }
+.tester:hover .get-shape::before { rotate: 40deg; }
+.mirrorgate-page .tester h3 { margin: 0 0 10px; color: var(--silver-hi); font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.05; }
+.tester > p { max-width: 38ch; margin: 0; color: #d3dae6; font-size: 1.15rem; line-height: 1.5; }
+.tester > .tester-ask { margin-top: 30px; color: var(--silver-hi); font-family: var(--caps); font-size: .92rem; font-weight: 700; }
+.tester ul { display: grid; margin: 12px 0 0; padding: 0; gap: 10px; list-style: none; }
+.tester li { position: relative; padding-left: 28px; color: #d3dae6; font-size: 1.08rem; line-height: 1.45; }
+/* Each question starts with a small shard of glass. */
+.tester li::before { position: absolute; top: .38em; left: 0; width: 13px; height: 13px; content: ""; background: var(--silver-hi); clip-path: polygon(38% 0, 100% 34%, 62% 100%, 0 62%); }
+.tester-player li::before { background: #b79bff; }
+/* The crack. The violet side reaches 72px over the silver one and is cut along an uneven line; the
+   picture on top draws that same line, thicker and thinner, with hairlines running into both sides.
+   Cut and picture belong together: the line lies 36px from the edge in the cut and in the middle of
+   the 260px wide picture. Change both or neither. */
+.tester-crack { position: relative; margin-left: -72px; filter: drop-shadow(0 0 9px rgb(166 128 255 / .5)); }
+.tester-crack::after { position: absolute; top: 0; bottom: 0; left: -94px; width: 260px; content: ""; background: url("../images/realms/crack-down.svg?v=1") 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.tester-player {
+    padding-left: 118px;
+    background: radial-gradient(90% 80% at 100% 0%, #5a36ab, transparent 70%), linear-gradient(200deg, #38216f, #1a1236 75%);
+    clip-path: polygon(36.5px 0%, 34.2px 0.7%, 32.4px 1.3%, 31.4px 1.7%, 30.6px 2.2%, 29.9px 2.5%, 29.6px 2.9%, 28.9px 3.5%, 28.7px 4.1%, 27.7px 5.7%, 27px 6.5%, 27.4px 7.2%, 26.8px 8.2%, 25.8px 9.1%, 25.4px 9.6%, 24.3px 10.2%, 23.7px 10.9%, 23.8px 11.6%, 23.8px 12.1%, 25.9px 13.3%, 26.3px 14%, 25.3px 14.9%, 23.3px 16.4%, 21.9px 18%, 21.9px 18.9%, 22.8px 19.5%, 23px 20.2%, 23px 20.5%, 22.8px 20.9%, 22.9px 21.2%, 22.7px 21.8%, 21.5px 22.7%, 20.2px 23.3%, 20.9px 23.6%, 20.4px 24.1%, 20.4px 24.4%, 20px 24.8%, 21.6px 25.3%, 23.4px 26.2%, 22.7px 26.9%, 23.4px 27.3%, 24.8px 27.7%, 26.5px 28.3%, 27px 28.8%, 26.1px 29.3%, 26.1px 29.9%, 26px 30.6%, 25.7px 31.3%, 25.7px 32.1%, 26.9px 33.2%, 28.1px 34.2%, 29.7px 35%, 31.3px 35.6%, 31.6px 36.2%, 33.4px 37.4%, 35.1px 38.5%, 35.3px 39.9%, 36.5px 40.8%, 39.3px 41.5%, 41.6px 42.2%, 42.9px 42.5%, 46.3px 43.4%, 50.7px 45%, 53.2px 46.6%, 55px 47.4%, 54.2px 48.4%, 53.8px 49.2%, 53.4px 49.7%, 52.9px 50.2%, 53.2px 50.6%, 52.7px 51.4%, 52.6px 51.9%, 52.4px 52.4%, 53px 53.9%, 55px 55.1%, 54.8px 56.2%, 56.1px 58.4%, 55.9px 59.8%, 56.6px 60.6%, 56.2px 61.2%, 56.3px 61.8%, 54.9px 62.8%, 53.2px 63.8%, 51.2px 64.8%, 47.5px 66.6%, 46.8px 68%, 48.5px 69%, 47.3px 70.2%, 47.3px 71.4%, 44.6px 72.4%, 42.6px 73%, 41.1px 73.9%, 39.4px 74.5%, 37.5px 76.6%, 31.8px 78.6%, 27.9px 79.7%, 24.7px 80.7%, 25.4px 81.6%, 26.3px 82.2%, 26.1px 82.7%, 26.7px 83.4%, 28.1px 84.9%, 30.2px 85.8%, 32.7px 87.1%, 37.2px 88.5%, 37.6px 88.8%, 38.6px 89.4%, 39.5px 90.2%, 41px 90.9%, 43.3px 91.6%, 44.3px 92.2%, 45.2px 92.6%, 46.5px 92.9%, 45px 93.6%, 44.2px 94.1%, 45.2px 94.5%, 46.3px 95.3%, 45.9px 95.6%, 45.6px 95.9%, 44.9px 96.4%, 44.2px 96.8%, 44.3px 97.1%, 43.9px 97.6%, 43.6px 97.9%, 43.1px 98.1%, 43px 98.6%, 43.7px 98.8%, 43.9px 99.3%, 44.9px 100%, 100% 100%, 100% 0);
+}
+
+/* How to apply: one bar under both sides. */
+.tester-apply { display: flex; margin-top: 16px; padding: 32px 36px 32px 44px; align-items: center; justify-content: space-between; gap: 40px; border-radius: var(--shape-xxl); background: #0f131c; }
+.mirrorgate-page .tester-apply h3 { margin: 0 0 6px; color: var(--silver-hi); font-size: 1.5rem; line-height: 1.2; }
+.tester-apply p { max-width: 62ch; margin: 0; color: var(--ink-soft); font-size: 1.08rem; line-height: 1.5; }
+.tester-apply .button { flex: none; }
+
+@media (max-width: 920px) {
+    /* Stacked: the crack now runs across, along the top of the violet side. */
+    .testers { grid-template-columns: minmax(0, 1fr); }
+    .tester { padding: 32px 28px; }
+    .tester-dm { padding-bottom: 88px; }
+    .tester-crack { margin: -60px 0 0; }
+    .tester-crack::after { top: -94px; right: 0; bottom: auto; left: 0; width: auto; height: 260px; background-image: url("../images/realms/crack-across.svg?v=1"); }
+    .tester-player { padding-top: 92px; clip-path: polygon(0% 36.5px, 0.7% 34.2px, 1.3% 32.4px, 1.7% 31.4px, 2.2% 30.6px, 2.5% 29.9px, 2.9% 29.6px, 3.5% 28.9px, 4.1% 28.7px, 5.7% 27.7px, 6.5% 27px, 7.2% 27.4px, 8.2% 26.8px, 9.1% 25.8px, 9.6% 25.4px, 10.2% 24.3px, 10.9% 23.7px, 11.6% 23.8px, 12.1% 23.8px, 13.3% 25.9px, 14% 26.3px, 14.9% 25.3px, 16.4% 23.3px, 18% 21.9px, 18.9% 21.9px, 19.5% 22.8px, 20.2% 23px, 20.5% 23px, 20.9% 22.8px, 21.2% 22.9px, 21.8% 22.7px, 22.7% 21.5px, 23.3% 20.2px, 23.6% 20.9px, 24.1% 20.4px, 24.4% 20.4px, 24.8% 20px, 25.3% 21.6px, 26.2% 23.4px, 26.9% 22.7px, 27.3% 23.4px, 27.7% 24.8px, 28.3% 26.5px, 28.8% 27px, 29.3% 26.1px, 29.9% 26.1px, 30.6% 26px, 31.3% 25.7px, 32.1% 25.7px, 33.2% 26.9px, 34.2% 28.1px, 35% 29.7px, 35.6% 31.3px, 36.2% 31.6px, 37.4% 33.4px, 38.5% 35.1px, 39.9% 35.3px, 40.8% 36.5px, 41.5% 39.3px, 42.2% 41.6px, 42.5% 42.9px, 43.4% 46.3px, 45% 50.7px, 46.6% 53.2px, 47.4% 55px, 48.4% 54.2px, 49.2% 53.8px, 49.7% 53.4px, 50.2% 52.9px, 50.6% 53.2px, 51.4% 52.7px, 51.9% 52.6px, 52.4% 52.4px, 53.9% 53px, 55.1% 55px, 56.2% 54.8px, 58.4% 56.1px, 59.8% 55.9px, 60.6% 56.6px, 61.2% 56.2px, 61.8% 56.3px, 62.8% 54.9px, 63.8% 53.2px, 64.8% 51.2px, 66.6% 47.5px, 68% 46.8px, 69% 48.5px, 70.2% 47.3px, 71.4% 47.3px, 72.4% 44.6px, 73% 42.6px, 73.9% 41.1px, 74.5% 39.4px, 76.6% 37.5px, 78.6% 31.8px, 79.7% 27.9px, 80.7% 24.7px, 81.6% 25.4px, 82.2% 26.3px, 82.7% 26.1px, 83.4% 26.7px, 84.9% 28.1px, 85.8% 30.2px, 87.1% 32.7px, 88.5% 37.2px, 88.8% 37.6px, 89.4% 38.6px, 90.2% 39.5px, 90.9% 41px, 91.6% 43.3px, 92.2% 44.3px, 92.6% 45.2px, 92.9% 46.5px, 93.6% 45px, 94.1% 44.2px, 94.5% 45.2px, 95.3% 46.3px, 95.6% 45.9px, 95.9% 45.6px, 96.4% 44.9px, 96.8% 44.2px, 97.1% 44.3px, 97.6% 43.9px, 97.9% 43.6px, 98.1% 43.1px, 98.6% 43px, 98.8% 43.7px, 99.3% 43.9px, 100% 44.9px, 100% 100%, 0 100%); }
+    .tester-apply { padding: 28px; align-items: stretch; flex-direction: column; gap: 24px; }
+}
+@media (max-width: 560px) {
+    .testers,
+    .tester-apply { border-radius: var(--shape-xl-inc); }
+    .tester,
+    .tester-player { padding-inline: 22px; }
+    .tester-apply { padding: 24px 22px; }
+}
+
+/* ─── Closing: the title above the mirror line, its broken reflection below ── */
+
+.realm-exit { position: relative; isolation: isolate; width: var(--page); margin: 40px auto 0; padding: 120px 0 110px; text-align: center; }
+.mirrorgate-page .exit-title { margin: 0; color: var(--silver-hi); background: none; -webkit-text-fill-color: currentColor; font-family: var(--caps); font-size: clamp(1.9rem, 7.1vw, 6.6rem); font-weight: 700; letter-spacing: -.01em; line-height: 1.02; text-wrap: nowrap; }
+/* The mirror line with its light, as wide as the window. */
+.realm-exit > h2::after,
+.realm-exit > h2::before { position: absolute; left: 50%; z-index: -1; width: 100vw; content: ""; pointer-events: none; transform: translateX(-50%); }
+.realm-exit > h2 { position: relative; padding-bottom: 14px; }
+.realm-exit > h2::after { bottom: 0; height: 2px; background: radial-gradient(closest-side, #f3edff, rgb(166 128 255 / .55) 45%, transparent); }
+.realm-exit > h2::before { bottom: -260px; height: 520px; background: radial-gradient(closest-side, rgb(124 84 226 / .3), rgb(124 84 226 / .1) 50%, transparent); }
+/* The reflection: three copies lie on top of each other, each shows one piece, slightly out of place. */
+.exit-reflection { position: relative; display: grid; padding-bottom: 14px; transform: scaleY(-1); transform-origin: 50% 50%; -webkit-mask: linear-gradient(transparent 4%, rgb(0 0 0 / .3) 45%, #000); mask: linear-gradient(transparent 4%, rgb(0 0 0 / .3) 45%, #000); user-select: none; }
+.mirrorgate-page .exit-reflection .exit-title { grid-area: 1 / 1; color: #a585f5; opacity: .75; }
+.exit-reflection .exit-title:nth-child(1) { clip-path: polygon(-5% -10%, 36% -10%, 29% 45%, 33% 110%, -5% 110%); translate: -5px 3px; rotate: .5deg; animation: exit-drift 9s ease-in-out infinite alternate; }
+.exit-reflection .exit-title:nth-child(2) { clip-path: polygon(36% -10%, 71% -10%, 62% 40%, 67% 110%, 33% 110%, 29% 45%); }
+.exit-reflection .exit-title:nth-child(3) { clip-path: polygon(71% -10%, 105% -10%, 105% 110%, 67% 110%, 62% 40%); translate: 7px -5px; rotate: -.7deg; animation: exit-drift 12s ease-in-out infinite alternate-reverse; }
+/* The outer pieces drift a little; the middle one holds still. */
+@keyframes exit-drift { to { translate: 0 -2px; rotate: 0deg; } }
+.exit-text { max-width: 40em; margin: 34px auto 0; color: var(--ink-soft); font-size: 1.2rem; line-height: 1.55; text-wrap: pretty; }
+
+/* Three connected tiles; the pressed one gets rounder, as in Material 3 Expressive. */
+.exit-ways { display: grid; margin-top: 52px; grid-template-columns: 1.7fr 1fr 1fr; gap: 6px; text-align: left; }
+.exit-way { position: relative; display: flex; min-height: 148px; padding: 26px 28px; flex-direction: column; justify-content: flex-end; border-radius: 16px; color: var(--silver-hi); background: #1a2130; transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects), filter var(--effects-duration) var(--effects); }
+.exit-way:first-child { border-radius: var(--shape-xxl) 16px 16px var(--shape-xxl); }
+.exit-way:last-child { border-radius: 16px var(--shape-xxl) var(--shape-xxl) 16px; }
+.exit-way strong { font-family: var(--caps); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.exit-way span { margin-top: 4px; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.35; }
+.exit-way i { position: absolute; top: 22px; right: 26px; font-family: var(--font); font-size: 1.35rem; font-style: normal; transition: translate var(--spring-fast-duration) var(--spring-fast); }
+.exit-way:hover { background: #252e41; }
+.exit-way:hover i { translate: 0 -4px; }
+.exit-way:active { border-radius: var(--shape-xxl); }
+.exit-way:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 3px; }
+.exit-way-main { color: var(--on-accent); background: var(--brushed); }
+.exit-way-main strong { font-size: 1.7rem; }
+.exit-way-main span { color: #2b3342; }
+.exit-way-main:hover { background: var(--brushed); filter: brightness(1.07); }
+
+.exit-license { display: flex; margin: 26px 0 0; flex-wrap: wrap; justify-content: center; gap: 4px 28px; color: var(--ink-soft); font-size: 1.02rem; }
+.exit-license > * { display: inline-flex; min-height: 44px; align-items: center; }
+.exit-license a { color: var(--silver); text-decoration: underline; text-decoration-color: rgb(201 211 224 / .35); text-underline-offset: 5px; }
+.exit-license a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 760px) {
+    .realm-exit { padding: 72px 0 72px; }
+    .exit-ways { margin-top: 36px; grid-template-columns: minmax(0, 1fr); }
+    .exit-way { min-height: 104px; padding: 22px 24px; }
+    .exit-way:first-child { border-radius: var(--shape-xl-inc) var(--shape-xl-inc) 16px 16px; }
+    .exit-way:last-child { border-radius: 16px 16px var(--shape-xl-inc) var(--shape-xl-inc); }
+    .exit-way-main strong { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .exit-reflection .exit-title { animation: none !important; }
+    .exit-way,
+    .exit-way i,
+    .tester .get-shape::before { transition: none; }
 }

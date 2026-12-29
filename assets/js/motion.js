@@ -1,9 +1,8 @@
 // Material 3 Expressive motion: ripples, the travelling navigation indicator,
-// staggered list entrances and the rollable d20.
+// and staggered list entrances.
 // Pure decoration – the site works the same without this file.
 (() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const german = () => document.documentElement.lang === 'de';
 
     // ─── Ripple ──────────────────────────────────────────────────────────
     const RIPPLE_TARGETS = [
@@ -109,97 +108,4 @@
         window.addEventListener('site-language-change', () => window.requestAnimationFrame(() => sync(false)));
         document.fonts?.ready.then(() => sync(false)).catch(() => {});
     }
-
-    // ─── The Mirrored Realms: roll the d20 ───────────────────────────────
-    // The die at the foot of the page is taken over by die3d.js (marked data-die3d).
-    const dice = document.querySelectorAll('.mirrorgate-page .realm-d20:not([data-die3d])');
-    if (!document.querySelector('.mirrorgate-page .realm-d20')) return;
-
-    const announcer = document.createElement('p');
-    announcer.className = 'd20-result';
-    announcer.setAttribute('aria-live', 'polite');
-    document.body.append(announcer);
-
-    const label = () => (german() ? 'W20 würfeln' : 'Roll the d20');
-    const resultText = (value) => {
-        if (value === 20) return german() ? 'Natürliche 20! Kritischer Erfolg.' : 'Natural 20! Critical success.';
-        if (value === 1) return german() ? 'Natürliche 1. Kritischer Fehlschlag.' : 'Natural 1. Critical failure.';
-        return german() ? `Du hast eine ${value} gewürfelt.` : `You rolled ${[8, 11, 18].includes(value) ? 'an' : 'a'} ${value}.`;
-    };
-
-    // A ring of light spreading out from a die that rolled a natural 20.
-    const burst = (die) => {
-        if (reducedMotion.matches) return;
-        const ring = document.createElement('span');
-        ring.className = 'd20-burst';
-        ring.setAttribute('aria-hidden', 'true');
-        const box = die.getBoundingClientRect();
-        const parent = die.parentElement;
-        const origin = parent.getBoundingClientRect();
-        if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
-        ring.style.left = `${box.left - origin.left + box.width / 2}px`;
-        ring.style.top = `${box.top - origin.top + box.height / 2}px`;
-        parent.append(ring);
-        ring.addEventListener('animationend', () => ring.remove());
-    };
-
-    // Shared with the 3D die (die3d.js).
-    window.realmDice = { label, burst, announce: (value) => { announcer.textContent = resultText(value); } };
-
-    dice.forEach((die) => {
-        const face = die.querySelector('text');
-        if (!face) return;
-
-        // Everything inside the SVG tumbles together; the SVG keeps its idle float.
-        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        group.setAttribute('class', 'd20-roll');
-        group.append(...die.childNodes);
-        die.append(group);
-
-        die.removeAttribute('aria-hidden');
-        die.setAttribute('role', 'button');
-        die.setAttribute('tabindex', '0');
-        die.setAttribute('aria-label', label());
-        die.removeAttribute('focusable');
-
-        let rolling = false;
-        const roll = () => {
-            if (rolling) return;
-            rolling = true;
-            die.classList.remove('is-crit', 'is-fumble');
-            die.closest('.mirrorgate-visual')?.classList.remove('is-crit');
-
-            const result = 1 + Math.floor(Math.random() * 20);
-            const duration = reducedMotion.matches ? 0 : 900;
-            die.classList.add('is-rolling');
-
-            // Faces flicker past while the die tumbles.
-            const flicker = window.setInterval(() => { face.textContent = String(1 + Math.floor(Math.random() * 20)); }, 70);
-
-            window.setTimeout(() => {
-                window.clearInterval(flicker);
-                face.textContent = String(result);
-                die.classList.remove('is-rolling');
-
-                if (result === 20) {
-                    die.classList.add('is-crit');
-                    die.closest('.mirrorgate-visual')?.classList.add('is-crit');
-                    burst(die);
-                } else if (result === 1) {
-                    die.classList.add('is-fumble');
-                }
-
-                window.realmDice.announce(result);
-                rolling = false;
-            }, duration);
-        };
-
-        die.addEventListener('click', roll);
-        die.addEventListener('keydown', (event) => {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            event.preventDefault();
-            roll();
-        });
-        window.addEventListener('site-language-change', () => die.setAttribute('aria-label', label()));
-    });
 })();
