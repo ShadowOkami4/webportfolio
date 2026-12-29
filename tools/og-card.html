@@ -1,6 +1,8 @@
 <!doctype html>
 <!-- Link-preview cards (Open Graph images), rendered to assets/images/og-*.png
-     by tools/build-og.mjs. One template, picked with ?card=okami|voidline|lunaecho|realms.
+     by tools/build-og.mjs. One template, picked with ?card=okami|voidline|lunaecho|realms|bigify.
+     Every card has the same calm layout: title in its site's own style, one tagline, and the
+     sender row (wolf logo and address) on the left; the project's picture on the right.
      Uses the site's own tokens, shapes and fonts, so each card matches its page. -->
 <html lang="en">
 <head>
@@ -34,30 +36,19 @@
                 var(--md-sys-color-surface-container-lowest);
             font-family: "Roboto Flex", "Segoe UI", sans-serif;
         }
-        .wordmark {
-            position: absolute;
-            right: -30px;
-            bottom: -70px;
-            margin: 0;
-            color: transparent;
-            font-size: 380px;
-            font-stretch: 42%;
-            font-weight: 760;
-            line-height: .8;
-            white-space: nowrap;
-            -webkit-text-stroke: 2px color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
-        }
         .copy { position: relative; z-index: 2; }
-        .brand { display: flex; margin: 0 0 24px; align-items: center; gap: 16px; font-size: 24px; font-weight: 800; letter-spacing: .16em; }
-        .brand img { width: 56px; height: 56px; object-fit: contain; }
-        .brand small { display: block; margin-top: 4px; color: var(--md-sys-color-on-surface-variant); font-size: 15px; font-weight: 600; letter-spacing: .12em; }
         h1 { margin: 0; font-size: 88px; font-stretch: 42%; font-weight: 760; letter-spacing: -.005em; line-height: .95; }
         h1 span { color: var(--md-sys-color-primary); }
         /* Project cards: the name is the headline, the tagline sits below it. */
-        .project h1 { font-size: 150px; line-height: .86; text-transform: uppercase; }
-        .tagline { max-width: 600px; margin: 20px 0 0; color: var(--md-sys-color-on-surface-variant); font-size: 31px; font-weight: 500; line-height: 1.25; }
+        .project h1 { font-size: 136px; line-height: .9; text-transform: uppercase; white-space: nowrap; }
+        /* Projects with a logo show it in front of the name, as on their pages. */
+        h1 .logo { height: .82em; margin-right: .16em; vertical-align: -.1em; }
+        .tagline { max-width: 500px; margin: 26px 0 0; color: var(--md-sys-color-on-surface); font-size: 33px; font-weight: 450; line-height: 1.25; text-wrap: balance; }
         .tagline:empty { display: none; }
-        .url { display: inline-block; margin: 30px 0 0; padding: 10px 24px; border-radius: 999px; color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); font-size: 24px; font-weight: 700; letter-spacing: .02em; }
+        /* The sender: wolf logo and the page's address. */
+        .sender { display: flex; margin: 40px 0 0; align-items: center; gap: 14px; color: var(--md-sys-color-on-surface-variant); font-size: 25px; font-weight: 500; }
+        body:not(.project) .sender img { display: none; } /* the homepage card already shows the wolf, large */
+        .sender img { width: 44px; height: 44px; object-fit: contain; }
 
         .mark { position: relative; z-index: 1; display: grid; width: 430px; height: 430px; place-items: center; }
         .mark i { position: absolute; display: block; }
@@ -73,15 +64,34 @@
         .clover { top: 0; right: 2%; width: 18%; aspect-ratio: 1; background: var(--md-sys-color-tertiary); clip-path: var(--shape-clover); transform: rotate(20deg); }
         .gem { bottom: 6%; left: 0; width: 12%; aspect-ratio: 1; background: var(--md-sys-color-primary); clip-path: var(--shape-gem); transform: rotate(-14deg); }
         .mark > img { position: relative; width: 62%; filter: drop-shadow(0 18px 40px rgb(0 0 0 / .45)); }
-        .portal { display: none; }
+        .portal, .art, .star { display: none; }
+        .art { position: absolute; z-index: 1; }
 
-        /* Voidline: a dark shape so the purple logo stands out. */
-        .voidline-page .main { clip-path: var(--shape-cookie9); background: radial-gradient(circle at 50% 45%, #1d1329, #0c0910 75%); }
-        .voidline-page .ring { background: color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent); }
+        /* Voidline: the Starlight scene from its page and homepage card. The planet with its lit edge,
+           the star on that edge, and the laptop running Voidline in front. */
+        .voidline-page { background: radial-gradient(1.5px 1.5px at 9% 14%, #fff, transparent), radial-gradient(1px 1px at 31% 9%, rgb(195 177 255 / .9), transparent), radial-gradient(1.5px 1.5px at 57% 12%, #fff, transparent), radial-gradient(1px 1px at 47% 78%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 22% 91%, rgb(94 211 220 / .9), transparent), radial-gradient(1px 1px at 70% 6%, rgb(255 255 255 / .8), transparent), radial-gradient(1px 1px at 5% 60%, rgb(255 255 255 / .6), transparent), radial-gradient(700px 520px at 78% 40%, rgb(142 107 255 / .3), transparent 72%), #0b0910; }
+        .voidline-page h1 { font-size: 122px; }
+        .voidline-page .art { top: 120px; left: 430px; display: block; width: 980px; height: 980px; border-radius: 50%; background: #07050d; box-shadow: inset 0 2px 1px #f3e9ff, inset 0 6px 18px rgb(195 177 255 / .75), inset 0 24px 80px rgb(142 107 255 / .42), 0 -8px 60px rgb(142 107 255 / .5); -webkit-mask: linear-gradient(90deg, transparent 4%, #000 30%); }
+        .voidline-page .star { position: absolute; z-index: 1; top: 163px; left: 720px; display: block; width: 0; height: 0; }
+        .voidline-page .star::before,
+        .voidline-page .star::after { position: absolute; width: 260px; height: 260px; content: ""; translate: -50% -50%; }
+        .voidline-page .star::before { background: radial-gradient(closest-side, #fff 0 3%, rgb(255 232 188 / .8) 9%, rgb(195 177 255 / .3) 34%, transparent); }
+        .voidline-page .star::after { background: #fffaf0; clip-path: polygon(50% 0, 50.8% 49.2%, 100% 50%, 50.8% 50.8%, 50% 100%, 49.2% 50.8%, 0 50%, 49.2% 49.2%); }
+        .voidline-page .mark > img { width: 620px; margin: 40px -60px 0 -130px; max-width: none; }
 
-        /* LunaEcho: a softer, rounder shape behind the cat. */
-        .luna-page .main { clip-path: var(--shape-cookie6); transform: none; }
-        .luna-page .mark > img { width: 74%; }
+        /* LunaEcho: the night sky with the example chat; the name is the project's own lettering. */
+        .luna-page { background: radial-gradient(1.5px 1.5px at 6% 12%, #fff, transparent), radial-gradient(1px 1px at 28% 8%, rgb(255 154 208 / .9), transparent), radial-gradient(1.5px 1.5px at 44% 86%, rgb(185 162 255 / .9), transparent), radial-gradient(1px 1px at 14% 88%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 49% 14%, rgb(134 208 255 / .9), transparent), radial-gradient(1px 1px at 97% 90%, #fff, transparent), radial-gradient(620px 520px at 76% 40%, rgb(155 123 255 / .28), transparent 72%), radial-gradient(560px 380px at 0% 100%, rgb(255 140 198 / .13), transparent 72%), #0a081d; }
+        .luna-page h1 .name { display: block; width: 430px; height: auto; }
+        .luna-page .mark object { width: 610px; height: 508px; margin: -40px -40px -40px -140px; }
+
+        /* Bigify: the TV with the Now Playing screen in the app's violet and pink glow. */
+        .bigify-page { background: radial-gradient(760px 560px at 72% 6%, rgb(171 115 255 / .5), transparent 72%), radial-gradient(620px 480px at 100% 100%, rgb(255 138 208 / .34), transparent 72%), radial-gradient(560px 420px at 0% 100%, rgb(106 63 194 / .3), transparent 72%), #100d15; }
+        .bigify-page h1 { font-size: 118px; font-stretch: 100%; font-weight: 850; letter-spacing: -.035em; text-transform: none; }
+        .bigify-page h1 .logo { height: .98em; vertical-align: -.2em; }
+        .bigify-page .mark > img { width: 590px; margin: 0 -24px 0 -136px; max-width: none; padding: 9px; border-radius: 24px; background: linear-gradient(180deg, #2a2635, #121019); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); rotate: 3deg; }
+
+        /* These cards have a scene of their own instead of the shapes. */
+        .project .mark i { display: none; }
 
         /* The Mirrored Realms: brushed silver on slate, as on the page and in the vault's theme. */
         .mirrorgate-page {
@@ -98,13 +108,18 @@
                 #07090e;
             font-family: "EB Garamond", Georgia, serif;
         }
-        .mirrorgate-page .brand { font-family: "Roboto Flex", sans-serif; }
-        .mirrorgate-page h1 { font-family: "Cinzel", serif; font-size: 100px; font-stretch: normal; font-weight: 600; line-height: .92; text-transform: none; }
-        .mirrorgate-page h1 em { display: block; margin-bottom: 8px; font-size: .42em; font-style: normal; font-weight: 700; letter-spacing: .14em; color: var(--silver-hi); background: linear-gradient(180deg, #fff, var(--silver-lo)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-        .mirrorgate-page h1 span { display: inline-block; color: transparent; font-weight: 500; -webkit-text-stroke: 1.6px var(--silver); text-shadow: 0 0 40px color-mix(in srgb, var(--silver) 30%, transparent); -webkit-box-reflect: below -14px linear-gradient(transparent 58%, rgb(0 0 0 / .22)); }
-        .mirrorgate-page .tagline { font-size: 34px; font-style: italic; color: var(--silver); }
-        .mirrorgate-page .url { color: #10141c; background: linear-gradient(180deg, #ffffff 0%, #dfe6ef 22%, #aab6c5 50%, #e8eef5 74%, #9aa6b4 100%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); font-family: "Cinzel", serif; font-size: 22px; letter-spacing: .06em; }
-        .mirrorgate-page .mark i,
+        /* Two typefaces only: Cinzel for the title, EB Garamond for everything else. */
+        .mirrorgate-page .copy { min-width: 0; } /* the long title must not push the die aside */
+        /* The title as on the page: a small silver line above the large outlined word with its reflection. */
+        .mirrorgate-page h1 { font-family: "Cinzel", serif; font-size: 132px; font-stretch: normal; font-weight: 600; line-height: .92; text-transform: none; white-space: nowrap; }
+        .mirrorgate-page h1 em { display: block; width: max-content; margin-bottom: 8px; font-size: .42em; font-style: normal; font-weight: 700; letter-spacing: .14em; background: linear-gradient(180deg, #fff, var(--silver-lo)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        /* The letters are built from overlapping parts: the dark fill covers their seams and the inner half of
+           the outline, so the line is set twice as thick as it looks. */
+        .mirrorgate-page h1 span { display: inline-block; color: #07080d; font-weight: 500; -webkit-text-stroke: 3.8px var(--silver); paint-order: stroke fill; text-shadow: 0 0 40px color-mix(in srgb, var(--silver) 30%, transparent); -webkit-box-reflect: below -18px linear-gradient(transparent 58%, rgb(0 0 0 / .22)); }
+        .mirrorgate-page .tagline { max-width: 560px; margin-top: 56px; font-size: 36px; font-weight: 400; line-height: 1.2; color: var(--silver-hi); }
+        .mirrorgate-page .sender { color: var(--silver); font-size: 26px; }
+        /* Moves the text so the word's reflection starts level with the mirror between the two dice. */
+        .mirrorgate-page .copy { translate: 0 33px; }
         .mirrorgate-page .mark > img { display: none; }
         /* The glass die from the project page and the homepage card: four pictures on top of each other. */
         .mirrorgate-page .portal { position: relative; display: block; width: 848px; height: 620px; margin: -100px -226px -100px; }
@@ -113,16 +128,14 @@
     </style>
 </head>
 <body>
-    <p class="wordmark"></p>
+    <span class="art"></span><span class="star"></span>
     <div class="copy">
-        <p class="brand"><img src="../assets/images/okami-logo-v4.png" alt=""><span>OKAMI<small></small></span></p>
         <h1></h1>
         <p class="tagline"></p>
-        <p class="url"></p>
+        <p class="sender"><img src="../assets/images/okami-logo-v4.png" alt=""><span></span></p>
     </div>
     <div class="mark">
         <i class="ring"></i><i class="main"></i><i class="clover"></i><i class="gem"></i>
-        <img alt="">
         <div class="portal">
             <img src="../assets/images/realms/die-splinters.webp" alt="">
             <img src="../assets/images/realms/die-broken.webp" alt="">
@@ -132,39 +145,44 @@
     </div>
     <script>
         // Card contents. `scope` is the page class whose colour tokens the card uses.
+        // `picture` is what stands on the right; the realms card has its die in the markup above.
         const CARDS = {
             okami: {
-                scope: '', label: 'DIGITAL WORKSHOP', wordmark: 'OKAMI',
+                scope: '',
                 title: 'Welcome to my<br>digital workshop.<br><span>Half finished,<br>fully loved.</span>',
-                tagline: '', url: 'shadowokami.com', image: '../assets/images/okami-logo-v4.png'
+                tagline: '', url: 'shadowokami.com', picture: '<img src="../assets/images/okami-logo-v4.png" alt="">'
             },
             voidline: {
-                scope: 'voidline-page project', label: 'PROJECT / 01', wordmark: 'VOID',
-                title: 'Voidline',
-                tagline: 'An open-source desktop shell for Hyprland and Niri. Version 0.4.0.',
-                url: 'shadowokami.com/Voidline', image: '../assets/images/voidline-logo-v5.svg'
+                scope: 'voidline-page project',
+                title: '<img class="logo" src="../assets/images/voidline-logo-v5.svg" alt="">Voidline',
+                tagline: 'An open-source desktop shell for Hyprland and Niri.',
+                url: 'shadowokami.com/Voidline', picture: '<img src="../assets/images/voidline-042-render-laptop.webp" alt="">'
             },
             lunaecho: {
-                scope: 'luna-page project', label: 'PROJECT / 02', wordmark: 'LUNA',
-                title: 'Luna<span>Echo</span>',
+                scope: 'luna-page project',
+                title: '<img class="name" src="og/luna-wordmark.svg" alt="LunaEcho">',
                 tagline: 'One bot. Every community tool. Your way.',
-                url: 'shadowokami.com/LunaEcho', image: '../assets/images/lunaecho-logo-v5.svg'
+                url: 'shadowokami.com/LunaEcho', picture: '<object type="image/svg+xml" data="og/luna-art.svg"></object>'
             },
             realms: {
-                scope: 'mirrorgate-page project', label: 'PROJECT / 03', wordmark: '',
+                scope: 'mirrorgate-page project',
                 title: '<em>The Mirrored</em><span>Realms</span>',
                 tagline: 'An open-source D&amp;D 5.5e setting where mirrors remember other lives.',
-                url: 'shadowokami.com/Mirrored_Realms', image: ''
+                url: 'shadowokami.com/Mirrored_Realms', picture: ''
+            },
+            bigify: {
+                scope: 'bigify-page project',
+                title: '<img class="logo" src="../assets/images/bigify-logo.webp" alt="">Bigify',
+                tagline: 'Spotify Connect for Linux TVs and the Steam Deck.',
+                url: 'shadowokami.com/Bigify', picture: '<img src="../assets/images/bigify-now-playing.webp" alt="">'
             }
         };
         const card = CARDS[new URLSearchParams(location.search).get('card')] || CARDS.okami;
         document.body.className = card.scope;
-        document.querySelector('.wordmark').textContent = card.wordmark;
-        document.querySelector('.brand small').textContent = card.label;
         document.querySelector('h1').innerHTML = card.title;
         document.querySelector('.tagline').innerHTML = card.tagline;
-        document.querySelector('.url').textContent = card.url;
-        if (card.image) document.querySelector('.mark > img').src = card.image;
+        document.querySelector('.sender span').textContent = card.url;
+        document.querySelector('.mark').insertAdjacentHTML('beforeend', card.picture);
     </script>
 </body>
 </html>

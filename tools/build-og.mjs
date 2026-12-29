@@ -9,12 +9,7 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 // Must match the CARDS object in og-card.html.
-// voidline is left out: og-voidline.png is the 0.4.0 preview image from the Voidline
-// repository (assets/preview/voidline-0.4.0.png, scaled to 1200x630). Add it back here to
-// render the plain card again.
-// lunaecho is left out too: og-lunaecho.png is the project card from the LunaEcho
-// repository (branding/card/lunaecho-card.png, 1200x630).
-const CARDS = ["okami", "realms"];
+const CARDS = ["okami", "voidline", "lunaecho", "realms", "bigify"];
 
 const candidates = [
     process.env.BROWSER,
