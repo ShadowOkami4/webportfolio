@@ -13,6 +13,11 @@
    Order in this file: tokens → hero → about → projects → project art → contact → responsive.
    ═══════════════════════════════════════════════════════════════════════════ */
 
+/* The Mirrored Realms' own typefaces, for its project card. */
+@font-face { font-family: "Cinzel"; src: url("../fonts/cinzel-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+@font-face { font-family: "EB Garamond"; src: url("../fonts/eb-garamond-italic-latin.woff2") format("woff2"); font-style: italic; font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC; }
+
 /* ─── Stream accents ─────────────────────────────────────────────────────────
    The same accent colours the stream kit uses (shared/okami.css). Change them here and
    every pill, chip and spark on the homepage follows. */
@@ -565,11 +570,112 @@
 .project:hover .void-card-logo { rotate: -12deg; }
 .project-voidline .project-open { color: #1d1040; background: #c3b1ff; }
 @media (prefers-reduced-motion: reduce) { .void-card-star::before, .void-card-star::after { animation: none; } }
-/* LunaEcho: the project card (chat preview + logo). It has its own title, so no shade,
-   and the logo side stays in view when the card crops it. */
-.luna-media { background: #0a081d; }
+/* LunaEcho: a chat that plays in a loop (18 s) next to the cat. Everything inside is sized in em,
+   and one em follows the size of the picture area, so the scene scales as a whole. */
+.luna-media {
+    background:
+        radial-gradient(1.5px 1.5px at 6% 9%, #fff, transparent), radial-gradient(1px 1px at 27% 5%, rgb(255 255 255 / .8), transparent),
+        radial-gradient(1px 1px at 58% 12%, rgb(255 154 208 / .9), transparent), radial-gradient(1.5px 1.5px at 66% 38%, rgb(255 255 255 / .8), transparent),
+        radial-gradient(1px 1px at 74% 8%, #fff, transparent), radial-gradient(1px 1px at 96% 30%, rgb(134 208 255 / .9), transparent),
+        radial-gradient(1px 1px at 61% 88%, rgb(255 255 255 / .7), transparent), radial-gradient(1.5px 1.5px at 78% 93%, rgb(185 162 255 / .9), transparent),
+        radial-gradient(1px 1px at 3% 70%, rgb(255 255 255 / .7), transparent),
+        radial-gradient(60% 80% at 82% 36%, rgb(155 123 255 / .26), transparent 70%),
+        radial-gradient(50% 60% at 20% 100%, rgb(255 140 198 / .14), transparent 70%),
+        #0a081d;
+}
 .luna-media::after { display: none; }
-.luna-media > .luna-card-preview { object-position: 100% 50%; }
+.luna-card-art { position: absolute; inset: 0; overflow: hidden; container-type: size; line-height: 1.35; }
+.luna-card-art > * { font-size: min(1.76cqw, 3.15cqh); }
+.luna-card-art p { margin: 0; }
+
+/* The chat window */
+.luna-chat { position: absolute; top: 50%; left: 3.4em; width: 29em; padding-bottom: .9em; border-radius: 1.2em; color: #dbdee1; background: #1e1f22; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07), 0 2.4em 4em -1.4em #000; translate: 0 -50%; rotate: -3deg; transition: rotate var(--spring-slow-duration) var(--spring-slow); }
+.project:hover .luna-chat { rotate: -1deg; }
+.luna-chat-top { display: flex; padding: .75em 1.2em; align-items: center; gap: .5em; border-bottom: 1px solid rgb(255 255 255 / .06); }
+.luna-chat-top b { color: #80848e; font-size: 1.3em; font-weight: 600; line-height: 1; }
+.luna-chat-top strong { color: #f2f3f5; }
+.luna-chat-top span { display: flex; margin-left: auto; gap: .35em; }
+.luna-chat-top i { width: .35em; height: .35em; border-radius: 50%; background: #80848e; }
+.luna-msg { position: relative; min-height: 2.8em; margin: .8em 1.2em 0; padding-left: 3.5em; }
+.luna-msg small { color: #949ba4; font-size: .74em; }
+.luna-msg strong { color: #f3a65a; font-weight: 700; }
+.luna-msg-bot strong { color: #c4b2ff; }
+.luna-msg-bot p b { padding: .1em .4em; border-radius: .35em; color: #fff; background: #7c5cff; font-size: .68em; font-weight: 750; }
+.luna-ava { position: absolute; top: .1em; left: 0; display: grid; width: 2.6em; height: 2.6em; place-items: center; overflow: hidden; border-radius: 50%; color: #fff; background: #f3a65a; font-weight: 800; }
+.luna-msg-bot { min-height: 1.5em; }
+.luna-msg-bot .luna-ava { background: #17123a; }
+.luna-ava img { width: 100%; height: auto; }
+/* "LunaEcho is typing": gone as soon as the first answer stands there. */
+.luna-typing { position: absolute; top: 2em; left: 3.5em; display: flex; padding: .55em .8em; gap: .3em; border-radius: 1em; background: #2b2d31; animation: luna-typing 18s linear infinite; }
+.luna-typing i { width: .45em; height: .45em; border-radius: 50%; background: #b9a2ff; animation: luna-dot 1.1s ease-in-out infinite; }
+.luna-typing i:nth-child(2) { animation-delay: .15s; }
+.luna-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes luna-dot { 30% { opacity: .3; translate: 0 -.22em; } }
+@keyframes luna-typing { 0%, 8% { opacity: 0; } 9%, 14% { opacity: 1; } 15%, 100% { opacity: 0; } }
+
+/* LunaEcho's answers: Discord embeds with a coloured edge */
+.luna-embed { --c: #ff9ad0; position: relative; margin: .55em 1.2em 0 4.7em; padding: .6em 1em .7em; border-radius: .5em; background: #2b2d31; box-shadow: inset .28em 0 0 var(--c); }
+.luna-embed p { font-size: .9em; }
+.luna-embed strong { color: #f2f3f5; font-weight: 700; }
+.luna-embed small { color: var(--c); font-size: .82em; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.luna-embed-music { --c: #86d0ff; padding-left: 5.2em; }
+.luna-embed-mod { --c: #ff6b81; }
+.luna-embed-mod s { color: #80848e; font-size: .92em; }
+.luna-embed-music svg { position: absolute; top: .7em; left: 1em; width: 3.4em; height: 3.4em; border-radius: .5em; fill: #eef0ff; background: linear-gradient(140deg, #7c5cff, #3f8fe6); }
+.luna-bar { display: block; width: 72%; height: .42em; margin-top: .5em; overflow: hidden; border-radius: 1em; background: #1b1c1f; }
+.luna-embed-music .luna-bar { width: 88%; }
+.luna-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff9ad0, #b9a2ff); transform-origin: 0 50%; animation: luna-xp 18s infinite; }
+.luna-embed-music .luna-bar i { background: #86d0ff; animation: luna-song 18s linear infinite; }
+@keyframes luna-xp { 0%, 18% { transform: scaleX(.12); animation-timing-function: cubic-bezier(.2, .8, .2, 1); } 26%, 100% { transform: scaleX(.78); } }
+@keyframes luna-song { 0%, 28% { transform: scaleX(.1); } 96%, 100% { transform: scaleX(.8); } }
+.luna-level { position: absolute; top: 50%; right: 1em; display: grid; width: 2.7em; height: 2.7em; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(140deg, #ff8cc6, #9b7bff); font-weight: 800; translate: 0 -50%; }
+.luna-chat-input { margin: .8em 1.2em 0; padding: .6em 1em; border-radius: .6em; color: #6d6f78; background: #2b2d31; font-size: .86em; }
+/* The two stickers pop over the window's edge when their answer arrives. */
+.luna-badge { position: absolute; z-index: 1; padding: .35em .95em; border-radius: 2em; color: #fff; font-weight: 800; box-shadow: 0 .6em 1.2em -.4em rgb(0 0 0 / .7); }
+.luna-badge-xp { top: 8.2em; right: -2.4em; background: linear-gradient(135deg, #ff8cc6, #9b7bff); rotate: 7deg; animation: luna-pop-xp 18s infinite; }
+.luna-badge-blocked { right: -1.7em; bottom: 4.4em; background: #ff6b81; rotate: -5deg; animation: luna-pop-blocked 18s infinite; }
+
+/* The script of the loop: every line rises in at its own moment, all leave together at the end. */
+.luna-step-1 { animation: luna-step-1 18s infinite; }
+.luna-step-2 { animation: luna-step-2 18s infinite; }
+.luna-step-3 { animation: luna-step-3 18s infinite; }
+.luna-step-4 { animation: luna-step-4 18s infinite; }
+.luna-step-5 { animation: luna-step-5 18s infinite; }
+@keyframes luna-step-1 { 0%, 2% { opacity: 0; transform: translateY(1em); animation-timing-function: cubic-bezier(.2, .9, .2, 1); } 5%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes luna-step-2 { 0%, 7% { opacity: 0; transform: translateY(1em); animation-timing-function: cubic-bezier(.2, .9, .2, 1); } 10%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes luna-step-3 { 0%, 15% { opacity: 0; transform: translateY(1em); animation-timing-function: cubic-bezier(.2, .9, .2, 1); } 18%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes luna-step-4 { 0%, 28% { opacity: 0; transform: translateY(1em); animation-timing-function: cubic-bezier(.2, .9, .2, 1); } 31%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes luna-step-5 { 0%, 42% { opacity: 0; transform: translateY(1em); animation-timing-function: cubic-bezier(.2, .9, .2, 1); } 45%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; transform: none; } }
+@keyframes luna-pop-xp { 0%, 24% { opacity: 0; scale: .4; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); } 27%, 95% { opacity: 1; scale: 1; } 99%, 100% { opacity: 0; scale: 1; } }
+@keyframes luna-pop-blocked { 0%, 47% { opacity: 0; scale: .4; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); } 50%, 95% { opacity: 1; scale: 1; } 99%, 100% { opacity: 0; scale: 1; } }
+
+/* The cat floats; its moon circles behind the head and in front of it. */
+.luna-side { position: absolute; top: 50%; right: 2em; display: grid; width: 20em; justify-items: center; gap: .9em; color: #e9e4ff; text-align: center; translate: 0 -52%; }
+.luna-cat { width: 15.5em; height: auto; overflow: visible; background: radial-gradient(closest-side, rgb(185 162 255 / .34), transparent); animation: luna-float 7s ease-in-out infinite alternate; }
+@keyframes luna-float { from { translate: 0 2.5%; rotate: -2deg; } to { translate: 0 -3.5%; rotate: 2deg; } }
+.luna-moon { fill: #fff; offset-path: path("M-230 0A230 58 0 0 0 230 0A230 58 0 0 0-230 0"); animation: luna-orbit 9s linear infinite, luna-hide 9s step-end infinite; }
+.luna-moon-back { animation-name: luna-orbit, luna-show; }
+@keyframes luna-orbit { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes luna-hide { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes luna-show { 0% { opacity: 0; } 50% { opacity: .75; } }
+.luna-side > p { font-size: 1.12em; font-weight: 600; text-wrap: balance; }
+.luna-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5em; }
+.luna-chips > span { display: inline-flex; padding: .3em .9em; align-items: center; gap: .5em; border-radius: 2em; background: rgb(185 162 255 / .1); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .4); font-size: .92em; }
+.luna-chips > span::before { width: .55em; height: .55em; border-radius: 50%; content: ""; background: #ff9ad0; }
+.luna-chips > span:nth-child(2)::before { background: #86d0ff; }
+.luna-chips > span:nth-child(3)::before { background: #ff6b81; }
+/* Now and then a shooting star crosses behind everything. */
+.luna-card-meteor { position: absolute; top: 4%; left: 88%; width: 11em; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, rgb(255 154 208 / .6) 30%, transparent); opacity: 0; rotate: -32deg; animation: luna-meteor 13s 3s infinite; }
+@keyframes luna-meteor { 0% { opacity: 0; translate: 0 0; } 1% { opacity: .9; } 7%, 100% { opacity: 0; translate: -34em 21em; } }
+.project-luna .project-open { color: #1a0f33; background: linear-gradient(120deg, #ff9ad0, #b9a2ff 55%, #86d0ff); }
+@media (prefers-reduced-motion: reduce) {
+    /* The finished chat stands still; nothing types, floats or circles. */
+    .luna-card-art * { animation: none !important; }
+    .luna-typing,
+    .luna-moon-back { display: none; }
+    .luna-moon-front { offset-distance: 32%; }
+    .luna-bar i { transform: scaleX(.7); }
+}
 
 /* Bigify: a TV with the Now Playing screen, standing in the living-room glow (red, yellow
    and the brand violet, like the app's artwork-coloured backdrop), with the logo on top. */
@@ -641,6 +747,84 @@
 .project-mirrorgate .project-extra { padding-left: 14px; border-left: 2px solid var(--project-accent); color: var(--muted); font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) {
     .mirror-card-layer { transition: none; animation: none; }
+}
+
+/* ═══ Text sides ══════════════════════════════════════════════════════════════
+   Number, type, title, text and tags keep their places on every card. Fonts, colours and
+   materials come from the project's own site, so each card feels like a door into it. */
+.project > * { min-width: 0; }
+/* A hairline in the project's colour runs around the whole card, over picture and text. */
+.project::after { position: absolute; inset: 0; z-index: 4; border-radius: inherit; content: ""; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--project-accent) 24%, transparent); transition: box-shadow var(--effects-duration) var(--effects); }
+.project:hover::after { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--project-accent) 55%, transparent); }
+
+/* Voidline: the void with its stars. The head is a piece of the shell's bar, the tags are its
+   modules, each with one of the shell's shapes. */
+.project-voidline,
+.project-voidline:hover { background: radial-gradient(90% 70% at 100% 100%, rgb(142 107 255 / .3), transparent 70%), radial-gradient(1.5px 1.5px at 82% 12%, #fff, transparent), radial-gradient(1px 1px at 64% 7%, rgb(195 177 255 / .9), transparent), radial-gradient(1px 1px at 92% 38%, rgb(255 255 255 / .7), transparent), radial-gradient(1px 1px at 7% 88%, rgb(255 255 255 / .6), transparent), radial-gradient(1px 1px at 46% 95%, rgb(94 211 220 / .9), transparent), #0b0910; }
+.project-voidline .project-head { padding: 6px 18px 6px 6px; align-self: flex-start; gap: 12px; border-radius: var(--shape-full); background: rgb(195 177 255 / .1); }
+.project-voidline .project-number { width: 44px; height: 44px; font-size: .95rem; }
+.project-voidline h3 { text-transform: uppercase; }
+.project-voidline h3::after { background: linear-gradient(90deg, #c3b1ff, #5ed3dc); }
+.project-voidline .tag-list { border-top-color: rgb(195 177 255 / .18); }
+.project-voidline .tag-list span { --c: #c3b1ff; --shape: var(--shape-cookie9); display: inline-flex; padding-left: 9px; align-items: center; gap: 7px; color: #ece6ff; background: rgb(195 177 255 / .1); }
+.project-voidline .tag-list span::before { width: 12px; height: 12px; content: ""; background: var(--c); clip-path: var(--shape); }
+.project-voidline .tag-list span:nth-child(2) { --c: #5ed3dc; --shape: var(--shape-clover); }
+.project-voidline .tag-list span:nth-child(3) { --c: #e8a0bf; --shape: circle(50%); }
+.project-voidline .tag-list span:nth-child(4) { --c: #f2c46d; --shape: var(--shape-sunny); }
+
+/* LunaEcho: night glass. The number is a planet with an orbit, the second half of the name
+   carries the logo's colours, and the text is a message with the coloured edge of an embed. */
+.project-luna,
+.project-luna:hover { background: radial-gradient(70% 60% at 100% 0%, rgb(255 140 198 / .16), transparent 70%), radial-gradient(60% 60% at 60% 100%, rgb(134 208 255 / .1), transparent 70%), #110e26; }
+.project-luna .project-head { gap: 24px; padding-left: 8px; }
+.project-luna .project-number { position: relative; width: 48px; height: 48px; border-radius: 50%; clip-path: none; color: #1a0f33; background: radial-gradient(circle at 32% 28%, #ffd3ea, #ff9ad0 40%, #b9a2ff); }
+.project-luna .project-number::after { position: absolute; inset: 14px -10px; border: 2px solid #b9a2ff; border-top-color: transparent; border-radius: 50%; content: ""; rotate: -20deg; transition: rotate var(--spring-slow-duration) var(--spring-slow); }
+.project-luna:hover .project-number::after { rotate: 14deg; }
+.project-luna h3 { text-transform: uppercase; }
+.project-luna h3 > span { color: transparent; background: linear-gradient(100deg, #ff9ad0, #b9a2ff 50%, #86d0ff); -webkit-background-clip: text; background-clip: text; }
+.project-luna h3::after { display: none; }
+.project-luna .project-info > p { padding: 14px 18px; border-radius: 10px; color: #dbdee1; background: linear-gradient(#ff9ad0, #b9a2ff, #86d0ff) 0 0 / 4px 100% no-repeat, #1f1c38; }
+.project-luna .tag-list { border-top: 0; }
+.project-luna .tag-list span { color: #ffd0ea; background: rgb(255 154 208 / .08); box-shadow: inset 0 0 0 1px rgb(255 154 208 / .34); }
+.project-luna .tag-list span:nth-child(2) { color: #ddd3ff; background: rgb(185 162 255 / .1); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .4); }
+.project-luna .tag-list span:nth-child(3) { color: #cbeaff; background: rgb(134 208 255 / .08); box-shadow: inset 0 0 0 1px rgb(134 208 255 / .36); }
+
+/* The Mirrored Realms: struck glass behind the text, brushed silver capitals with the reflected
+   rule, a chapter diamond. A crack runs down the line between text and picture. */
+.project-mirrorgate,
+.project-mirrorgate:hover { background: linear-gradient(90deg, rgb(7 8 14 / .5), rgb(7 8 14 / .2)), url("../images/realms/pane.webp?v=1") 82% 12% / 1500px auto #07080e; }
+.project-mirrorgate .project-info { position: relative; z-index: 2; font-family: "EB Garamond", Georgia, serif; }
+.project-mirrorgate .project-info::after { position: absolute; top: 0; right: -130px; bottom: 0; width: 260px; content: ""; background: url("../images/realms/crack-down.svg?v=1") 0 0 / 100% 100% no-repeat; opacity: .7; pointer-events: none; filter: drop-shadow(0 0 8px rgb(166 128 255 / .5)); }
+.project-mirrorgate .project-number { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); font-family: "Cinzel", Georgia, serif; font-size: 1rem; }
+.project-mirrorgate .project-info .project-type { font-family: "Cinzel", Georgia, serif; font-size: .78rem; font-weight: 700; }
+.project-mirrorgate h3 { color: transparent; background: linear-gradient(180deg, #f4f7fb 45%, #9aa6b4); -webkit-background-clip: text; background-clip: text; font-family: "Cinzel", Georgia, serif; font-size: clamp(2rem, 3vw, 2.9rem); font-stretch: normal; font-weight: 600; letter-spacing: 0; line-height: 1.08; }
+.project.project-mirrorgate:hover .project-info h3 { font-stretch: normal; font-weight: 600; }
+.project-mirrorgate h3::after { width: 60%; height: 4px; border-radius: 0; background: linear-gradient(90deg, #f4f7fb, transparent) 0 0 / 100% 1px no-repeat, linear-gradient(90deg, rgb(201 211 224 / .4), transparent) 0 100% / 100% 1px no-repeat; }
+.project-mirrorgate:hover .project-info h3::after { width: 100%; }
+.project-mirrorgate .project-info > p { font-size: 1.16rem; line-height: 1.5; }
+.project-mirrorgate .project-info > .project-extra { color: #b9c2ce; font-size: 1.06rem; font-style: italic; }
+.project-mirrorgate .tag-list span { color: #dfe6ef; background: rgb(12 15 22 / .7); box-shadow: inset 0 0 0 1px rgb(200 215 235 / .26); font-family: "EB Garamond", Georgia, serif; font-size: .96rem; }
+
+/* Bigify: a screen for the sofa. Wide, heavy type, the app's glow, a player line that runs
+   under the name, and large tiles of which one is in focus, as with a controller. */
+.project-bigify,
+.project-bigify:hover { background: radial-gradient(80% 90% at 0% 0%, rgb(171 115 255 / .3), transparent 70%), radial-gradient(70% 70% at 100% 100%, rgb(255 138 208 / .2), transparent 70%), #15111d; }
+.project-bigify .project-number { width: 62px; height: 62px; clip-path: var(--shape-sunny); }
+.project-bigify h3 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); font-stretch: 100%; font-weight: 850; letter-spacing: -.035em; }
+.project.project-bigify:hover .project-info h3 { font-stretch: 100%; font-weight: 850; }
+.project-bigify h3::after,
+.project-bigify:hover .project-info h3::after { width: 100%; height: 8px; border-radius: 8px; background: linear-gradient(120deg, #c49bff, #ab73ff 38%, #ff8ad0) 0 0 / 42% 100% no-repeat, rgb(214 186 255 / .16); transition: background-size 1.2s var(--effects); }
+.project-bigify:hover .project-info h3::after { background-size: 74% 100%, auto; }
+.project-bigify .tag-list { border-top: 0; gap: 8px; }
+.project-bigify .tag-list span { min-height: 38px; padding: 7px 16px; border-radius: 12px; color: #efe5ff; background: rgb(214 186 255 / .12); font-family: var(--font); font-size: .88rem; font-weight: 650; letter-spacing: 0; }
+.project-bigify .tag-list span:first-child { color: #2a1b40; background: #d6baff; box-shadow: 0 0 0 2px #15111d, 0 0 0 4px #d6baff; }
+
+@media (max-width: 920px) {
+    /* Stacked: the crack between text and picture would run across the text. */
+    .project-mirrorgate .project-info::after { display: none; }
+    /* ... and the struck glass sits right behind the text, so it is darker. */
+    .project-mirrorgate,
+    .project-mirrorgate:hover { background: linear-gradient(rgb(7 8 14 / .62) 0 0), url("../images/realms/pane.webp?v=1") 70% 0 / cover no-repeat #07080e; }
 }
 
 /* ═══ Contact ════════════════════════════════════════════════════════════════ */
@@ -1003,8 +1187,8 @@
     .project:nth-of-type(odd) { grid-template-columns: 1fr; }
     .project:nth-of-type(odd) .project-media { order: 0; }
     .project-media { min-height: 340px; }
-    /* Stacked: the LunaEcho card shows whole, in its own shape. */
-    .project-media.luna-media { min-height: 0; aspect-ratio: 40 / 21; }
+    /* Stacked: the LunaEcho scene keeps its own shape. */
+    .project-media.luna-media { min-height: 0; aspect-ratio: 40 / 22; }
 }
 
 /* Phones: one column everywhere, smaller pills, the terminal text a bit smaller. */
@@ -1033,7 +1217,18 @@
     .project-status { top: 12px; right: 12px; }
     .project-open { right: 12px; bottom: 12px; }
     .project-media.voidline-media { min-height: 300px; }
-    .luna-media .project-status { top: auto; bottom: 10px; } /* top right would cover the cat */
+    /* The chat fills the width, the cat looks over its corner; its line and chips have no room. */
+    .project-mirrorgate .project-info h3 { font-size: clamp(1.7rem, 9vw, 2.5rem); }
+    .project-media.luna-media { height: 380px; aspect-ratio: auto; }
+    .luna-card-art > * { font-size: min(3cqw, 13px); }
+    .luna-chat { top: 45%; left: 1.6em; width: 28.5em; }
+    .luna-badge-xp { right: -.6em; }
+    .luna-badge-blocked { right: -.6em; }
+    .luna-side { top: 1.4em; right: .6em; width: 9em; translate: none; }
+    .luna-side > p,
+    .luna-chips { display: none; }
+    .luna-cat { width: 9em; }
+    .luna-media .project-status { top: auto; right: auto; bottom: 12px; left: 12px; }
     .bigify-media .project-status { top: auto; right: auto; bottom: 18px; left: 18px; } /* top right would run into the tagline */
     .void-card-logo { top: 12px; left: 14px; width: 42px; height: 42px; }
     /* Everything sits a bit higher, so the button has its own space under the laptop. */

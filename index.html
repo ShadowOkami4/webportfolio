@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="assets/css/base.css?v=11">
     <!-- home.css: the homepage in the stream kit's 2026/27 look. Bump ?v= after every change. -->
-    <link rel="stylesheet" href="assets/css/home.css?v=31">
+    <link rel="stylesheet" href="assets/css/home.css?v=32">
     <link rel="stylesheet" href="assets/css/motion.css?v=10">
     <script src="assets/js/head.js?v=3"></script>
 </head>
@@ -251,15 +251,69 @@
 
             <article class="project project-luna reveal">
                 <a class="project-media luna-media" href="/LunaEcho" aria-label="View the LunaEcho project">
-                    <img class="luna-card-preview" src="assets/images/lunaecho-card.webp" alt="LunaEcho: a Discord chat with a level-up, a now-playing song and an AutoMod block, next to the LunaEcho cat logo" width="2400" height="1260">
+                    <!-- A small Discord chat that plays in a loop, next to the cat with a moon on its orbit.
+                         Same texts as on the project page, so they are translated. Animated in home.css. -->
+                    <div class="luna-card-art" aria-hidden="true">
+                        <i class="luna-card-meteor"></i>
+                        <div class="luna-chat">
+                            <div class="luna-chat-top"><b>#</b><strong data-no-translate>general</strong><span><i></i><i></i><i></i></span></div>
+                            <div class="luna-msg luna-step-1">
+                                <span class="luna-ava" data-no-translate>M</span>
+                                <p><strong data-no-translate>mira</strong> <small>Today at 21:04</small></p>
+                                <p>gg everyone, that raid was wild</p>
+                            </div>
+                            <div class="luna-msg luna-msg-bot luna-step-2">
+                                <span class="luna-ava"><img src="assets/images/lunaecho-logo-v5.svg" alt="" width="40" height="40"></span>
+                                <p><strong data-no-translate>LunaEcho</strong> <b data-no-translate>BOT</b> <small>Today at 21:04</small></p>
+                                <span class="luna-typing"><i></i><i></i><i></i></span>
+                            </div>
+                            <div class="luna-embed luna-embed-level luna-step-3">
+                                <p><strong>Level up!</strong></p>
+                                <p>mira reached level 12</p>
+                                <span class="luna-bar"><i></i></span>
+                                <b class="luna-level" data-no-translate>12</b>
+                            </div>
+                            <div class="luna-embed luna-embed-music luna-step-4">
+                                <svg viewBox="0 0 48 48"><path d="M30 10a16 16 0 1 0 10 25A13 13 0 0 1 30 10Z"/><path d="M38 9l1.2 3.3 3.3 1.2-3.3 1.2L38 18l-1.2-3.3-3.3-1.2 3.3-1.2Z"/></svg>
+                                <p><small>Now playing</small></p>
+                                <p><strong data-no-translate>Midnight Drive</strong></p>
+                                <span class="luna-bar"><i></i></span>
+                            </div>
+                            <div class="luna-embed luna-embed-mod luna-step-5">
+                                <p><strong>AutoMod blocked a message</strong></p>
+                                <p><s data-no-translate>free n1tro &gt;&gt; spam.link/claim</s></p>
+                            </div>
+                            <div class="luna-chat-input">Message #general</div>
+                            <span class="luna-badge luna-badge-xp" data-no-translate>+120 XP</span>
+                            <span class="luna-badge luna-badge-blocked">Blocked</span>
+                        </div>
+                        <div class="luna-side">
+                            <!-- The logo, drawn here so its moon can pass behind the head and in front of it. -->
+                            <svg class="luna-cat" viewBox="0 60 512 390">
+                                <defs>
+                                    <linearGradient id="luna-cat-colour" gradientUnits="userSpaceOnUse" x1="96" y1="96" x2="432" y2="416"><stop offset="0" stop-color="#ff9ad0"/><stop offset=".5" stop-color="#b9a2ff"/><stop offset="1" stop-color="#86d0ff"/></linearGradient>
+                                </defs>
+                                <g transform="translate(256 300) rotate(-20)"><ellipse rx="230" ry="58" fill="none" stroke="url(#luna-cat-colour)" stroke-width="18" stroke-opacity=".45"/><circle class="luna-moon luna-moon-back" r="21"/></g>
+                                <g fill="url(#luna-cat-colour)"><path d="M130 236C122 194 126 142 142 108 150 90 170 86 186 96 210 114 228 136 242 158L206 226Z"/><path d="M382 236C390 194 386 142 370 108 362 90 342 86 326 96 302 114 284 136 270 158L306 226Z"/></g>
+                                <g fill="#fbd0ea"><path d="M154 212C148 178 150 146 160 124 166 112 178 110 186 118 202 132 214 148 224 166L196 222Z"/><path d="M358 212C364 178 362 146 352 124 346 112 334 110 326 118 310 132 298 148 288 166L316 222Z"/></g>
+                                <circle cx="256" cy="282" r="138" fill="url(#luna-cat-colour)"/>
+                                <path fill="#ff6f9f" d="M242 326h28a14 14 0 0 1-28 0Z"/>
+                                <g fill="none" stroke="#0b0820" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="16" d="M188 276q22-26 44 0M280 276q22-26 44 0"/><path stroke-width="12" d="M232 316q12 18 24 4 12 14 24-4"/></g>
+                                <g transform="translate(256 300) rotate(-20)"><path fill="none" stroke="url(#luna-cat-colour)" stroke-width="18" stroke-linecap="round" d="M-230 0A230 58 0 0 0 230 0"/><circle class="luna-moon luna-moon-front" r="24"/></g>
+                            </svg>
+                            <p>One bot. Every community tool. Your way.</p>
+                            <span class="luna-chips"><span>Levels</span><span>Music</span><span data-no-translate>AutoMod</span></span>
+                        </div>
+                    </div>
                     <span class="project-status">Version 1.0</span>
+                    <span class="project-open">Take a look <b aria-hidden="true">↗</b></span>
                 </a>
                 <div class="project-info">
                     <div class="project-head">
                         <span class="project-number" aria-hidden="true">02</span>
                         <p class="project-type">Discord / version 1.0</p>
                     </div>
-                    <h3>LunaEcho</h3>
+                    <h3 data-no-translate>Luna<span>Echo</span></h3>
                     <p>A modular, open-source Discord community platform with Self-Hosted, free Cloud, and managed Custom deployment paths.</p>
                     <div class="tag-list"><span>Node.js</span><span>Discord</span><span>Open source</span></div>
                 </div>
@@ -473,7 +527,7 @@
     </footer>
 
     <!-- translations.js: German text for every English string. New homepage strings sit in its `home` block. -->
-    <script src="assets/js/translations.js?v=77"></script>
+    <script src="assets/js/translations.js?v=78"></script>
     <script src="assets/js/script.js?v=14"></script>
     <script src="assets/js/motion.js?v=6"></script>
 </body>

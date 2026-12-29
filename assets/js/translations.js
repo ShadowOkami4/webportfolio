@@ -3,7 +3,6 @@
 
     const common = {
         'LunaEcho cat bot logo with a pink and blue orbit': 'LunaEcho-Katzenbot-Logo mit pinkem und blauem Orbit',
-        'LunaEcho: a Discord chat with a level-up, a now-playing song and an AutoMod block, next to the LunaEcho cat logo': 'LunaEcho: ein Discord-Chat mit einem Level-up, einem laufenden Song und einer AutoMod-Sperre, neben dem LunaEcho-Katzenlogo',
         'Skip to content': 'Zum Inhalt springen',
         'Okami home': 'Okami Startseite',
         'Menu': 'Menü',
@@ -520,7 +519,8 @@
         'Dungeons & Dragons 5.5e (2025)': 'Dungeons & Dragons 5.5e (2025)',
     };
 
-    const lunaecho = {
+    // The example chat: on the LunaEcho page and, shorter, on its homepage card.
+    const lunaChat = {
         'Today at 21:04': 'Heute um 21:04',
         'gg everyone, that raid was wild': 'gg Leute, der Raid war wild',
         'Level up!': 'Level-up!',
@@ -532,6 +532,17 @@
         'spam_bot · Rule: invite links · Timed out for 10 min': 'spam_bot · Regel: Einladungslinks · 10 Min. Timeout',
         'Message #general': 'Nachricht an #general',
         'Blocked': 'Blockiert',
+    };
+
+    // The rest of that card.
+    const lunaCard = {
+        'One bot. Every community tool. Your way.': 'Ein Bot. Jedes Community-Werkzeug. Auf deine Weise.',
+        'Levels': 'Level',
+        'Music': 'Musik',
+    };
+
+    const lunaecho = {
+        ...lunaChat,
         'Features': 'Funktionen',
         'You': 'Dir',
         'At a glance': 'Auf einen Blick',
@@ -1377,7 +1388,7 @@
         '403.html': errorPages,
         '500.html': errorPages,
         '503.html': errorPages,
-        'index.html': home,
+        'index.html': { ...lunaChat, ...lunaCard, ...home },
         'voidline.html': voidline,
         'bigify.html': bigify,
         'mirrorgate.html': mirrorgate,
