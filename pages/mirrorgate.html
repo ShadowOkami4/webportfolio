@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=11">
     <link rel="stylesheet" href="../assets/css/projects.css?v=8">
-    <link rel="stylesheet" href="../assets/css/realms.css?v=47">
+    <link rel="stylesheet" href="../assets/css/realms.css?v=48">
     <link rel="stylesheet" href="../assets/css/motion.css?v=10">
     <script src="../assets/js/head.js?v=3"></script>
 </head>
@@ -87,16 +87,44 @@
             </figure>
         </section>
 
-        <section class="detail-strip" aria-label="Project facts">
-            <div class="detail-stats">
-                <div class="stat-card"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5 9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2Z"/><path d="M9 4.5v13M15 6.5v13"/></svg></span><strong>18</strong><span class="stat-title">Adventures planned</span><ul class="stat-chips"><li>10 one-shots</li><li>5 short adventures</li><li>3 campaigns</li></ul><p class="stat-note">Being written now: 2</p></div>
-                <div class="stat-card stat-card-word"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a7 7 0 0 0-7 7c0 2.4 1.2 4.1 3 5.1v3.9h8v-3.9c1.8-1 3-2.7 3-5.1a7 7 0 0 0-7-7Z"/><circle cx="9.3" cy="11" r="1.4"/><circle cx="14.7" cy="11" r="1.4"/><path d="M10.5 19.5v-2M13.5 19.5v-2"/></svg></span><strong>For GMs</strong><span class="stat-title">Game material</span><ul class="stat-chips"><li>Monsters</li><li>Magic items</li><li>Special rules</li></ul><p class="stat-note">So far: 8 Shardkin and the scar hazards</p></div>
-                <div class="stat-card stat-card-word"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/><path d="m18.5 3 .7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span><strong>For players</strong><span class="stat-title">Character options</span><ul class="stat-chips"><li>Subclasses</li><li>Feats</li><li>Backgrounds</li><li>Species</li><li>Spells</li></ul><p class="stat-note">So far: 2 subclasses</p></div>
+        <!-- What the project holds: the planned adventures as a slim strip, the material for each side of
+             the table below it, and rules, status and licence as one connected row. -->
+        <section class="detail-strip facts" aria-label="Project facts">
+            <div class="facts-grid reveal">
+                <!-- One small shape per planned adventure. A shape with .is-writing is being written now:
+                     move that class when work on another adventure starts. -->
+                <article class="fact fact-adventures">
+                    <h3><strong data-no-translate>18</strong> <span>Adventures planned</span></h3>
+                    <ul class="fact-kinds">
+                        <li class="fact-kind-one"><span class="fact-marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>10 one-shots</span></li>
+                        <li class="fact-kind-short"><span class="fact-marks" aria-hidden="true"><i class="is-writing"></i><i></i><i></i><i></i><i></i></span><span>5 short adventures</span></li>
+                        <li class="fact-kind-campaign"><span class="fact-marks" aria-hidden="true"><i class="is-writing"></i><i></i><i></i></span><span>3 campaigns</span></li>
+                    </ul>
+                    <p class="fact-note"><i aria-hidden="true"></i><span>Being written now: 2</span></p>
+                </article>
+                <article class="fact fact-gm">
+                    <span class="get-shape" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a7 7 0 0 0-7 7c0 2.4 1.2 4.1 3 5.1v3.9h8v-3.9c1.8-1 3-2.7 3-5.1a7 7 0 0 0-7-7Z"/><circle cx="9.3" cy="11" r="1.4"/><circle cx="14.7" cy="11" r="1.4"/><path d="M10.5 19.5v-2M13.5 19.5v-2"/></svg></span>
+                    <div>
+                        <h3>For GMs</h3>
+                        <p class="fact-sub">Game material</p>
+                        <ul class="fact-chips"><li>Monsters</li><li>Magic items</li><li>Special rules</li></ul>
+                        <p class="fact-note">So far: 8 Shardkin and the scar hazards</p>
+                    </div>
+                </article>
+                <article class="fact fact-player">
+                    <span class="get-shape" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/><path d="m18.5 3 .7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/></svg></span>
+                    <div>
+                        <h3>For players</h3>
+                        <p class="fact-sub">Character options</p>
+                        <ul class="fact-chips"><li>Subclasses</li><li>Feats</li><li>Backgrounds</li><li>Species</li><li>Spells</li></ul>
+                        <p class="fact-note">So far: 2 subclasses</p>
+                    </div>
+                </article>
             </div>
-            <dl class="realm-glance reveal">
-                <div><dt>Rules</dt><dd>Dungeons &amp; Dragons 5.5e (2025)</dd></div>
-                <div><dt>Status</dt><dd class="glance-status"><span class="status-quill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 3.5c-6.5 1-11.5 6-13.5 13.5"/><path d="M20 3.5c.5 6-4 11-11 12.5"/><path d="m6.5 17-2.5 3.5"/></svg></span>In development, open on GitHub</dd></div>
-                <div><dt>Licence</dt><dd>CC BY 4.0, free to use with credit</dd></div>
+            <dl class="facts-row reveal">
+                <div><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.5v13.4c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V4.5C17 4.3 14 4.8 12 6.5Z"/><path d="M12 6.5v13.4"/></svg></span><dt>Rules</dt><dd>Dungeons &amp; Dragons 5.5e (2025)</dd></div>
+                <div class="facts-status"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 3.5c-6.5 1-11.5 6-13.5 13.5"/><path d="M20 3.5c.5 6-4 11-11 12.5"/><path d="m6.5 17-2.5 3.5"/></svg></span><dt>Status</dt><dd>In development, open on GitHub</dd></div>
+                <div><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg></span><dt>Licence</dt><dd>CC BY 4.0, free to use with credit</dd></div>
             </dl>
         </section>
 
