@@ -65,9 +65,11 @@
     background: var(--md-sys-color-surface-container);
     font-size: .88rem;
     font-weight: 600;
-    transition: background var(--effects-duration) var(--effects), border-radius var(--spring-fast-duration) var(--spring-fast);
+    transition: background var(--hover-tint), border-radius var(--hover-small);
 }
-.detail-breadcrumb:hover { color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container-high); }
+@media (hover: hover) {
+    .detail-breadcrumb:hover { color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface-container-high); }
+}
 .detail-title { margin: 14px 0 26px; font-size: clamp(4.4rem, 10vw, 9rem); line-height: .86; text-transform: uppercase; }
 .detail-title .outline { color: transparent; -webkit-text-stroke: 1.5px var(--md-sys-color-primary); }
 .detail-lead { max-width: 680px; color: var(--ink-soft); font-size: clamp(1.08rem, 1.6vw, 1.28rem); }
@@ -147,10 +149,12 @@
     flex-direction: column;
     border-radius: var(--shape-xxl);
     background: color-mix(in srgb, var(--md-sys-color-tertiary) 9%, var(--md-sys-color-surface-container));
-    transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects);
+    transition: border-radius var(--hover-large), background var(--hover-tint);
 }
 .legal-doc-card-privacy { background: color-mix(in srgb, var(--md-sys-color-primary) 9%, var(--md-sys-color-surface-container)); }
-.legal-doc-card:hover { border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container-high); }
+@media (hover: hover) {
+    .legal-doc-card:hover { border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container-high); }
+}
 .legal-doc-card-top { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); }
 .legal-doc-card > div:nth-child(2) { margin: auto 0; }
 .legal-doc-card h3 { margin: 8px 0 10px; font-size: 2.6rem; }
@@ -193,8 +197,7 @@
 .voidline-purpose-primary { background: color-mix(in srgb, var(--md-sys-color-primary-container) 26%, var(--md-sys-color-surface-container)); }
 .voidline-purpose-primary h3 { font-size: clamp(2.1rem, 3.5vw, 3.3rem); }
 .voidline-feature-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.voidline-feature-group { position: relative; min-height: 380px; padding: 30px; overflow: hidden; border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container); transition: border-radius var(--spring-default-duration) var(--spring-default); }
-.voidline-feature-group:hover { border-radius: var(--shape-xl); }
+.voidline-feature-group { position: relative; min-height: 380px; padding: 30px; overflow: hidden; border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container); }
 .voidline-feature-group::after { position: absolute; right: -50px; bottom: -50px; width: 170px; height: 170px; content: ""; background: color-mix(in srgb, var(--md-sys-color-tertiary) 10%, transparent); clip-path: var(--shape-gem); }
 .voidline-feature-number { color: color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent); font-size: 4.6rem; line-height: 1; }
 .voidline-feature-group h3 { margin: 48px 0 10px; font-size: 2.2rem; }
@@ -232,8 +235,7 @@
 .voidline-requirements code { padding: 1px 7px; border-radius: var(--shape-sm, 8px); color: var(--ink); background: var(--md-sys-color-surface-container-high); font-size: .86em; }
 /* Voidline 0.4: the three styles side by side. */
 .voidline-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.voidline-style-card { margin: 0; overflow: hidden; border-radius: var(--shape-xl-inc); background: var(--md-sys-color-surface-container); transition: border-radius var(--spring-default-duration) var(--spring-default); }
-.voidline-style-card:hover { border-radius: var(--shape-xl); }
+.voidline-style-card { margin: 0; overflow: hidden; border-radius: var(--shape-xl-inc); background: var(--md-sys-color-surface-container); }
 .voidline-style-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .voidline-style-card figcaption { padding: 22px 24px 26px; }
 .voidline-style-card figcaption span { color: var(--md-sys-color-primary); font-size: .8rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
@@ -262,8 +264,10 @@
 .legal-address { margin: 0; color: var(--ink); font-size: 1.15rem; font-style: normal; line-height: 1.7; }
 .legal-toc { position: sticky; top: 106px; display: grid; padding: 18px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container); }
 .legal-toc p { margin: 0 0 10px 8px; color: var(--md-sys-color-primary); }
-.legal-toc a { padding: 10px 12px; border-radius: var(--shape-full); color: var(--muted); font-size: .88rem; transition: background var(--effects-duration) var(--effects); }
-.legal-toc a:hover { color: var(--ink); background: var(--md-sys-color-surface-container-high); }
+.legal-toc a { padding: 10px 12px; border-radius: var(--shape-full); color: var(--muted); font-size: .88rem; transition: background var(--hover-tint); }
+@media (hover: hover) {
+    .legal-toc a:hover { color: var(--ink); background: var(--md-sys-color-surface-container-high); }
+}
 .legal-document { min-width: 0; max-width: 860px; }
 .legal-section { padding: 0 0 60px; margin-bottom: 60px; border-bottom: 1px solid var(--line); }
 .legal-section:last-child { margin-bottom: 0; }
@@ -324,9 +328,7 @@
         radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--md-sys-color-primary-container) 34%, transparent), transparent 60%),
         var(--md-sys-color-surface-container);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06);
-    transition: border-radius var(--spring-default-duration) var(--spring-default);
 }
-.imprint-card:hover { border-radius: var(--shape-xl); }
 /* The logo on a slowly turning cookie – the logo itself is never stretched (object-fit: contain). */
 .imprint-card-mark { position: relative; display: grid; width: 112px; height: 112px; place-items: center; }
 .imprint-card-mark::before {
@@ -357,17 +359,21 @@
     padding: 0 20px 0 22px;
     align-items: center;
     gap: 12px;
-    border-radius: var(--shape-full);
+    border-radius: 26px; /* half the height, see "Buttons" in base.css */
     color: var(--md-sys-color-on-primary);
     background: var(--md-sys-color-primary);
     font-weight: 700;
     overflow-wrap: anywhere;
-    transition: border-radius var(--spring-fast-duration) var(--spring-fast), transform var(--spring-fast-duration) var(--spring-fast);
+    transition: border-radius var(--hover-small), transform var(--hover-small);
 }
-.imprint-email:hover { border-radius: var(--shape-lg); }
+@media (hover: hover) {
+    .imprint-email:hover { border-radius: 18px; }
+}
 .imprint-email:active { transform: scale(.97); }
-.imprint-email svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate var(--spring-fast-duration) var(--spring-fast); }
-.imprint-email:hover svg { translate: 4px 0; }
+.imprint-email svg { flex: none; width: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate var(--hover-small); }
+@media (hover: hover) {
+    .imprint-email:hover svg { translate: 4px 0; }
+}
 .imprint-covers { display: flex; padding-top: 22px; grid-column: 1 / -1; flex-wrap: wrap; align-items: center; gap: 10px 14px; border-top: 1px solid var(--line); }
 .imprint-covers p { margin: 0; color: var(--muted); font-family: var(--mono); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
 .imprint-covers ul { display: flex; margin: 0; padding: 0; flex-wrap: wrap; gap: 8px; list-style: none; }

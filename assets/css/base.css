@@ -57,6 +57,14 @@
     --effects-slow-duration: 360ms;      /* something appearing, instead of changing colour */
     --stagger: 40ms;                     /* gap between items that arrive one after another */
 
+    /* Hover: arriving is lively, leaving is quicker and never bounces. These are the values for
+       leaving; the "Hover timing" rule below swaps in the ones for arriving. Always use them as
+       "translate var(--hover-small)".
+       small: icons, arrows, buttons. large: cards and pictures. tint: colour, light, shadow. */
+    --hover-small: 220ms cubic-bezier(.2, 0, 0, 1);
+    --hover-large: 320ms cubic-bezier(.2, 0, 0, 1);
+    --hover-tint: 220ms var(--effects);
+
     /* State layers */
     --state-hover: 8%;
     --state-press: 12%;
@@ -70,6 +78,16 @@
         --spring-fast: linear(0, 0.0699, 0.2276, 0.4146, 0.5941, 0.7466, 0.8645, 0.948, 1.0014, 1.0313, 1.044, 1.0456, 1.0406, 1.0327, 1.0241, 1.0162, 1.0097, 1.0048, 1.0014, 0.9994, 0.9983, 0.9979, 0.998, 0.9982, 1);
         --spring-default: linear(0, 0.0506, 0.1673, 0.3111, 0.4571, 0.5908, 0.7051, 0.7978, 0.8695, 0.9225, 0.9601, 0.9852, 1.001, 1.0099, 1.0141, 1.0152, 1.0144, 1.0126, 1.0104, 1.0082, 1.0062, 1.0045, 1.0031, 1.002, 1);
         --spring-slow: linear(0, 0.0501, 0.1661, 0.3091, 0.4545, 0.5879, 0.7022, 0.7951, 0.8672, 0.9207, 0.9586, 0.9842, 1.0003, 1.0095, 1.0139, 1.0152, 1.0145, 1.0128, 1.0106, 1.0084, 1.0064, 1.0046, 1.0032, 1.0021, 1);
+    }
+}
+
+/* Hover timing: everything inside the hovered link, button or card gets the values for arriving.
+   :where() keeps this weaker than any other rule. Touch screens have no hover, so they skip it. */
+@media (hover: hover) {
+    :where(a, button, summary, input, .project, .ai-git, .terminal, .hero-tile, .contact-discord, .le-plan, .le-mod, .le-flow li, .tool-card, .tale, .tester, .fact, .get-way, .mp-promo, .voidline-feature-group, .bf-pad span, .bf-map-row):hover {
+        --hover-small: 300ms var(--spring-fast);
+        --hover-large: 460ms cubic-bezier(.2, .8, .2, 1);
+        --hover-tint: 130ms var(--effects);
     }
 }
 
@@ -365,9 +383,12 @@ h1, h2, h3 { text-wrap: balance; }
     background: linear-gradient(150deg, color-mix(in srgb, var(--md-sys-color-primary-container) 70%, transparent), color-mix(in srgb, var(--md-sys-color-secondary-container) 80%, transparent));
     clip-path: var(--shape-cookie12);
     animation: spin 40s linear infinite;
+    transition: scale var(--hover-small);
 }
 .brand-mark img { z-index: 1; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
-.brand:hover .brand-mark::before { animation-duration: 6s; }
+@media (hover: hover) {
+    .brand:hover .brand-mark::before { scale: 1.1; }
+}
 .brand-copy { display: grid; line-height: 1; }
 /* The stream kit's lockup: wide-spaced name, very wide small caps underneath. */
 .brand-copy strong { font-size: .95rem; font-stretch: 120%; font-weight: 800; letter-spacing: .16em; }
@@ -387,18 +408,22 @@ h1, h2, h3 { text-wrap: balance; }
     font-size: .88rem;
     font-weight: 600;
     transition:
-        color var(--effects-duration) var(--effects),
-        background var(--effects-duration) var(--effects);
+        color var(--hover-tint),
+        background var(--hover-tint);
 }
-.site-nav a:hover { color: var(--md-sys-color-on-surface); background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent); }
+@media (hover: hover) {
+    .site-nav a:hover { color: var(--md-sys-color-on-surface); background: color-mix(in srgb, var(--md-sys-color-on-surface) 6%, transparent); }
+}
 /* Active section: a soft tint of the area colour. */
 .site-nav a.active { color: var(--md-sys-color-primary); background: color-mix(in srgb, var(--md-sys-color-primary) 15%, transparent); }
 .site-nav .nav-out { margin-left: 6px; padding-inline: 20px; color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
-.site-nav .nav-out:hover { color: var(--md-sys-color-on-primary); background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--state-hover), var(--md-sys-color-primary)); }
+@media (hover: hover) {
+    .site-nav .nav-out:hover { color: var(--md-sys-color-on-primary); background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--state-hover), var(--md-sys-color-primary)); }
+}
 .site-nav .nav-status { opacity: .7; border: 1px solid var(--line-strong); }
 
 /* Section numbers in front of the link text (01 About …), in mono like the stream's boot screen. */
-.nav-num { margin-right: 8px; color: var(--muted); font-family: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, monospace; font-size: .7rem; font-weight: 500; transition: color var(--effects-duration) var(--effects); }
+.nav-num { margin-right: 8px; color: var(--muted); font-family: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, monospace; font-size: .7rem; font-weight: 500; transition: color var(--hover-tint); }
 .site-nav a.active .nav-num,
 .site-nav a:hover .nav-num { color: var(--md-sys-color-primary); }
 
@@ -413,9 +438,11 @@ h1, h2, h3 { text-wrap: balance; }
     color: var(--md-sys-color-primary);
     background: var(--md-sys-color-on-primary);
     clip-path: var(--shape-cookie4);
-    transition: clip-path var(--spring-default-duration) var(--spring-default), rotate var(--spring-default-duration) var(--spring-default);
+    transition: clip-path var(--hover-small), rotate var(--hover-small);
 }
-.nav-chip:hover .nav-chip-icon { clip-path: var(--shape-sunny); rotate: 30deg; }
+@media (hover: hover) {
+    .nav-chip:hover .nav-chip-icon { clip-path: var(--shape-sunny); rotate: 30deg; }
+}
 .nav-chip-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Desktop only: the section links sit together in their own faint pill (on small screens the
@@ -489,9 +516,11 @@ h1, h2, h3 { text-wrap: balance; }
     font-size: .78rem;
     font-weight: 700;
     letter-spacing: .04em;
-    transition: color var(--effects-duration) var(--effects);
+    transition: color var(--hover-tint);
 }
-.language-option:hover { color: var(--md-sys-color-on-surface); }
+@media (hover: hover) {
+    .language-option:hover { color: var(--md-sys-color-on-surface); }
+}
 .language-option[aria-pressed="true"] { color: var(--md-sys-color-on-primary); }
 .language-switch-standalone { position: fixed; top: 16px; right: 16px; }
 
@@ -507,7 +536,9 @@ h1, h2, h3 { text-wrap: balance; }
 .detail-section,
 .voidline-section { padding-block: 112px; }
 
-/* ─── Buttons: pill that squares off when pressed (M3 Expressive shape morph) ── */
+/* ─── Buttons: pill that squares off on hover and more when pressed (M3 Expressive shape morph) ──
+   The corners are half the height instead of --shape-full: animating down from 999px would stay
+   invisible for most of the time and then snap. */
 
 .button,
 .round-link,
@@ -519,7 +550,7 @@ h1, h2, h3 { text-wrap: balance; }
     justify-content: center;
     gap: 12px;
     border: 0;
-    border-radius: var(--shape-full);
+    border-radius: 28px;
     color: var(--md-sys-color-on-primary);
     background: var(--md-sys-color-primary);
     font-size: 1rem;
@@ -527,24 +558,35 @@ h1, h2, h3 { text-wrap: balance; }
     line-height: 1.2;
     text-align: center;
     transition:
-        border-radius var(--spring-fast-duration) var(--spring-fast),
-        transform var(--spring-fast-duration) var(--spring-fast),
-        background var(--effects-duration) var(--effects),
-        color var(--effects-duration) var(--effects);
+        border-radius var(--hover-small),
+        transform var(--hover-small),
+        background var(--hover-tint),
+        color var(--hover-tint),
+        filter var(--hover-tint),
+        box-shadow var(--hover-tint);
 }
-.button:hover,
-.round-link:hover { background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--state-hover), var(--md-sys-color-primary)); }
+@media (hover: hover) {
+    .button:hover,
+    .round-link:hover,
+    .button-ghost:hover { border-radius: 18px; }
+    .button:hover,
+    .round-link:hover { background: color-mix(in srgb, var(--md-sys-color-on-primary) var(--state-hover), var(--md-sys-color-primary)); }
+}
 .button:active,
 .round-link:active,
-.button-ghost:active { transform: scale(.97); }
+.button-ghost:active { border-radius: 12px; transform: scale(.97); }
 /* Tonal button for the second action. */
 .button-ghost { color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); }
-.button-ghost:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--state-hover), var(--md-sys-color-secondary-container)); }
+@media (hover: hover) {
+    .button-ghost:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--state-hover), var(--md-sys-color-secondary-container)); }
+}
 .button-disabled { opacity: .5; pointer-events: none; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .round-link svg,
-.contact-email svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform var(--spring-fast-duration) var(--spring-fast); }
-.round-link:hover svg { transform: translateX(4px); }
+.contact-email svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform var(--hover-small); }
+@media (hover: hover) {
+    .round-link:hover svg { transform: translateX(4px); }
+}
 
 /* ─── Chips ──────────────────────────────────────────────────────────────── */
 
@@ -630,9 +672,11 @@ h1, h2, h3 { text-wrap: balance; }
     color: var(--ink);
     font-weight: 550;
     background: linear-gradient(var(--md-sys-color-primary), var(--md-sys-color-primary)) 0 calc(100% - 2px) / 0 2px no-repeat;
-    transition: color var(--effects-duration) var(--effects), background-size var(--spring-default-duration) var(--spring-default);
+    transition: color var(--hover-tint), background-size var(--hover-small);
 }
-.footer-column a:hover { color: var(--md-sys-color-primary); background-size: 100% 2px; }
+@media (hover: hover) {
+    .footer-column a:hover { color: var(--md-sys-color-primary); background-size: 100% 2px; }
+}
 
 /* Ko-fi: a card in the page's tertiary colour with the cup icon. The whole card is the link. */
 .footer-kofi {
@@ -644,9 +688,11 @@ h1, h2, h3 { text-wrap: balance; }
     border-radius: 28px;
     color: var(--md-sys-color-on-tertiary);
     background: var(--md-sys-color-tertiary);
-    transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects);
+    transition: border-radius var(--hover-large), background var(--hover-tint);
 }
-.footer-kofi:hover { border-radius: 18px; background: color-mix(in srgb, var(--md-sys-color-on-tertiary) var(--state-hover), var(--md-sys-color-tertiary)); }
+@media (hover: hover) {
+    .footer-kofi:hover { border-radius: 18px; background: color-mix(in srgb, var(--md-sys-color-on-tertiary) var(--state-hover), var(--md-sys-color-tertiary)); }
+}
 .footer-kofi svg { width: 36px; height: 36px; overflow: visible; }
 .footer-kofi .kofi-cup { fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; }
 .footer-kofi .kofi-handle { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
@@ -672,21 +718,25 @@ h1, h2, h3 { text-wrap: balance; }
 .footer-copyright small { color: var(--muted); font-size: .8rem; line-height: 1.6; }
 .footer-legal-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 /* Taller than the text, so the links are easy to tap. */
-.footer-legal { display: inline-flex; min-height: 32px; align-items: center; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color var(--effects-duration) var(--effects); }
-.footer-legal:hover { color: var(--ink); }
+.footer-legal { display: inline-flex; min-height: 32px; align-items: center; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color var(--hover-tint); }
+@media (hover: hover) {
+    .footer-legal:hover { color: var(--ink); }
+}
 .footer-motto { margin-left: auto; color: var(--md-sys-color-primary); font-family: "Cascadia Mono", "Cascadia Code", ui-monospace, Consolas, monospace; font-size: .78rem; letter-spacing: .02em; }
 .footer-top-link {
     display: inline-flex;
     min-height: 40px;
     padding: 0 16px;
     align-items: center;
-    border-radius: var(--shape-full);
+    border-radius: 20px;
     color: var(--md-sys-color-on-secondary-container);
     background: var(--md-sys-color-secondary-container);
     font-weight: 650;
-    transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects);
+    transition: border-radius var(--hover-small), background var(--hover-tint);
 }
-.footer-top-link:hover { border-radius: 12px; background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--state-hover), var(--md-sys-color-secondary-container)); }
+@media (hover: hover) {
+    .footer-top-link:hover { border-radius: 12px; background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--state-hover), var(--md-sys-color-secondary-container)); }
+}
 
 /* The giant outlined wordmark: its lower part hangs below the footer and is cut off (overflow: hidden). */
 .footer-wordmark {
@@ -708,12 +758,22 @@ h1, h2, h3 { text-wrap: balance; }
 
 .code-box { display: flex; min-width: 0; overflow: hidden; align-items: stretch; border-radius: var(--shape-lg); background: var(--md-sys-color-surface-container-lowest); }
 .code-box code { min-width: 0; padding: 16px 18px; flex: 1; overflow-x: auto; color: var(--md-sys-color-primary); font: .8rem/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: nowrap; }
-.copy-code { min-width: 92px; padding: 10px 16px; border: 0; color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); cursor: pointer; font-size: .8rem; font-weight: 700; }
-.copy-code:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--state-hover), var(--md-sys-color-secondary-container)); }
+.copy-code { min-width: 92px; padding: 10px 16px; border: 0; color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); cursor: pointer; font-size: .8rem; font-weight: 700; transition: background var(--hover-tint); }
+@media (hover: hover) {
+    .copy-code:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) var(--state-hover), var(--md-sys-color-secondary-container)); }
+}
 
 /* ─── Motion ─────────────────────────────────────────────────────────────── */
 
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--effects-slow-duration) var(--effects), transform var(--spring-slow-duration) var(--spring-slow); }
+/* The second line is for hovering: this rule replaces a card's own transition, so the parts cards
+   change on hover have to be listed here too, or they would snap. */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity var(--effects-slow-duration) var(--effects), transform var(--spring-slow-duration) var(--spring-slow),
+        border-radius var(--hover-large), background-color var(--hover-tint), box-shadow var(--hover-tint), scale var(--hover-small);
+}
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 @keyframes spin { to { transform: rotate(360deg); } }

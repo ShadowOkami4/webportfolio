@@ -39,9 +39,9 @@
 .contact-channel,
 .contact-primary {
     transition:
-        border-radius var(--spring-default-duration) var(--spring-default),
-        background var(--effects-duration) var(--effects),
-        scale var(--spring-fast-duration) var(--spring-fast);
+        border-radius var(--hover-large),
+        background var(--hover-tint),
+        scale var(--hover-large);
 }
 .contact-channel:active,
 .contact-primary:active { scale: .975; }
@@ -97,10 +97,6 @@
     animation: ink-in var(--spring-slow-duration) var(--spring-slow) 40ms backwards;
 }
 @keyframes ink-in { from { opacity: 0; filter: blur(6px); translate: 0 .14em; } }
-
-/* Headlines lean in on hover: a bolder, slightly wider cut. */
-.project-info h3 { transition: font-weight var(--spring-default-duration) var(--spring-default), font-stretch var(--spring-default-duration) var(--spring-default); }
-.project:hover .project-info h3 { font-stretch: 50%; font-weight: 880; }
 
 /* ─── Homepage hero choreography ─────────────────────────────────────────── */
 

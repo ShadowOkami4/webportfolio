@@ -178,12 +178,12 @@
 .voidline-style-card:nth-child(1) { --style-c: var(--vl-violet); --style-shape: var(--shape-cookie9); }
 .voidline-style-card:nth-child(2) { --style-c: var(--vl-teal); --style-shape: var(--shape-cookie4); }
 .voidline-style-card:nth-child(3) { --style-c: var(--vl-pink); --style-shape: var(--shape-clover); }
-.voidline-style-card:hover img { transform: scale(1.03); }
-.voidline-style-card img { transition: transform var(--spring-default-duration, .5s) var(--spring-default, ease); }
 
 /* ─── Feature groups: one wallpaper colour and shape each ───────────────── */
-.voidline-page .voidline-feature-group::after { width: 190px; height: 190px; right: -84px; bottom: -84px; background: color-mix(in srgb, var(--group-c) 20%, transparent); clip-path: var(--group-shape); transition: rotate var(--spring-slow-duration) var(--spring-slow); }
-.voidline-page .voidline-feature-group:hover::after { rotate: 45deg; }
+.voidline-page .voidline-feature-group::after { width: 190px; height: 190px; right: -84px; bottom: -84px; background: color-mix(in srgb, var(--group-c) 20%, transparent); clip-path: var(--group-shape); transition: rotate var(--hover-large); }
+@media (hover: hover) {
+    .voidline-page .voidline-feature-group:hover::after { rotate: 45deg; }
+}
 .voidline-feature-group:nth-child(1) { --group-c: var(--vl-pink); --group-shape: var(--shape-cookie9); }
 .voidline-feature-group:nth-child(2) { --group-c: var(--vl-teal); --group-shape: var(--shape-clover); }
 .voidline-feature-group:nth-child(3) { --group-c: var(--vl-gold); --group-shape: var(--shape-sunny); }
@@ -233,9 +233,11 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: background var(--effects-duration, .2s) var(--effects, ease), border-radius var(--spring-default-duration, .5s) var(--spring-default, ease);
+    transition: background var(--hover-tint), border-radius var(--hover-small);
 }
-.vl-playlist button:hover { background: color-mix(in srgb, var(--vl-lilac) 8%, transparent); }
+@media (hover: hover) {
+    .vl-playlist button:hover { background: color-mix(in srgb, var(--vl-lilac) 8%, transparent); }
+}
 .vl-playlist button:focus-visible { outline: 2px solid var(--vl-teal); outline-offset: 2px; }
 .vl-playlist button[aria-pressed="true"] { border-radius: var(--shape-xl); background: color-mix(in srgb, var(--vl-teal) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vl-teal) 40%, transparent); }
 .vl-playlist button i { width: 22px; aspect-ratio: 1; justify-self: center; background: radial-gradient(closest-side, var(--vl-void) 0 58%, var(--vl-lilac) 63%); clip-path: var(--shape-cookie9); }

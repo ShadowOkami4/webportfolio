@@ -26,10 +26,10 @@
     <link rel="preload" href="assets/fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/tokens.css?v=5">
     <link rel="stylesheet" href="assets/css/shapes.css?v=3">
-    <link rel="stylesheet" href="assets/css/base.css?v=12">
+    <link rel="stylesheet" href="assets/css/base.css?v=13">
     <!-- home.css: the homepage in the stream kit's 2026/27 look. Bump ?v= after every change. -->
-    <link rel="stylesheet" href="assets/css/home.css?v=34">
-    <link rel="stylesheet" href="assets/css/motion.css?v=11">
+    <link rel="stylesheet" href="assets/css/home.css?v=35">
+    <link rel="stylesheet" href="assets/css/motion.css?v=12">
     <script src="assets/js/head.js?v=4"></script>
 </head>
 <body class="home-page">
@@ -406,16 +406,15 @@
                     </div>
                 </section>
 
-                <!-- Mail: a "new message" window like the stream's boot screen. The whole window is the mailto link. -->
+                <!-- Mail: a letter with "To" and "Subject" on top. The whole card is the mailto link. -->
                 <a class="contact-compose reveal" href="mailto:service@shadowokami.de?subject=Hi%20Okami">
-                    <span class="contact-compose-bar" aria-hidden="true"><i></i><i></i><i></i><span>New message</span></span>
                     <span class="contact-compose-field"><span class="contact-compose-key">To</span><span data-no-translate>service@shadowokami.de</span></span>
                     <span class="contact-compose-field"><span class="contact-compose-key">Subject</span><span>Hi Okami</span></span>
                     <span class="contact-compose-body">
                         <strong>Drop me a line.</strong>
                         <span>I read everything – even if an answer sometimes takes a few days.</span>
                     </span>
-                    <span class="contact-compose-send">Write an email <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6.5L4 12Z"/><path d="m12 13.5 3-3"/></svg></span>
+                    <span class="contact-compose-send">Write an email <span class="contact-compose-plane" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-6.5L4 12Z"/><path d="m12 13.5 3-3"/></svg></span></span>
                 </a>
 
                 <!-- The clock: a 24-hour dial with the reply hours as an arc. Reply hours are German time;
@@ -523,7 +522,7 @@
     </footer>
 
     <!-- translations.js: German text for every English string. New homepage strings sit in its `home` block. -->
-    <script src="assets/js/translations.js?v=81"></script>
+    <script src="assets/js/translations.js?v=82"></script>
     <script src="assets/js/script.js?v=15"></script>
     <script src="assets/js/motion.js?v=7"></script>
 </body>

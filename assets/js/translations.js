@@ -152,7 +152,6 @@
         "LET'S TALK ABOUT": 'LASS UNS ÜBER',
         'Find Okami online': 'Okami online finden',
         'Written for Game Masters, with statblocks for Atlas VTT and its own silver theme, Mirrored Pages.': 'Geschrieben für Spielleitungen, mit Werteblöcken für Atlas VTT und einem eigenen silbernen Theme, Mirrored Pages.',
-        'New message': 'Neue Nachricht',
         'To': 'An',
         'Subject': 'Betreff',
         'Hi Okami': 'Hallo Okami',

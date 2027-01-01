@@ -94,7 +94,9 @@ body.mirrorgate-page::before {
 .mirrorgate-page .button-ghost { font-family: var(--caps); font-size: .9rem; font-weight: 700; letter-spacing: .04em; }
 .mirrorgate-page .button { color: #1d1405; background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 100%, #fff 10%), color-mix(in srgb, var(--gold) 85%, #5a3d0a)); }
 .mirrorgate-page .button-ghost { color: var(--gold); background: transparent; box-shadow: inset 0 0 0 1px var(--gold-soft); }
-.mirrorgate-page .button-ghost:hover { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+@media (hover: hover) {
+    .mirrorgate-page .button-ghost:hover { background: color-mix(in srgb, var(--gold) 10%, transparent); }
+}
 .mirrorgate-page .detail-tags span { border-color: var(--gold-soft); color: var(--md-sys-color-on-surface-variant); font-family: var(--caps); font-size: .74rem; font-weight: 600; letter-spacing: .06em; }
 .mirrorgate-page .detail-breadcrumb { font-family: var(--font); }
 
@@ -289,9 +291,11 @@ body.mirrorgate-page::before {
     border-radius: var(--shape-xl);
     background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 5%, var(--md-sys-color-surface-container)), var(--md-sys-color-surface-container-low));
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent);
-    transition: border-radius var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default), box-shadow var(--effects-duration) var(--effects);
+    transition: box-shadow var(--hover-tint);
 }
-.tool-card:hover { border-radius: var(--shape-xxl); box-shadow: inset 0 0 0 1px var(--gold-soft), 0 18px 40px rgb(0 0 0 / .35); translate: 0 -3px; }
+@media (hover: hover) {
+    .tool-card:hover { box-shadow: inset 0 0 0 1px var(--gold-soft); }
+}
 .tool-card-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; }
 /* Each tool carries a line icon in a gold diamond that softens on hover. */
 .tool-icon {
@@ -303,21 +307,28 @@ body.mirrorgate-page::before {
     color: var(--gold);
     background: color-mix(in srgb, var(--gold) 14%, transparent);
     clip-path: var(--shape-diamond);
-    transition: clip-path var(--spring-default-duration) var(--spring-default);
+    transition: clip-path var(--hover-small);
 }
-.tool-card:hover .tool-icon { clip-path: var(--shape-cookie9); }
+@media (hover: hover) {
+    .tool-card:hover .tool-icon { clip-path: var(--shape-cookie9); }
+}
 .tool-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tool-card h3 { margin: 20px 0 10px; color: var(--ink); font-family: var(--caps); font-size: 1.5rem; font-weight: 600; }
 .tool-card p { margin: 0 0 18px; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.55; }
 .tool-badge { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 0 14px; }
 
 /* The Atlas VTT compatibility badge under the hero tags. */
-.atlas-badge { display: inline-block; width: min(100%, 300px); margin-top: 22px; border-radius: 14px; transition: translate var(--spring-fast-duration) var(--spring-fast), filter var(--effects-duration) var(--effects); }
-.atlas-badge img { width: 100%; height: auto; }
-.atlas-badge:hover { translate: 0 -2px; filter: drop-shadow(0 8px 18px rgb(0 0 0 / .45)); }
+.atlas-badge { display: inline-block; width: min(100%, 300px); margin-top: 22px; border-radius: 14px; }
+/* The shadow is on the picture: the link's own filter belongs to the scroll-in effect. */
+.atlas-badge img { width: 100%; height: auto; transition: filter var(--hover-tint); }
+@media (hover: hover) {
+    .atlas-badge:hover img { filter: brightness(1.12) drop-shadow(0 8px 18px rgb(0 0 0 / .45)); }
+}
 .atlas-badge:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 .tool-link { margin-top: auto; padding: 4px 0; color: var(--gold); font-family: var(--caps); font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; border-bottom: 1px solid var(--gold-soft); }
-.tool-link:hover { border-bottom-color: var(--gold); }
+@media (hover: hover) {
+    .tool-link:hover { border-bottom-color: var(--gold); }
+}
 .tool-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
 
 /* Terms page: the attribution statement as a quotable block. */
@@ -509,7 +520,7 @@ body.mirrorgate-page::before {
 }
 
 /* Sections surface out of the mist instead of merely fading in. */
-.js .mirrorgate-page .reveal { filter: blur(5px); transition: opacity var(--effects-slow-duration) var(--effects), transform var(--spring-slow-duration) var(--spring-slow), filter var(--effects-slow-duration) var(--effects); }
+.js .mirrorgate-page .reveal { filter: blur(5px); transition: opacity var(--effects-slow-duration) var(--effects), transform var(--spring-slow-duration) var(--spring-slow), filter var(--effects-slow-duration) var(--effects), border-radius var(--hover-large), background-color var(--hover-tint), box-shadow var(--hover-tint); }
 .js .mirrorgate-page .reveal.is-visible { filter: none; }
 
 /* Chapter diamonds glow like a candle behind glass: a soft halo behind the
@@ -546,10 +557,11 @@ body.mirrorgate-page::before {
     pointer-events: none;
     background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--teal) 14%, transparent) 48%, color-mix(in srgb, var(--gold) 10%, transparent) 52%, transparent 65%);
     transform: translateX(-110%);
-    transition: transform 800ms var(--effects);
 }
-.journey-card:hover::after,
-.tool-card:hover::after { transform: translateX(110%); }
+@media (hover: hover) {
+    .journey-card:hover::after,
+    .tool-card:hover::after { transform: translateX(110%); transition: transform 700ms var(--effects); }
+}
 
 @media (pointer: coarse) {
     /* No pointer to carry the lantern: keep a gentle, fixed vignette. */
@@ -710,9 +722,13 @@ body.mirrorgate-page::before {
 .mirrorgate-page .section-label span { color: var(--on-accent); background: linear-gradient(150deg, #fff 0 22%, #d5dde7 23% 50%, #9eaabb 51% 100%); }
 .mirrorgate-page .section-label::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--silver) 34%, transparent), color-mix(in srgb, var(--amethyst) 10%, transparent) 60%, transparent); }
 .mirrorgate-page .button { color: var(--on-accent); background: var(--brushed); box-shadow: 0 0 0 1px rgb(255 255 255 / .35) inset, 0 -2px 0 rgb(0 0 0 / .18) inset, 0 10px 30px -12px color-mix(in srgb, var(--silver) 70%, transparent); text-shadow: 0 1px 0 rgb(255 255 255 / .5); }
-.mirrorgate-page .button:hover { filter: brightness(1.06); box-shadow: 0 0 0 1px rgb(255 255 255 / .45) inset, 0 -2px 0 rgb(0 0 0 / .18) inset, 0 12px 34px -10px color-mix(in srgb, var(--silver) 80%, transparent), 0 0 24px -6px color-mix(in srgb, var(--amethyst) 45%, transparent); }
+@media (hover: hover) {
+    .mirrorgate-page .button:hover { filter: brightness(1.06); box-shadow: 0 0 0 1px rgb(255 255 255 / .45) inset, 0 -2px 0 rgb(0 0 0 / .18) inset, 0 12px 34px -10px color-mix(in srgb, var(--silver) 80%, transparent), 0 0 24px -6px color-mix(in srgb, var(--amethyst) 45%, transparent); }
+}
 .mirrorgate-page .button-ghost { color: var(--silver); box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 var(--glass-shine); background: var(--glass); backdrop-filter: blur(10px); text-shadow: none; }
-.mirrorgate-page .button-ghost:hover { color: var(--silver-hi); background: color-mix(in srgb, var(--silver) 10%, var(--glass)); }
+@media (hover: hover) {
+    .mirrorgate-page .button-ghost:hover { color: var(--silver-hi); background: color-mix(in srgb, var(--silver) 10%, var(--glass)); }
+}
 #roadmap .detail-section-head > p::first-letter { color: var(--on-accent); background: linear-gradient(150deg, #fff 0 30%, #b9c4d2 31%); }
 .mirrorgate-page .copy-code { color: var(--on-accent); }
 .realm-map-open, .realm-map-option[aria-pressed="true"] { color: var(--on-accent); }
@@ -813,9 +829,11 @@ body.mirrorgate-page::before {
 }
 .mp-promo-shots img:first-child { top: 0; left: 0; rotate: -4deg; }
 .mp-promo-shots img:last-child { right: 0; bottom: 0; rotate: 3deg; }
-.mp-promo-shots img { transition: rotate var(--spring-slow-duration) var(--spring-slow), translate var(--spring-slow-duration) var(--spring-slow); }
-.mp-promo:hover .mp-promo-shots img:first-child { rotate: -6deg; translate: -6px -4px; }
-.mp-promo:hover .mp-promo-shots img:last-child { rotate: 5deg; translate: 6px 4px; }
+.mp-promo-shots img { transition: rotate var(--hover-large), translate var(--hover-large); }
+@media (hover: hover) {
+    .mp-promo:hover .mp-promo-shots img:first-child { rotate: -6deg; translate: -6px -4px; }
+    .mp-promo:hover .mp-promo-shots img:last-child { rotate: 5deg; translate: 6px 4px; }
+}
 
 @media (max-width: 920px) {
     .mp-promo { grid-template-columns: 1fr; padding: 32px 26px; }
@@ -867,10 +885,12 @@ body.mirrorgate-page::before {
 .get-way-main { background: radial-gradient(120% 130% at 100% 0%, #44536f, #2a3449 46%, #202839); }
 /* The icon sits in a Material shape that turns a little when the card is hovered. */
 .get-shape { position: relative; display: grid; width: 84px; height: 84px; margin-bottom: auto; place-items: center; color: var(--silver-hi); }
-.get-shape::before { position: absolute; inset: 0; content: ""; background: #2a3347; clip-path: var(--shape-cookie9); transition: rotate var(--spring-slow-duration) var(--spring-slow); }
+.get-shape::before { position: absolute; inset: 0; content: ""; background: #2a3347; clip-path: var(--shape-cookie9); transition: rotate var(--hover-large); }
 .get-way-main .get-shape { color: var(--on-accent); }
 .get-way-main .get-shape::before { background: var(--brushed); clip-path: var(--shape-sunny); }
-.get-way:hover .get-shape::before { rotate: 40deg; }
+@media (hover: hover) {
+    .get-way:hover .get-shape::before { rotate: 40deg; }
+}
 .get-shape svg,
 .get-note-icon svg { position: relative; width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .get-tag { position: absolute; top: 36px; right: 36px; padding: 7px 14px; border-radius: var(--shape-full); color: var(--silver); background: rgb(201 211 224 / .1); font-family: var(--font); font-size: .78rem; font-weight: 600; }
@@ -882,8 +902,10 @@ body.mirrorgate-page::before {
 /* The Git command: one line in a tonal field, the copy button inside it. */
 .mirrorgate-page .get-code { width: 100%; min-height: 56px; margin-top: 26px; padding: 6px; align-items: center; flex-direction: row; gap: 4px; border-radius: var(--shape-xl); background: #090c13; box-shadow: none; }
 .mirrorgate-page .get-code code { padding: 2px 6px 2px 16px; overflow: visible; color: var(--silver); font-size: .8rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
-.mirrorgate-page .get-code .copy-code { flex: none; min-width: 92px; min-height: 44px; border-radius: var(--shape-full); color: var(--silver-hi); background: #2a3347; transition: background var(--effects-duration) var(--effects), border-radius var(--spring-fast-duration) var(--spring-fast); }
-.mirrorgate-page .get-code .copy-code:hover { background: #364159; }
+.mirrorgate-page .get-code .copy-code { flex: none; min-width: 92px; min-height: 44px; border-radius: var(--shape-full); color: var(--silver-hi); background: #2a3347; transition: background var(--hover-tint), border-radius var(--hover-small); }
+@media (hover: hover) {
+    .mirrorgate-page .get-code .copy-code:hover { background: #364159; }
+}
 /* Pressed buttons get squarer, as in Material 3 Expressive. */
 .mirrorgate-page .get-code .copy-code:active { border-radius: 12px; }
 .mirrorgate-page .get-code .copy-code:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 2px; }
@@ -947,8 +969,7 @@ body.mirrorgate-page::before {
    A slim strip in brushed silver, two coloured cards below it, and a connected row at the end.
    Solid surfaces, so the cracked glass behind never runs through the text. */
 .facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.fact { position: relative; padding: 32px 34px; border-radius: var(--shape-xl); transition: border-radius var(--spring-default-duration) var(--spring-default); }
-.fact:hover { border-radius: var(--shape-xxl); }
+.fact { position: relative; padding: 32px 34px; border-radius: var(--shape-xl); }
 .mirrorgate-page .fact h3 { margin: 0; color: var(--silver-hi); font-family: var(--caps); font-size: clamp(1.7rem, 2.5vw, 2.2rem); font-weight: 700; line-height: 1.1; }
 .fact p { margin: 0; }
 
@@ -979,7 +1000,9 @@ body.mirrorgate-page::before {
 .fact-gm .get-shape { color: var(--on-accent); }
 .fact-gm .get-shape::before { background: var(--brushed); clip-path: var(--shape-sunny); }
 .fact-player .get-shape::before { background: #7a52dc; }
-.fact:hover .get-shape::before { rotate: 40deg; }
+@media (hover: hover) {
+    .fact:hover .get-shape::before { rotate: 40deg; }
+}
 .fact-sub { color: #cdd6e3; font-size: 1.12rem; }
 .fact-player .fact-sub { color: #ddd2f7; }
 .fact-chips { display: flex; margin: 16px 0 0; padding: 0; flex-wrap: wrap; gap: 8px; list-style: none; }
@@ -990,10 +1013,9 @@ body.mirrorgate-page::before {
 
 /* Rules, status, licence: one connected group, round outside and nearly square inside. */
 .facts-row { display: grid; margin: 12px 0 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
-.facts-row > div { display: grid; padding: 20px 24px; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; border-radius: 8px; background: #161c28; transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects); }
+.facts-row > div { display: grid; padding: 20px 24px; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; border-radius: 8px; background: #161c28; }
 .facts-row > div:first-child { border-radius: var(--shape-xl) 8px 8px var(--shape-xl); }
 .facts-row > div:last-child { border-radius: 8px var(--shape-xl) var(--shape-xl) 8px; }
-.facts-row > div:hover { border-radius: var(--shape-xl); background: #1f2735; }
 .facts-row > div > span { display: grid; width: 48px; height: 48px; grid-row: span 2; place-items: center; border-radius: 50%; color: var(--silver-hi); background: #2a3347; }
 .facts-row svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .facts-row dt { align-self: end; color: #aab6c5; font-size: 1rem; line-height: 1.3; }
@@ -1049,11 +1071,10 @@ body.mirrorgate-page::before {
     isolation: isolate;
     border-radius: var(--shape-xxl);
     background: var(--deep);
-    transition: flex-grow var(--spring-default-duration) var(--spring-default), border-radius var(--spring-default-duration) var(--spring-default);
 }
 .tale-campaign { --c: #f0938a; --deep: #14070c; }
 /* the picture keeps its size while the card grows, so nothing jumps; it fades into the card colour */
-.tale > img { position: absolute; top: 0; left: 50%; z-index: -1; width: max(110%, 713px); max-width: none; height: 560px; object-fit: cover; object-position: 50% 60%; translate: -54% 0; transform-origin: 50% 70%; -webkit-mask: linear-gradient(#000 66%, transparent); mask: linear-gradient(#000 66%, transparent); transition: scale .9s cubic-bezier(.2, .7, .2, 1); }
+.tale > img { position: absolute; top: 0; left: 50%; z-index: -1; width: max(110%, 713px); max-width: none; height: 560px; object-fit: cover; object-position: 50% 60%; translate: -54% 0; transform-origin: 50% 70%; -webkit-mask: linear-gradient(#000 66%, transparent); mask: linear-gradient(#000 66%, transparent); transition: scale var(--hover-large); }
 .tale-campaign > img { translate: -50% 0; }
 .mirrorgate-page .tale-kind { align-self: flex-start; margin: 24px 0 0 24px; padding: 8px 16px; border-radius: var(--shape-full); color: var(--ink); background: rgb(6 6 14 / .72); font: 600 .875rem/1.4 var(--font); }
 .tale-copy { display: grid; margin-top: auto; padding: 0 clamp(22px, 3vw, 36px) clamp(24px, 3vw, 34px); grid-template-rows: auto minmax(5.6rem, auto) auto; }
@@ -1075,7 +1096,7 @@ body.mirrorgate-page::before {
 .mirrorgate-page .upcoming h3 { margin: 0 0 10px; color: var(--silver-hi); font: 600 1.9rem/1.15 var(--caps); }
 .mirrorgate-page .upcoming p { margin: 0; color: var(--ink-soft); font-size: 1.1rem; line-height: 1.45; }
 .upcoming ul { display: grid; margin: 0; padding: 0; gap: 4px; list-style: none; }
-.upcoming li { --c: #9cc3ee; display: grid; padding: 18px 24px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 20px; border-radius: 8px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: border-radius var(--spring-default-duration) var(--spring-default); }
+.upcoming li { --c: #9cc3ee; display: grid; padding: 18px 24px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 20px; border-radius: 8px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-edge); }
 .upcoming li.is-short { --c: #b9a3f5; }
 .upcoming li:first-child { border-radius: var(--shape-xl) var(--shape-xl) 8px 8px; }
 .upcoming li:last-child { border-radius: 8px 8px var(--shape-xl) var(--shape-xl); }
@@ -1084,9 +1105,7 @@ body.mirrorgate-page::before {
 .upcoming + .vault-callout { margin-top: 32px; }
 
 @media (hover: hover) {
-    .tale:hover { flex-grow: 1.16; border-radius: var(--shape-xl-inc); }
     .tale:hover > img { scale: 1.05; }
-    .upcoming li:hover { border-radius: var(--shape-xl); }
 }
 @media (max-width: 860px) {
     .tales { flex-direction: column; }
@@ -1109,7 +1128,9 @@ body.mirrorgate-page::before {
     .tale,
     .tale > img,
     .upcoming li { transition: none; }
-    .tale:hover > img { scale: none; }
+    @media (hover: hover) {
+        .tale:hover > img { scale: none; }
+    }
 }
 
 /* ─── The Scriptorium: the two tools, side by side ───────────────────── */
@@ -1150,7 +1171,9 @@ body.mirrorgate-page::before {
 .tester-dm .get-shape { color: var(--on-accent); }
 .tester-dm .get-shape::before { background: var(--brushed); clip-path: var(--shape-sunny); }
 .tester-player .get-shape::before { background: #6a45c4; }
-.tester:hover .get-shape::before { rotate: 40deg; }
+@media (hover: hover) {
+    .tester:hover .get-shape::before { rotate: 40deg; }
+}
 .mirrorgate-page .tester h3 { margin: 0 0 10px; color: var(--silver-hi); font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.05; }
 .tester > p { max-width: 38ch; margin: 0; color: #d3dae6; font-size: 1.15rem; line-height: 1.5; }
 .tester > .tester-ask { margin-top: 30px; color: var(--silver-hi); font-family: var(--caps); font-size: .92rem; font-weight: 700; }
@@ -1217,25 +1240,31 @@ body.mirrorgate-page::before {
 
 /* Three connected tiles; the pressed one gets rounder, as in Material 3 Expressive. */
 .exit-ways { display: grid; margin-top: 52px; grid-template-columns: 1.7fr 1fr 1fr; gap: 6px; text-align: left; }
-.exit-way { position: relative; display: flex; min-height: 148px; padding: 26px 28px; flex-direction: column; justify-content: flex-end; border-radius: 16px; color: var(--silver-hi); background: #1a2130; transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects), filter var(--effects-duration) var(--effects); }
+.exit-way { position: relative; display: flex; min-height: 148px; padding: 26px 28px; flex-direction: column; justify-content: flex-end; border-radius: 16px; color: var(--silver-hi); background: #1a2130; transition: border-radius var(--hover-large), background var(--hover-tint), filter var(--hover-tint); }
 .exit-way:first-child { border-radius: var(--shape-xxl) 16px 16px var(--shape-xxl); }
 .exit-way:last-child { border-radius: 16px var(--shape-xxl) var(--shape-xxl) 16px; }
 .exit-way strong { font-family: var(--caps); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
 .exit-way span { margin-top: 4px; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.35; }
-.exit-way i { position: absolute; top: 22px; right: 26px; font-family: var(--font); font-size: 1.35rem; font-style: normal; transition: translate var(--spring-fast-duration) var(--spring-fast); }
-.exit-way:hover { background: #252e41; }
-.exit-way:hover i { translate: 0 -4px; }
+.exit-way i { position: absolute; top: 22px; right: 26px; font-family: var(--font); font-size: 1.35rem; font-style: normal; transition: translate var(--hover-small); }
+@media (hover: hover) {
+    .exit-way:hover { background: #252e41; }
+    .exit-way:hover i { translate: 0 -4px; }
+}
 .exit-way:active { border-radius: var(--shape-xxl); }
 .exit-way:focus-visible { outline: 2px solid var(--silver-hi); outline-offset: 3px; }
 .exit-way-main { color: var(--on-accent); background: var(--brushed); }
 .exit-way-main strong { font-size: 1.7rem; }
 .exit-way-main span { color: #2b3342; }
-.exit-way-main:hover { background: var(--brushed); filter: brightness(1.07); }
+@media (hover: hover) {
+    .exit-way-main:hover { background: var(--brushed); filter: brightness(1.07); }
+}
 
 .exit-license { display: flex; margin: 26px 0 0; flex-wrap: wrap; justify-content: center; gap: 4px 28px; color: var(--ink-soft); font-size: 1.02rem; }
 .exit-license > * { display: inline-flex; min-height: 44px; align-items: center; }
 .exit-license a { color: var(--silver); text-decoration: underline; text-decoration-color: rgb(201 211 224 / .35); text-underline-offset: 5px; }
-.exit-license a:hover { text-decoration-color: currentColor; }
+@media (hover: hover) {
+    .exit-license a:hover { text-decoration-color: currentColor; }
+}
 
 @media (max-width: 760px) {
     .realm-exit { padding: 72px 0 72px; }

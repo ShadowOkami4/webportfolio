@@ -45,6 +45,9 @@
     outline-offset: 4px;
 }
 
+/* At rest the ring is see-through and tight, so it grows out of the button. */
+.bigify-page main :is(.bf-btn, .bf-shelf button) { outline: 3px solid transparent; outline-offset: 0; }
+
 /* ─── Colourful tiles ────────────────────────────────────────────────────── */
 
 /* Bigify draws missing artwork as gradient tiles, one colour per item. The page uses the same
@@ -70,12 +73,16 @@
     font-size: 1rem;
     font-weight: 750;
     text-decoration: none;
-    transition: transform var(--spring-fast-duration) var(--spring-fast), outline-offset var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects);
+    transition: transform var(--hover-small), outline-color var(--hover-tint), outline-offset var(--hover-small), filter var(--hover-tint), background var(--hover-tint);
 }
 .bf-btn svg { width: 22px; height: 22px; flex: none; }
-.bf-btn:hover { transform: scale(1.04); background: color-mix(in srgb, var(--bf-lilac) 34%, #231d2e); }
+@media (hover: hover) {
+    .bf-btn:hover { background: color-mix(in srgb, var(--bf-lilac) 34%, #231d2e); }
+}
 .bf-btn-play { color: var(--bf-deep); background: var(--bf-grad); box-shadow: 0 14px 34px -14px rgb(255 138 208 / .7); }
-.bf-btn-play:hover { background: var(--bf-grad); filter: brightness(1.08); }
+@media (hover: hover) {
+    .bf-btn-play:hover { background: var(--bf-grad); filter: brightness(1.08); }
+}
 .bf-btn-play svg { fill: currentColor; }
 .bf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -111,17 +118,23 @@
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05);
     backdrop-filter: blur(14px);
 }
-.bf-rail a { display: grid; width: 76px; padding: 6px 0 8px; justify-items: center; gap: 4px; border-radius: 20px; color: var(--ink-soft); font-size: .74rem; font-weight: 650; text-decoration: none; transition: color var(--effects-duration) var(--effects); }
-.bf-rail a:hover { color: var(--md-sys-color-on-surface); }
+.bf-rail a { display: grid; width: 76px; padding: 6px 0 8px; justify-items: center; gap: 4px; border-radius: 20px; color: var(--ink-soft); font-size: .74rem; font-weight: 650; text-decoration: none; transition: color var(--hover-tint); }
+@media (hover: hover) {
+    .bf-rail a:hover { color: var(--md-sys-color-on-surface); }
+}
 /* The icon sits in a pill that fills with the gradient on the current section. */
-.bf-rail a svg { width: 56px; height: 32px; padding: 5px 16px; border-radius: var(--shape-full); transition: background var(--effects-duration) var(--effects), color var(--effects-duration) var(--effects); }
-.bf-rail a:hover svg { background: rgb(255 255 255 / .07); }
+.bf-rail a svg { width: 56px; height: 32px; padding: 5px 16px; border-radius: var(--shape-full); transition: background var(--hover-tint), color var(--hover-tint); }
+@media (hover: hover) {
+    .bf-rail a:hover svg { background: rgb(255 255 255 / .07); }
+}
 .bf-rail a[aria-current="true"] { color: var(--md-sys-color-on-surface); }
 .bf-rail a[aria-current="true"] svg { color: var(--bf-deep); background: var(--bf-grad); }
 /* The logo on top, turning a little on hover. Width and height stay equal: never squashed. */
 .bf-rail .bf-rail-logo { width: 56px; margin-bottom: 12px; padding: 0; }
-.bf-rail-logo img { display: block; width: 56px; height: 56px; transition: rotate var(--spring-default-duration) var(--spring-default); }
-.bf-rail-logo:hover img { rotate: -12deg; }
+.bf-rail-logo img { display: block; width: 56px; height: 56px; transition: rotate var(--hover-small); }
+@media (hover: hover) {
+    .bf-rail-logo:hover img { rotate: -12deg; }
+}
 .bf-rail .bf-rail-last { margin-top: auto; }
 
 /* ─── Hero: the Home screen ─────────────────────────────────────────────── */
@@ -177,9 +190,8 @@
 .bf-shelf-title { margin: 48px 0 16px; font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .bf-facts { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; }
 .bf-facts li { display: grid; gap: 4px; }
-.bf-fact-art { display: grid; aspect-ratio: 16 / 10; margin-bottom: 10px; place-items: center; border-radius: 26px; color: rgb(255 255 255 / .92); background: var(--tile); transition: border-radius var(--spring-default-duration) var(--spring-default), transform var(--spring-fast-duration) var(--spring-fast); }
+.bf-fact-art { display: grid; aspect-ratio: 16 / 10; margin-bottom: 10px; place-items: center; border-radius: 26px; color: rgb(255 255 255 / .92); background: var(--tile); }
 .bf-fact-art svg { width: 30%; height: auto; aspect-ratio: 1; stroke-width: 2.2; }
-.bf-facts li:hover .bf-fact-art { border-radius: 40px; transform: translateY(-4px); }
 .bf-facts strong { font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
 .bf-facts li > span:last-child { color: var(--muted); font-size: .9rem; }
 
@@ -196,11 +208,13 @@
 .bf-screen img { display: block; width: 100%; height: auto; transition: opacity .18s ease; }
 .bf-screen img.is-swapping { opacity: 0; }
 .bf-shelf { display: grid; margin-top: 18px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-.bf-shelf button { display: grid; padding: 0; gap: 8px; border: 0; border-radius: 24px; color: var(--ink-soft); background: none; font: inherit; font-size: .95rem; font-weight: 700; text-align: left; cursor: pointer; transition: color var(--effects-duration) var(--effects); }
-.bf-shelf-art { position: relative; display: grid; aspect-ratio: 16 / 9; place-items: center; border-radius: 22px; color: rgb(255 255 255 / .92); background: var(--tile); transition: border-radius var(--spring-default-duration) var(--spring-default); }
+.bf-shelf button { display: grid; padding: 0; gap: 8px; border: 0; border-radius: 24px; color: var(--ink-soft); background: none; font: inherit; font-size: .95rem; font-weight: 700; text-align: left; cursor: pointer; transition: color var(--hover-tint); }
+.bf-shelf-art { position: relative; display: grid; aspect-ratio: 16 / 9; place-items: center; border-radius: 22px; color: rgb(255 255 255 / .92); background: var(--tile); transition: border-radius var(--hover-large); }
 .bf-shelf-art svg { width: 26%; height: auto; aspect-ratio: 1; stroke-width: 2.2; }
 .bf-shelf button > span:last-child { padding-left: 4px; }
-.bf-shelf button:hover .bf-shelf-art { border-radius: 32px; }
+@media (hover: hover) {
+    .bf-shelf button:hover .bf-shelf-art { border-radius: 32px; }
+}
 /* The screen on show: brighter label and the app's round play badge in the corner. */
 .bf-shelf button[aria-pressed="true"] { color: var(--md-sys-color-on-surface); }
 .bf-shelf button[aria-pressed="true"] .bf-shelf-art::after { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; content: ""; background: var(--bf-pale); clip-path: var(--shape-cookie9); box-shadow: 0 4px 10px rgb(0 0 0 / .3); }
@@ -211,10 +225,9 @@
 
 /* Wide and narrow cards swap sides from row to row. */
 .bf-features { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
-.bf-card { display: flex; padding: 12px 12px 28px; flex-direction: column; grid-column: span 5; border-radius: 36px; background: linear-gradient(180deg, color-mix(in srgb, var(--bf-hue) 12%, #1a1622), #1a1622 75%); transition: border-radius var(--spring-default-duration) var(--spring-default); }
+.bf-card { display: flex; padding: 12px 12px 28px; flex-direction: column; grid-column: span 5; border-radius: 36px; background: linear-gradient(180deg, color-mix(in srgb, var(--bf-hue) 12%, #1a1622), #1a1622 75%); }
 .bf-card:nth-child(1),
 .bf-card:nth-child(4) { grid-column: span 7; }
-.bf-card:hover { border-radius: 48px; }
 .bf-card.bf-tile-violet { --bf-hue: #ab73ff; }
 .bf-card.bf-tile-cyan { --bf-hue: #4fc4d4; }
 .bf-card.bf-tile-pink { --bf-hue: #f06bb8; }
@@ -228,10 +241,9 @@
 .bf-card li strong { color: var(--md-sys-color-on-surface); }
 
 /* The stage holding a scene: the card's gradient tile, with a soft cookie in the corner. */
-.bf-stage { position: relative; display: grid; overflow: hidden; height: 232px; margin-bottom: 24px; padding: 0 28px; place-items: center; border-radius: 26px; background: var(--tile); transition: border-radius var(--spring-default-duration) var(--spring-default); }
+.bf-stage { position: relative; display: grid; overflow: hidden; height: 232px; margin-bottom: 24px; padding: 0 28px; place-items: center; border-radius: 26px; background: var(--tile); }
 .bf-stage::before { position: absolute; right: -70px; bottom: -110px; width: 260px; aspect-ratio: 1; content: ""; background: rgb(255 255 255 / .13); clip-path: var(--shape-cookie9); }
 .bf-stage > * { position: relative; }
-.bf-card:hover .bf-stage { border-radius: 38px; }
 
 /* Scene 1, Playback: the phone hands the song to the TV; dots travel between them. */
 .bf-stage-cast { grid-template-columns: auto minmax(40px, 130px) auto; justify-content: center; gap: 18px; }
@@ -292,13 +304,15 @@
 .bf-now em { display: grid; aspect-ratio: 1; place-items: center; color: color-mix(in srgb, var(--bf-c2) 60%, #000); background: var(--bf-c1); clip-path: var(--shape-cookie9); }
 .bf-now em svg { width: 46%; height: auto; aspect-ratio: 1; }
 .bf-covers { display: flex; margin: 0; padding: 0; gap: 12px; border: 0; }
-.bf-covers input { width: 48px; height: 48px; margin: 0; border-radius: 16px; background: radial-gradient(circle at 38% 38%, var(--one) 34%, var(--two) 36%); cursor: pointer; appearance: none; transition: border-radius var(--spring-fast-duration) var(--spring-fast), outline-offset var(--spring-fast-duration) var(--spring-fast); }
+.bf-covers input { width: 48px; height: 48px; margin: 0; border-radius: 16px; background: radial-gradient(circle at 38% 38%, var(--one) 34%, var(--two) 36%); cursor: pointer; appearance: none; transition: border-radius var(--hover-small), outline-offset var(--hover-small); }
 .bf-covers [value="rose"] { --one: #f68ccc; --two: #8e2c68; }
 .bf-covers [value="sea"] { --one: #74d9f0; --two: #1d4f7c; }
 .bf-covers [value="sun"] { --one: #ffce73; --two: #9a431f; }
 .bf-covers [value="leaf"] { --one: #97e6a4; --two: #1f6650; }
 .bf-covers input:checked { border-radius: 24px; outline: 3px solid #fff; outline-offset: 2px; }
-.bf-covers input:hover { border-radius: 24px; }
+@media (hover: hover) {
+    .bf-covers input:hover { border-radius: 24px; }
+}
 .bf-covers input:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
 
 /* Scene 4, Calm and light: the equalizer plays, then lies still, because idle means idle. */
@@ -325,8 +339,10 @@
 /* The four face buttons as a diamond on the turning gradient cookie. */
 .bf-pad { position: relative; display: grid; width: min(100%, 300px); aspect-ratio: 1; margin: 0 auto; grid-template: repeat(3, 1fr) / repeat(3, 1fr); place-items: center; }
 .bf-pad::before { position: absolute; inset: 0; z-index: -1; content: ""; background: var(--bf-grad); opacity: .3; clip-path: var(--shape-cookie12); animation: spin 60s linear infinite; }
-.bf-pad span { display: grid; width: 74%; aspect-ratio: 1; place-items: center; border-radius: 50%; color: #16121f; font-size: 1.5rem; font-weight: 900; box-shadow: inset 0 -5px 0 rgb(0 0 0 / .18), 0 10px 22px -10px rgb(0 0 0 / .7); transition: translate var(--spring-fast-duration) var(--spring-fast), box-shadow var(--spring-fast-duration) var(--spring-fast); }
-.bf-pad span:hover { translate: 0 3px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .18), 0 4px 10px -6px rgb(0 0 0 / .7); }
+.bf-pad span { display: grid; width: 74%; aspect-ratio: 1; place-items: center; border-radius: 50%; color: #16121f; font-size: 1.5rem; font-weight: 900; box-shadow: inset 0 -5px 0 rgb(0 0 0 / .18), 0 10px 22px -10px rgb(0 0 0 / .7); transition: translate var(--hover-small), box-shadow var(--hover-tint); }
+@media (hover: hover) {
+    .bf-pad span:hover { translate: 0 3px; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .18), 0 4px 10px -6px rgb(0 0 0 / .7); }
+}
 .bf-pad-y { grid-area: 1 / 2; background: var(--bf-y); }
 .bf-pad-x { grid-area: 2 / 1; background: var(--bf-x); }
 .bf-pad-b { grid-area: 2 / 3; background: var(--bf-b); }
@@ -334,15 +350,19 @@
 
 /* The map as the app's track list: number, action, controller, keyboard. */
 .bf-map { display: grid; padding: 8px; gap: 2px; border-radius: 30px; background: color-mix(in srgb, #1a1622 82%, transparent); }
-.bf-map-row { position: relative; display: grid; padding: 12px 18px; grid-template-columns: 34px minmax(0, 1.2fr) minmax(110px, .8fr) minmax(150px, 1fr); align-items: center; gap: 14px; border-radius: 18px; transition: background var(--effects-duration) var(--effects); }
+.bf-map-row { position: relative; display: grid; padding: 12px 18px; grid-template-columns: 34px minmax(0, 1.2fr) minmax(110px, .8fr) minmax(150px, 1fr); align-items: center; gap: 14px; border-radius: 18px; transition: background var(--hover-tint); }
 .bf-map-row > span:first-child { color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
 .bf-map-row > span:nth-child(2) { color: var(--md-sys-color-on-surface); font-weight: 650; }
 .bf-map-row > span:nth-child(n + 3) { display: flex; flex-wrap: wrap; gap: 6px; }
 /* The "playing" row: tinted, with the gradient accent bar on the left. */
-.bf-map-row:not(.bf-map-head):hover { background: rgb(171 115 255 / .12); }
-.bf-map-row:not(.bf-map-head)::before { position: absolute; top: 12px; bottom: 12px; left: 4px; width: 4px; border-radius: 2px; content: ""; background: var(--bf-grad); opacity: 0; transition: opacity var(--effects-duration) var(--effects); }
-.bf-map-row:not(.bf-map-head):hover::before { opacity: 1; }
-.bf-map-row:not(.bf-map-head):hover > span:first-child { color: var(--bf-pink); }
+@media (hover: hover) {
+    .bf-map-row:not(.bf-map-head):hover { background: rgb(171 115 255 / .12); }
+}
+.bf-map-row:not(.bf-map-head)::before { position: absolute; top: 12px; bottom: 12px; left: 4px; width: 4px; border-radius: 2px; content: ""; background: var(--bf-grad); opacity: 0; transition: opacity var(--hover-tint); }
+@media (hover: hover) {
+    .bf-map-row:not(.bf-map-head):hover::before { opacity: 1; }
+    .bf-map-row:not(.bf-map-head):hover > span:first-child { color: var(--bf-pink); }
+}
 .bf-map-head { color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .bf-map-head > span:nth-child(2) { color: var(--muted); font-weight: 700; }
 .bf-map kbd { display: inline-grid; min-width: 34px; height: 30px; padding: 0 9px; place-items: center; border-radius: 10px; color: var(--md-sys-color-on-surface); background: #2c2537; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 -2px 0 rgb(0 0 0 / .25); font: 700 .78rem/1 var(--font); }
@@ -452,14 +472,18 @@
 .bf-mini-bar { height: 6px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / .12); }
 .bf-mini-bar i { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--bf-grad); transform-origin: left; scale: var(--bf-progress, 0) 1; }
 .bf-mini-controls { display: flex; align-items: center; gap: 6px; }
-.bf-mini button { display: grid; width: 44px; height: 44px; padding: 0; place-items: center; border: 0; border-radius: 50%; color: var(--bf-pale); background: rgb(255 255 255 / .07); cursor: pointer; transition: background var(--effects-duration) var(--effects), scale var(--spring-fast-duration) var(--spring-fast); }
-.bf-mini button:hover { background: rgb(255 255 255 / .14); scale: 1.06; }
+.bf-mini button { display: grid; width: 44px; height: 44px; padding: 0; place-items: center; border: 0; border-radius: 50%; color: var(--bf-pale); background: rgb(255 255 255 / .07); cursor: pointer; transition: background var(--hover-tint), scale var(--hover-small); }
+@media (hover: hover) {
+    .bf-mini button:hover { background: rgb(255 255 255 / .14); scale: 1.06; }
+}
 .bf-mini button svg { width: 20px; height: 20px; }
 .bf-mini button:not(.bf-mini-play) svg { fill: currentColor; stroke-width: 1.6; }
 /* The play button: the app's violet-to-pink cookie that turns slowly while "playing". */
 /* Only the cookie behind the icon turns (::before); the icon itself stays upright. */
 .bf-mini .bf-mini-play { position: relative; width: 54px; height: 54px; color: var(--bf-deep); background: none; }
-.bf-mini .bf-mini-play:hover { background: none; }
+@media (hover: hover) {
+    .bf-mini .bf-mini-play:hover { background: none; }
+}
 .bf-mini-play::before { position: absolute; inset: 0; content: ""; background: var(--bf-grad); clip-path: var(--shape-cookie9); animation: spin 14s linear infinite; }
 .bf-mini-play svg { position: relative; stroke-width: 3; }
 .bf-mini-play .bf-when-off { fill: currentColor; stroke-width: 1; }
@@ -562,5 +586,7 @@
     /* The scenes keep a readable still picture: bars at their height, the song partly played. */
     .bf-wave i { scale: 1 var(--high); }
     .bf-bar::before { scale: .45 1; }
-    .bf-btn:hover { transform: none; }
+    @media (hover: hover) {
+        .bf-btn:hover { transform: none; }
+    }
 }

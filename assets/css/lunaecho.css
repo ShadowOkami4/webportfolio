@@ -147,7 +147,7 @@
     color: var(--md-sys-color-primary);
     background: color-mix(in srgb, var(--md-sys-color-primary) 14%, transparent);
     clip-path: var(--shape-cookie9);
-    transition: clip-path var(--spring-default-duration) var(--spring-default), rotate var(--spring-default-duration) var(--spring-default);
+    transition: clip-path var(--hover-small), rotate var(--hover-small);
 }
 .le-plan-icon svg,
 .le-module-icon svg,
@@ -188,10 +188,14 @@
 /* Buttons in the logo gradient; ghost buttons are glass with a lavender edge. */
 .luna-page .button,
 .luna-page .button:hover { color: #1b1036; background: var(--le-gradient); box-shadow: 0 12px 30px -12px rgb(185 162 255 / .8); }
-.luna-page .button:hover { filter: brightness(1.08); }
+@media (hover: hover) {
+    .luna-page .button:hover { filter: brightness(1.08); }
+}
 .luna-page .button-ghost,
 .luna-page .button-ghost:hover { color: #ece6ff; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .35); backdrop-filter: blur(10px); }
-.luna-page .button-ghost:hover { background: rgb(255 255 255 / .1); }
+@media (hover: hover) {
+    .luna-page .button-ghost:hover { background: rgb(255 255 255 / .1); }
+}
 .le-hero-tags span { display: inline-flex; align-items: center; gap: 8px; }
 .le-hero-tags span::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: var(--dot, var(--le-pink)); box-shadow: 0 0 8px var(--dot, var(--le-pink)); }
 .le-hero-tags span:nth-child(2) { --dot: var(--le-lavender); }
@@ -347,9 +351,11 @@
         linear-gradient(color-mix(in srgb, var(--le-card) 88%, transparent), color-mix(in srgb, var(--le-card) 88%, transparent)) padding-box,
         linear-gradient(160deg, color-mix(in srgb, var(--plan) 40%, transparent), rgb(255 255 255 / .05) 40%, rgb(255 255 255 / .04)) border-box;
     backdrop-filter: blur(8px);
-    transition: border-radius var(--spring-default-duration) var(--spring-default), box-shadow var(--effects-duration) var(--effects), translate var(--spring-default-duration) var(--spring-default);
+    transition: box-shadow var(--hover-tint);
 }
-.le-plan:hover { border-radius: var(--shape-xl-inc); translate: 0 -4px; box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--plan) 35%, transparent); }
+@media (hover: hover) {
+    .le-plan:hover { box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--plan) 35%, transparent); }
+}
 /* The featured plan wears the whole logo gradient as its edge. */
 .le-plan-featured {
     background:
@@ -377,10 +383,12 @@
     border-radius: 50%;
     content: "";
     rotate: -20deg;
-    transition: rotate var(--spring-default-duration) var(--spring-default);
+    transition: rotate var(--hover-small);
 }
-.luna-page .le-plan:hover .le-plan-icon { clip-path: none; rotate: 0deg; }
-.luna-page .le-plan:hover .le-plan-icon::after { rotate: 12deg; }
+@media (hover: hover) {
+    .luna-page .le-plan:hover .le-plan-icon { clip-path: none; rotate: 0deg; }
+    .luna-page .le-plan:hover .le-plan-icon::after { rotate: 12deg; }
+}
 .le-price { padding: 7px 12px; border-radius: var(--shape-full); color: var(--plan); background: color-mix(in srgb, var(--plan) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--plan) 30%, transparent); font-size: .8rem; font-weight: 700; white-space: nowrap; }
 .le-plan-kicker { margin: 0; color: var(--plan); }
 .le-plan h3 { margin: 6px 0 10px; font-size: clamp(2.4rem, 3.6vw, 3.3rem); line-height: .95; }
@@ -444,7 +452,9 @@
 .le-table-wrap tbody th { color: var(--ink); font-weight: 650; }
 .le-table-wrap tbody td { color: var(--ink-soft); }
 .le-table-wrap tbody tr:last-child > * { border-bottom: 0; }
-.le-table-wrap tbody tr:hover > * { background: rgb(185 162 255 / .05); }
+@media (hover: hover) {
+    .le-table-wrap tbody tr:hover > * { background: rgb(185 162 255 / .05); }
+}
 .le-table-wrap a { color: var(--le-lavender); text-decoration: underline; text-decoration-color: rgb(185 162 255 / .4); text-underline-offset: 3px; }
 .le-col-self { --plan: var(--le-sky); }
 .le-col-cloud { --plan: var(--le-pink); }
@@ -452,7 +462,9 @@
 .le-table-wrap thead .le-col { color: var(--plan); }
 .le-table-wrap thead .le-col::before { display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%; content: ""; background: var(--plan); box-shadow: 0 0 8px var(--plan); vertical-align: .08em; }
 .le-table-wrap .is-featured { color: var(--ink); background: rgb(255 154 208 / .06); }
-.le-table-wrap tbody tr:hover > .is-featured { background: rgb(255 154 208 / .1); }
+@media (hover: hover) {
+    .le-table-wrap tbody tr:hover > .is-featured { background: rgb(255 154 208 / .1); }
+}
 .le-table-wrap thead .is-featured { border-radius: var(--shape-md) var(--shape-md) 0 0; box-shadow: inset 0 3px 0 var(--le-pink); background: linear-gradient(rgb(255 154 208 / .14), rgb(255 154 208 / .06)); }
 /* Phones: every row becomes a small block, the question on top and the three plans side by side
    below it, so Cloud and Custom are visible without swiping. */
@@ -502,7 +514,7 @@
     font-variant-numeric: tabular-nums;
     text-align: center;
     appearance: textfield;
-    transition: box-shadow var(--effects-duration) var(--effects);
+    transition: box-shadow var(--hover-tint);
 }
 .le-calc-row input::-webkit-inner-spin-button,
 .le-calc-row input::-webkit-outer-spin-button { margin: 0; appearance: none; }
@@ -526,10 +538,12 @@
     font-size: 1.4rem;
     line-height: 1;
     cursor: pointer;
-    transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects);
+    transition: border-radius var(--hover-small), background var(--hover-tint);
 }
 .le-stepper button:last-child { border-radius: var(--shape-sm) 24px 24px var(--shape-sm); }
-.le-stepper button:hover { background: rgb(185 162 255 / .32); }
+@media (hover: hover) {
+    .le-stepper button:hover { background: rgb(185 162 255 / .32); }
+}
 .le-stepper button:active { border-radius: 24px; }
 .le-stepper button:disabled { color: var(--muted); background: rgb(255 255 255 / .05); cursor: default; }
 /* The member slider, M3 Expressive: a thick track filled with the gradient and a slim handle.
@@ -556,9 +570,11 @@
     font-size: .84rem;
     font-weight: 600;
     cursor: pointer;
-    transition: border-radius var(--spring-fast-duration) var(--spring-fast), color var(--effects-duration) var(--effects), background var(--effects-duration) var(--effects);
+    transition: border-radius var(--hover-small), color var(--hover-tint), background var(--hover-tint);
 }
-.le-examples button:hover { color: var(--ink); background: rgb(185 162 255 / .16); }
+@media (hover: hover) {
+    .le-examples button:hover { color: var(--ink); background: rgb(185 162 255 / .16); }
+}
 .le-examples button[aria-pressed="true"] { border-radius: 20px; color: #1a1238; background: var(--le-lavender); }
 .le-stepper button:focus-visible,
 .le-examples button:focus-visible { outline: 2px solid var(--le-lavender); outline-offset: 2px; }
@@ -600,7 +616,7 @@
     color: var(--muted);
     background: rgb(5 4 15 / .45);
     font-size: .86rem;
-    transition: background var(--effects-slow-duration) var(--effects), color var(--effects-slow-duration) var(--effects);
+    transition: background var(--hover-tint), color var(--hover-tint);
 }
 .le-rates li:nth-child(2) { --tier: var(--le-pink); }
 .le-rates li:nth-child(3) { --tier: var(--le-lavender); }
@@ -615,7 +631,9 @@
 .le-billing { margin-top: 16px; border-radius: var(--shape-lg); background: rgb(5 4 15 / .35); }
 .le-billing summary { display: flex; min-height: 56px; padding: 0 20px; align-items: center; justify-content: space-between; gap: 16px; border-radius: inherit; color: var(--ink); font-weight: 650; cursor: pointer; list-style: none; }
 .le-billing summary::-webkit-details-marker { display: none; }
-.le-billing summary:hover { background: rgb(185 162 255 / .08); }
+@media (hover: hover) {
+    .le-billing summary:hover { background: rgb(185 162 255 / .08); }
+}
 .le-billing summary:focus-visible { outline: 2px solid var(--le-lavender); outline-offset: 2px; }
 .le-billing[open] .le-chevron { rotate: 225deg; translate: 0 2px; }
 .le-pricing-steps { display: grid; margin: 0; padding: 10px 20px 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; list-style: none; }
@@ -707,11 +725,13 @@
 .le-mod {
     border-radius: var(--shape-sm);
     background: var(--le-card);
-    transition: background var(--effects-duration) var(--effects), border-radius var(--spring-default-duration) var(--spring-default);
+    transition: background var(--hover-tint), border-radius var(--hover-small);
 }
 .le-group li:first-child { border-top-left-radius: var(--shape-lg); border-top-right-radius: var(--shape-lg); }
 .le-group li:last-child { border-bottom-right-radius: var(--shape-lg); border-bottom-left-radius: var(--shape-lg); }
-.le-mod:hover { background: color-mix(in srgb, var(--mod) 7%, var(--le-card-raised)); }
+@media (hover: hover) {
+    .le-mod:hover { background: color-mix(in srgb, var(--mod) 7%, var(--le-card-raised)); }
+}
 /* The open row: tinted and fully rounded, so it stands out of the list. */
 .js .le-group .le-mod.is-open { border-radius: var(--shape-lg); background: color-mix(in srgb, var(--mod) 11%, var(--le-card-raised)); }
 .le-mod-row { display: grid; padding-right: 14px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
@@ -746,7 +766,7 @@
 .js .le-mod.is-open .le-module-icon { clip-path: var(--shape-clover); rotate: 45deg; }
 .le-mod:hover .le-module-icon svg,
 .js .le-mod.is-open .le-module-icon svg { rotate: -45deg; }
-.le-mod .le-module-icon svg { transition: rotate var(--spring-default-duration) var(--spring-default); }
+.le-mod .le-module-icon svg { transition: rotate var(--hover-small); }
 .le-mod.is-open .le-chevron { rotate: 225deg; translate: 0 2px; }
 /* The description grows from zero height. Without JavaScript every description is simply visible. */
 .le-mod-more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--spring-default-duration) var(--spring-default), visibility var(--spring-default-duration); }
@@ -786,7 +806,7 @@ html:not(.js) .le-chevron { display: none; }
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 1px 4px rgb(10 8 29 / .4);
-    transition: left var(--spring-default-duration) var(--spring-default), width var(--spring-default-duration) var(--spring-default), height var(--spring-default-duration) var(--spring-default), top var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects);
+    transition: left var(--hover-small), width var(--hover-small), height var(--hover-small), top var(--hover-small), background var(--hover-tint);
 }
 .le-toggle[aria-pressed="false"] { background: rgb(5 4 15 / .6); box-shadow: inset 0 0 0 2px rgb(185 162 255 / .4); }
 .le-toggle[aria-pressed="false"] i { top: 8px; left: 8px; width: 16px; height: 16px; background: rgb(185 162 255 / .6); box-shadow: none; }
@@ -923,9 +943,7 @@ html:not(.js) .le-chevron { display: none; }
         radial-gradient(60% 80% at 100% 0%, color-mix(in srgb, var(--fact) 10%, transparent), transparent 70%) padding-box,
         linear-gradient(var(--le-card), var(--le-card)) padding-box,
         linear-gradient(rgb(255 255 255 / .06), rgb(255 255 255 / .06)) border-box;
-    transition: border-radius var(--spring-default-duration) var(--spring-default);
 }
-.le-fact:hover { border-radius: var(--shape-xxl); }
 .le-fact:nth-child(1) { --fact: var(--le-pink); }
 .le-fact:nth-child(2) { --fact: var(--le-sky); }
 .le-fact:nth-child(3) { --fact: var(--le-lavender); }
@@ -968,12 +986,16 @@ html:not(.js) .le-chevron { display: none; }
     font-size: .9rem;
     font-weight: 600;
     line-height: 1.35;
-    transition: color var(--effects-duration) var(--effects);
+    transition: color var(--hover-tint);
 }
-.le-flow li:hover { color: var(--ink); }
+@media (hover: hover) {
+    .le-flow li:hover { color: var(--ink); }
+}
 /* Each stop is a small planet on the line. */
-.le-flow li::before { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; content: ""; background: #2a2450; box-shadow: inset 0 0 0 2px var(--le-lavender); transition: scale var(--spring-default-duration) var(--spring-default); }
-.le-flow li:hover::before { scale: 1.3; }
+.le-flow li::before { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; content: ""; background: #2a2450; box-shadow: inset 0 0 0 2px var(--le-lavender); transition: scale var(--hover-small); }
+@media (hover: hover) {
+    .le-flow li:hover::before { scale: 1.3; }
+}
 .le-flow li:last-child::before { background: var(--le-gradient); box-shadow: 0 0 16px var(--le-pink); }
 .le-flow li span { color: var(--le-lavender); }
 .le-flow li:last-child span { color: var(--le-pink); }
@@ -1049,16 +1071,15 @@ html:not(.js) .le-chevron { display: none; }
         radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--doc) 12%, transparent), transparent 70%) padding-box,
         linear-gradient(var(--le-card), var(--le-card)) padding-box,
         linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / .07)) border-box;
-    transition: border-radius var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default);
+    transition: border-radius var(--hover-large), box-shadow var(--hover-tint);
 }
 .le-doc-privacy { --doc: var(--le-pink); }
-.le-doc:hover {
-    border-radius: var(--shape-xl);
-    translate: 0 -3px;
-    background:
-        radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--doc) 18%, transparent), transparent 70%) padding-box,
-        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
-        var(--le-gradient) border-box;
+@media (hover: hover) {
+    .le-doc:hover {
+        border-radius: var(--shape-xl);
+        /* An edge and glow in the card's colour. Gradients cannot fade, shadows can. */
+        box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--doc) 75%, transparent), inset 0 0 70px color-mix(in srgb, var(--doc) 12%, transparent);
+    }
 }
 /* The paper sheet: a page with a folded corner and four text lines, tilted in the top-right. */
 .le-doc-sheet {
@@ -1074,17 +1095,20 @@ html:not(.js) .le-chevron { display: none; }
     background: linear-gradient(160deg, color-mix(in srgb, var(--doc) 30%, #1d1840), #15122f);
     clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
     rotate: 8deg;
-    transition: rotate var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default);
+    transition: rotate var(--hover-large), translate var(--hover-large);
 }
 .le-doc-sheet::before { position: absolute; top: 0; right: 0; width: 28%; height: 22%; content: ""; background: color-mix(in srgb, var(--doc) 60%, transparent); clip-path: polygon(0 0, 100% 100%, 0 100%); }
 .le-doc-sheet i { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--doc) 55%, transparent); }
 .le-doc-sheet i:nth-child(2) { width: 80%; }
 .le-doc-sheet i:nth-child(4) { width: 55%; }
-.le-doc:hover .le-doc-sheet { rotate: -4deg; translate: 0 -6px; }
+@media (hover: hover) {
+    .le-doc:hover .le-doc-sheet { rotate: -4deg; translate: 0 -6px; }
+}
 .le-doc-meta { display: grid; gap: 4px; padding-right: 96px; color: var(--muted); }
 .le-doc-meta strong { color: var(--doc); font-weight: 650; }
 .le-doc-kicker { margin-top: auto; padding-top: 34px; color: var(--muted); }
-.le-doc h3 { margin: 4px 0 10px; font-size: clamp(2rem, 2.8vw, 2.6rem); line-height: 1; }
+/* Sized so the long German titles ("Datenschutzerklärung") fit on one line. */
+.le-doc h3 { margin: 4px 0 10px; font-size: clamp(1.6rem, 2.3vw, 2.1rem); line-height: 1.05; overflow-wrap: anywhere; }
 .le-doc-text { color: var(--ink-soft); font-size: .92rem; }
 .le-doc > b { margin-top: 18px; color: var(--le-lavender); }
 
@@ -1148,8 +1172,10 @@ html:not(.js) .le-chevron { display: none; }
 }
 :is(.luna-page, .luna-legal-page) .footer-links a,
 :is(.luna-page, .luna-legal-page) .site-footer > a:last-child { color: var(--ink); background: rgb(185 162 255 / .12); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .22); }
-:is(.luna-page, .luna-legal-page) .footer-links a:hover,
-:is(.luna-page, .luna-legal-page) .site-footer > a:last-child:hover { background: rgb(185 162 255 / .22); }
+@media (hover: hover) {
+    :is(.luna-page, .luna-legal-page) .footer-links a:hover,
+    :is(.luna-page, .luna-legal-page) .site-footer > a:last-child:hover { background: rgb(185 162 255 / .22); }
+}
 
 /* ─── Terms and Privacy pages ────────────────────────────────────────────── */
 
@@ -1157,7 +1183,9 @@ html:not(.js) .le-chevron { display: none; }
 .luna-legal-page .legal-toc,
 .luna-legal-page .legal-status { background: rgb(14 12 33 / .7); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .14); backdrop-filter: blur(8px); }
 .luna-legal-page .legal-toc p { color: var(--le-pink); }
-.luna-legal-page .legal-toc a:hover { background: rgb(185 162 255 / .1); }
+@media (hover: hover) {
+    .luna-legal-page .legal-toc a:hover { background: rgb(185 162 255 / .1); }
+}
 .luna-legal-page .brand-mark img { object-fit: contain; }
 
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
@@ -1246,7 +1274,9 @@ html:not(.js) .le-chevron { display: none; }
     .js .le-showcase .le-msg,
     .js .le-showcase .le-embed,
     .js .le-showcase .le-float { opacity: 1; animation: none !important; }
-    .le-doc:hover { translate: none; }
+    @media (hover: hover) {
+        .le-doc:hover { translate: none; }
+    }
     .le-orbit-core,
     .le-orbit-core b { animation: none !important; }
 }

@@ -101,9 +101,7 @@
     box-shadow:
         inset 0 0 0 1px rgb(255 255 255 / .07),
         0 30px 70px rgb(0 0 0 / .45);
-    transition: border-radius var(--spring-default-duration) var(--spring-default);
 }
-.error-screen:hover { border-radius: var(--shape-xxl); }
 
 /* Window bar: three dots and the prompt name. */
 .error-screen-bar {
@@ -204,11 +202,13 @@
     border-radius: var(--shape-xl);
     background: var(--md-sys-color-surface-container);
     transition:
-        border-radius var(--spring-default-duration) var(--spring-default),
-        background var(--effects-duration) var(--effects),
-        transform var(--spring-fast-duration) var(--spring-fast);
+        border-radius var(--hover-large),
+        background var(--hover-tint),
+        transform var(--hover-large);
 }
-.error-route:hover { border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-high); transform: translateY(-3px); }
+@media (hover: hover) {
+    .error-route:hover { border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-high); }
+}
 .route-voidline { --route: #5dd8e2; }
 .route-luna { --route: #ff85d2; }
 .route-realms { --route: #e8c173; }
@@ -225,14 +225,18 @@
     font-family: var(--mono);
     font-size: .78rem;
     font-weight: 700;
-    transition: clip-path var(--spring-default-duration) var(--spring-default), rotate var(--spring-slow-duration) var(--spring-slow);
+    transition: clip-path var(--hover-small), rotate var(--hover-small);
 }
-.error-route:hover .error-route-icon { clip-path: var(--shape-sunny); rotate: 45deg; }
+@media (hover: hover) {
+    .error-route:hover .error-route-icon { clip-path: var(--shape-sunny); rotate: 45deg; }
+}
 .error-route strong {
     align-self: center;
-    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    min-width: 0;
+    font-size: clamp(1.4rem, 1.8vw, 1.7rem);
     font-stretch: var(--display-stretch);
     font-weight: 800;
+    overflow-wrap: anywhere;
     line-height: 1.05;
 }
 .error-route small { grid-column: 1 / -1; margin-top: 16px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
@@ -244,8 +248,10 @@
     font-size: .88rem;
     font-weight: 700;
 }
-.error-route b span { display: inline-block; transition: translate var(--spring-fast-duration) var(--spring-fast); }
-.error-route:hover b span { translate: 4px 0; }
+.error-route b span { display: inline-block; transition: translate var(--hover-small); }
+@media (hover: hover) {
+    .error-route:hover b span { translate: 4px 0; }
+}
 
 /* ─── Glitch effects ─────────────────────────────────────────────────────────
    Like a stream feed that keeps dropping out. All of it stops for visitors who ask
