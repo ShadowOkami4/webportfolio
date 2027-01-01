@@ -678,6 +678,138 @@ h1, h2, h3 { text-wrap: balance; }
     .footer-column a:hover { color: var(--md-sys-color-primary); background-size: 100% 2px; }
 }
 
+/* ─── Footer secret ───
+   Hovering (or tabbing to) a project's name shows it in that project's own lettering. Nobody is
+   told about it, and phones, which cannot hover, do not load it.
+   How it works: ::after lies exactly over the link and holds the name in the special look. It is
+   wiped in from left to right while the plain name fades out. Because it floats above the link,
+   the footer never moves. ::before is the small extra of each project. */
+@media (hover: hover) {
+    @font-face { font-family: "Cinzel"; src: url("../fonts/cinzel-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+    .footer-column a:is([href="/Voidline"], [href="/LunaEcho"], [href="/Mirrored_Realms"], [href="/Bigify"]) { position: relative; background: none; }
+    .footer-column a:is([href="/Voidline"], [href="/LunaEcho"], [href="/Mirrored_Realms"], [href="/Bigify"]):is(:hover, :focus-visible) { color: transparent; }
+    .footer-column a:is([href="/Voidline"], [href="/LunaEcho"], [href="/Mirrored_Realms"], [href="/Bigify"])::after {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        line-height: 1.2;
+        white-space: nowrap;
+        pointer-events: none;
+        translate: 0 -50%;
+        opacity: 0;
+        clip-path: inset(-14px 100% -14px -6px);
+        /* Leaving: fade out first, then rewind the wipe unseen. */
+        transition: opacity 160ms var(--effects), clip-path 0s 160ms;
+    }
+    .footer-column a:is([href="/Voidline"], [href="/LunaEcho"], [href="/Mirrored_Realms"], [href="/Bigify"]):is(:hover, :focus-visible)::after {
+        opacity: 1;
+        clip-path: inset(-14px -30px -14px -6px);
+        transition: opacity 80ms var(--effects), clip-path 420ms cubic-bezier(.2, .8, .2, 1);
+    }
+    .footer-column a:is([href="/Voidline"], [href="/LunaEcho"], [href="/Mirrored_Realms"], [href="/Bigify"])::before {
+        position: absolute;
+        content: "";
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity var(--hover-tint), translate var(--hover-large), rotate var(--hover-large), scale var(--hover-large);
+    }
+    .footer-column a:is([href="/Voidline"], [href="/LunaEcho"], [href="/Mirrored_Realms"], [href="/Bigify"]):is(:hover, :focus-visible)::before { opacity: 1; }
+
+    /* Voidline: condensed capitals over a glowing horizon, and a star that rises at its end. */
+    .footer-column a[href="/Voidline"]::after {
+        content: "VOIDLINE" / "";
+        padding-bottom: 3px;
+        background-image: linear-gradient(90deg, #fff, #c3b1ff 45%, #5ed3dc);
+        font-size: 1.28rem;
+        font-stretch: 60%;
+        font-weight: 850;
+        letter-spacing: .01em;
+    }
+    .footer-column a[href="/Voidline"]::before {
+        bottom: -6px;
+        left: -4px;
+        width: 104px;
+        height: 24px;
+        background:
+            radial-gradient(closest-side, #fff 0 8%, rgb(255 232 188 / .85) 16%, rgb(195 177 255 / .35) 45%, transparent) 100% 50% / 24px 24px no-repeat,
+            linear-gradient(90deg, transparent, #8e6bff 40%, #fff 88%, transparent) 0 50% / 100% 1.5px no-repeat;
+        translate: -28px 0;
+    }
+    .footer-column a[href="/Voidline"]:is(:hover, :focus-visible)::before { translate: 0 0; }
+
+    /* LunaEcho: the logo gradient, two fading echoes behind the name and a small crescent moon. */
+    .footer-column a[href="/LunaEcho"]::after {
+        content: "LUNAECHO" / "";
+        background-image: linear-gradient(100deg, #ff9ad0, #b9a2ff 50%, #86d0ff);
+        filter: drop-shadow(4px 3px 0 rgb(185 162 255 / .24)) drop-shadow(5px 4px 0 rgb(134 208 255 / .1));
+        font-size: 1.28rem;
+        font-stretch: 60%;
+        font-weight: 850;
+        letter-spacing: .01em;
+    }
+    .footer-column a[href="/LunaEcho"]::before {
+        top: 2px;
+        left: 104px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        box-shadow: inset 4.5px -2.5px 0 #ffe3f3;
+        filter: drop-shadow(0 0 5px #ff9ad0);
+        rotate: -70deg;
+        translate: 0 7px;
+    }
+    .footer-column a[href="/LunaEcho"]:is(:hover, :focus-visible)::before { rotate: 0deg; translate: 0 0; }
+
+    /* The Mirrored Realms: engraved silver, with its violet reflection upside down below. */
+    .footer-column a[href="/Mirrored_Realms"]::after,
+    .footer-column a[href="/Mirrored_Realms"]::before {
+        content: "The Mirrored Realms" / "";
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 1rem;
+        font-weight: 650;
+        letter-spacing: -.02em;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+    .footer-column a[href="/Mirrored_Realms"]::after { background-image: linear-gradient(180deg, #fff 35%, #c9d3e0 55%, #8f9cad); }
+    .footer-column a[href="/Mirrored_Realms"]::before {
+        top: calc(50% + 7px);
+        left: 0;
+        color: #a585f5;
+        transform: scaleY(-1);
+        -webkit-mask: linear-gradient(transparent 15%, #000 85%);
+        mask: linear-gradient(transparent 15%, #000 85%);
+        translate: 0 -6px;
+    }
+    .footer-column a[href="/Mirrored_Realms"]:is(:hover, :focus-visible)::before { translate: 2px 0; }
+    /* Keep in step with the German name in translations.js. */
+    html:lang(de) .footer-column a[href="/Mirrored_Realms"]::after,
+    html:lang(de) .footer-column a[href="/Mirrored_Realms"]::before { content: "Die Spiegelreiche" / ""; }
+
+    /* Bigify: wide heavy type and a player line that starts to run. */
+    .footer-column a[href="/Bigify"]::after {
+        content: "Bigify" / "";
+        background-image: linear-gradient(120deg, #e3d0ff, #ab73ff 45%, #ff8ad0);
+        font-size: 1.3rem;
+        font-stretch: 100%;
+        font-weight: 850;
+        letter-spacing: -.035em;
+    }
+    .footer-column a[href="/Bigify"]::before {
+        bottom: -3px;
+        left: 0;
+        width: 68px;
+        height: 5px;
+        border-radius: 5px;
+        background: linear-gradient(90deg, #ab73ff, #ff8ad0) 0 0 / 0 100% no-repeat, rgb(214 186 255 / .2);
+        transition: opacity var(--hover-tint), background-size 0s 220ms;
+    }
+    .footer-column a[href="/Bigify"]:is(:hover, :focus-visible)::before { background-size: 72% 100%, auto; transition: opacity var(--hover-tint), background-size 1.4s cubic-bezier(.2, .7, .2, 1); }
+}
+
 /* Ko-fi: a card in the page's tertiary colour with the cup icon. The whole card is the link. */
 .footer-kofi {
     display: grid;
