@@ -1228,6 +1228,13 @@
 
     // Bigify project page (pages/bigify.html).
     const bigify = {
+        'Pick a cover': 'Cover auswählen',
+        'Pink cover': 'Rosa Cover',
+        'Blue cover': 'Blaues Cover',
+        'Orange cover': 'Oranges Cover',
+        'Green cover': 'Grünes Cover',
+        'Music and library': 'Musik und Bibliothek',
+        'Only for lyrics': 'Nur für Songtexte',
         'Good night': 'Gute Nacht',
         'Good morning': 'Guten Morgen',
         'Good afternoon': 'Guten Tag',

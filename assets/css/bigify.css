@@ -207,20 +207,117 @@
 .bf-shelf button[aria-pressed="true"] .bf-shelf-art::before { position: absolute; right: 21px; bottom: 20px; z-index: 1; content: ""; border-block: 7px solid transparent; border-left: 11px solid var(--bf-deep); }
 .bf-caption { margin: 14px 0 0; color: var(--muted); font-size: .8rem; }
 
-/* ─── Features: media cards ─────────────────────────────────────────────── */
+/* ─── Features: four cards, each with a small scene from the app ────────── */
 
-.bf-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.bf-card { padding: 12px 12px 24px; border-radius: 32px; background: color-mix(in srgb, #1a1622 82%, transparent); transition: border-radius var(--spring-default-duration) var(--spring-default), background var(--effects-duration) var(--effects); }
-.bf-card:hover { border-radius: 44px; background: #211b2b; }
-.bf-card-art { display: grid; aspect-ratio: 1; margin-bottom: 20px; place-items: center; border-radius: 24px; color: rgb(255 255 255 / .92); background: var(--tile); transition: border-radius var(--spring-default-duration) var(--spring-default); }
-.bf-card-art svg { width: 34%; height: auto; aspect-ratio: 1; stroke-width: 2.2; }
-.bf-card:hover .bf-card-art { border-radius: 36px; }
-.bf-card > :not(.bf-card-art) { margin-inline: 12px; }
-.bf-card h3 { margin-top: 6px; margin-bottom: 16px; font-size: clamp(1.35rem, 1.8vw, 1.6rem); font-weight: 850; line-height: 1.08; }
-.bf-card ul { display: grid; margin-bottom: 0; padding: 0; gap: 10px; list-style: none; }
-.bf-card li { position: relative; padding-left: 18px; color: var(--ink-soft); font-size: .9rem; line-height: 1.5; }
-.bf-card li::before { position: absolute; top: .5em; left: 0; width: 8px; height: 8px; content: ""; background: var(--bf-pink); clip-path: var(--shape-cookie4); }
+/* Wide and narrow cards swap sides from row to row. */
+.bf-features { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.bf-card { display: flex; padding: 12px 12px 28px; flex-direction: column; grid-column: span 5; border-radius: 36px; background: linear-gradient(180deg, color-mix(in srgb, var(--bf-hue) 12%, #1a1622), #1a1622 75%); transition: border-radius var(--spring-default-duration) var(--spring-default); }
+.bf-card:nth-child(1),
+.bf-card:nth-child(4) { grid-column: span 7; }
+.bf-card:hover { border-radius: 48px; }
+.bf-card.bf-tile-violet { --bf-hue: #ab73ff; }
+.bf-card.bf-tile-cyan { --bf-hue: #4fc4d4; }
+.bf-card.bf-tile-pink { --bf-hue: #f06bb8; }
+.bf-card.bf-tile-gold { --bf-hue: #e8b65c; }
+.bf-card > :not(.bf-stage) { margin-inline: 16px; }
+.bf-card .bf-kicker { color: color-mix(in srgb, var(--bf-hue) 75%, #fff); }
+.bf-card h3 { margin-top: 8px; margin-bottom: 20px; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 850; line-height: 1.04; }
+/* The facts in two columns: name on top, one sentence below. */
+.bf-card ul { display: grid; margin-block: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; list-style: none; }
+.bf-card li { color: var(--ink-soft); font-size: .9rem; line-height: 1.5; }
 .bf-card li strong { color: var(--md-sys-color-on-surface); }
+
+/* The stage holding a scene: the card's gradient tile, with a soft cookie in the corner. */
+.bf-stage { position: relative; display: grid; overflow: hidden; height: 232px; margin-bottom: 24px; padding: 0 28px; place-items: center; border-radius: 26px; background: var(--tile); transition: border-radius var(--spring-default-duration) var(--spring-default); }
+.bf-stage::before { position: absolute; right: -70px; bottom: -110px; width: 260px; aspect-ratio: 1; content: ""; background: rgb(255 255 255 / .13); clip-path: var(--shape-cookie9); }
+.bf-stage > * { position: relative; }
+.bf-card:hover .bf-stage { border-radius: 38px; }
+
+/* Scene 1, Playback: the phone hands the song to the TV; dots travel between them. */
+.bf-stage-cast { grid-template-columns: auto minmax(40px, 130px) auto; justify-content: center; gap: 18px; }
+.bf-phone,
+.bf-tv { display: grid; background: var(--bf-ink); box-shadow: 0 0 0 5px rgb(21 18 26 / .35), 0 20px 34px -16px rgb(0 0 0 / .6); }
+.bf-phone { width: 78px; height: 148px; padding: 9px; align-content: start; gap: 8px; border-radius: 20px; }
+.bf-tv { width: 236px; height: 140px; padding: 16px; grid-template-columns: 76px minmax(0, 1fr); align-content: center; align-items: center; gap: 12px 14px; border-radius: 18px; }
+.bf-phone b,
+.bf-tv b { display: grid; aspect-ratio: 1; place-items: center; border-radius: 14px; color: var(--bf-deep); background: var(--bf-grad); }
+.bf-phone b svg,
+.bf-tv b svg { width: 46%; aspect-ratio: 1; height: auto; }
+/* Grey lines stand in for title and artist. */
+.bf-line { display: block; width: 100%; height: 7px; border-radius: 4px; background: rgb(255 255 255 / .8); }
+.bf-line-soft { width: 62%; background: rgb(255 255 255 / .3); }
+.bf-tv-text { display: grid; gap: 8px; }
+.bf-tv .bf-eq { height: 18px; color: var(--bf-pink); }
+.bf-bar { position: relative; display: block; overflow: hidden; height: 6px; grid-column: 1 / -1; border-radius: 3px; background: rgb(255 255 255 / .16); }
+.bf-bar::before { position: absolute; inset: 0; border-radius: inherit; content: ""; background: var(--bf-grad); transform-origin: left; animation: bf-play 9s linear infinite; }
+@keyframes bf-play { from { scale: .08 1; } to { scale: 1 1; } }
+.bf-hand { display: flex; width: 100%; justify-content: space-between; }
+.bf-hand i { width: 12px; height: 12px; border-radius: 50%; background: #fff; opacity: .35; animation: bf-hand 1.8s var(--effects) infinite; }
+.bf-hand i:nth-child(2) { animation-delay: .18s; }
+.bf-hand i:nth-child(3) { animation-delay: .36s; }
+.bf-hand i:nth-child(4) { animation-delay: .54s; }
+@keyframes bf-hand { 0%, 55%, 100% { opacity: .35; scale: 1; } 20% { opacity: 1; scale: 1.5; } }
+
+/* Scene 2, Browsing: a shelf of tiles, and the app's white focus ring stepping along it. */
+.bf-stage-shelf { --gap: 14px; align-content: center; gap: 16px; }
+.bf-stage-shelf .bf-line { width: 34%; justify-self: start; height: 10px; }
+.bf-row { position: relative; display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.bf-row span { display: grid; aspect-ratio: 1; place-items: center; border-radius: 20px; color: #fff; background: rgb(13 47 54 / .55); }
+.bf-row svg { width: 38%; height: auto; aspect-ratio: 1; }
+.bf-row > i { position: absolute; top: 0; left: 0; width: calc((100% - 3 * var(--gap)) / 4); aspect-ratio: 1; border-radius: 20px; outline: 3px solid #fff; outline-offset: 4px; animation: bf-focus 7s var(--spring-default) infinite; }
+/* Each step: wait, then one spring hop to the next tile. */
+@keyframes bf-focus {
+    0%, 16% { translate: 0 0; }
+    22%, 38% { translate: calc(100% + var(--gap)) 0; }
+    44%, 60% { translate: calc(200% + 2 * var(--gap)) 0; }
+    66%, 90% { translate: calc(300% + 3 * var(--gap)) 0; }
+    100% { translate: 0 0; }
+}
+
+/* Scene 3, Colour from the cover: pick a cover and the whole player takes its colour. Plain radio
+   buttons, no script. The two colours are registered, so the browser can blend between them. */
+@property --bf-c1 { syntax: "<color>"; inherits: true; initial-value: #f68ccc; }
+@property --bf-c2 { syntax: "<color>"; inherits: true; initial-value: #8e2c68; }
+.bf-stage-colour { --bf-c1: #f68ccc; --bf-c2: #8e2c68; align-content: center; gap: 18px; background: linear-gradient(160deg, var(--bf-c1), var(--bf-c2)); transition: --bf-c1 var(--effects-slow-duration) var(--effects), --bf-c2 var(--effects-slow-duration) var(--effects), border-radius var(--spring-default-duration) var(--spring-default); }
+.bf-stage-colour:has([value="sea"]:checked) { --bf-c1: #74d9f0; --bf-c2: #1d4f7c; }
+.bf-stage-colour:has([value="sun"]:checked) { --bf-c1: #ffce73; --bf-c2: #9a431f; }
+.bf-stage-colour:has([value="leaf"]:checked) { --bf-c1: #97e6a4; --bf-c2: #1f6650; }
+.bf-now { display: grid; width: 100%; max-width: 360px; padding: 14px; grid-template-columns: 62px minmax(0, 1fr) 50px; align-items: center; gap: 14px; border-radius: 24px; background: color-mix(in srgb, var(--bf-c2) 30%, var(--bf-ink)); }
+/* The cover: two simple shapes in the song's colours. */
+.bf-now > b { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 16px; background: var(--bf-c2); }
+.bf-now > b::before { position: absolute; top: 14%; left: 14%; width: 58%; aspect-ratio: 1; border-radius: 50%; content: ""; background: var(--bf-c1); }
+.bf-now > b::after { position: absolute; right: -14%; bottom: -14%; width: 66%; aspect-ratio: 1; content: ""; background: color-mix(in srgb, var(--bf-c1) 45%, #fff); clip-path: var(--shape-cookie4); }
+.bf-now .bf-tv-text .bf-bar::before { background: var(--bf-c1); }
+.bf-now .bf-bar { margin-top: 4px; }
+.bf-now em { display: grid; aspect-ratio: 1; place-items: center; color: color-mix(in srgb, var(--bf-c2) 60%, #000); background: var(--bf-c1); clip-path: var(--shape-cookie9); }
+.bf-now em svg { width: 46%; height: auto; aspect-ratio: 1; }
+.bf-covers { display: flex; margin: 0; padding: 0; gap: 12px; border: 0; }
+.bf-covers input { width: 48px; height: 48px; margin: 0; border-radius: 16px; background: radial-gradient(circle at 38% 38%, var(--one) 34%, var(--two) 36%); cursor: pointer; appearance: none; transition: border-radius var(--spring-fast-duration) var(--spring-fast), outline-offset var(--spring-fast-duration) var(--spring-fast); }
+.bf-covers [value="rose"] { --one: #f68ccc; --two: #8e2c68; }
+.bf-covers [value="sea"] { --one: #74d9f0; --two: #1d4f7c; }
+.bf-covers [value="sun"] { --one: #ffce73; --two: #9a431f; }
+.bf-covers [value="leaf"] { --one: #97e6a4; --two: #1f6650; }
+.bf-covers input:checked { border-radius: 24px; outline: 3px solid #fff; outline-offset: 2px; }
+.bf-covers input:hover { border-radius: 24px; }
+.bf-covers input:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+
+/* Scene 4, Calm and light: the equalizer plays, then lies still, because idle means idle. */
+.bf-stage-calm { padding-inline: 36px; }
+.bf-wave { display: flex; width: 100%; max-width: 520px; height: 116px; align-items: center; justify-content: space-between; }
+.bf-wave i { width: 2.6%; height: 100%; border-radius: 8px; background: var(--tile-ink); animation: bf-rest 9s ease-in-out infinite; }
+/* Neighbouring bars run with different heights and a small delay, like a real equalizer. */
+.bf-wave i:nth-child(4n + 1) { --high: .5; --low: .22; }
+.bf-wave i:nth-child(4n + 2) { --high: .86; --low: .4; }
+.bf-wave i:nth-child(4n + 3) { --high: .66; --low: .28; }
+.bf-wave i:nth-child(4n) { --high: 1; --low: .5; }
+.bf-wave i:nth-child(3n) { animation-delay: -.25s; }
+.bf-wave i:nth-child(5n) { animation-delay: -.45s; }
+@keyframes bf-rest {
+    0%, 12%, 24%, 36%, 48% { scale: 1 var(--low); }
+    6%, 18%, 30%, 42%, 54% { scale: 1 var(--high); }
+    62%, 94% { scale: 1 .09; }
+    100% { scale: 1 var(--low); }
+}
 
 /* ─── Controls: face buttons and the track-list map ─────────────────────── */
 
@@ -283,10 +380,38 @@
 
 /* ─── Good to know ───────────────────────────────────────────────────────── */
 
-.bf-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.bf-note { padding: 28px; border-radius: 32px; background: color-mix(in srgb, #1a1622 82%, transparent); }
-.bf-note h3 { margin: 20px 0 8px; font-size: 1.45rem; font-weight: 850; }
-.bf-note p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+/* One bold card, one with a small diagram, and a slim row below both. */
+.bf-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bf-note { position: relative; overflow: hidden; padding: 32px; border-radius: 36px; background: #1a1622; }
+.bf-note h3 { margin: 0 0 10px; font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 850; line-height: 1.04; }
+.bf-note p { margin: 0; color: var(--ink-soft); font-size: .98rem; line-height: 1.55; }
+
+/* The learning project: the brand gradient with a record turning in the corner. */
+.bf-note-learn { display: flex; min-height: 340px; flex-direction: column; justify-content: flex-end; color: var(--bf-deep); background: var(--bf-grad); }
+.bf-note-learn h3 { color: inherit; }
+.bf-note-learn p { max-width: 34rem; color: color-mix(in srgb, var(--bf-deep) 92%, transparent); font-weight: 550; }
+.bf-record { position: absolute; top: -56px; right: -56px; width: 280px; aspect-ratio: 1; background: repeating-radial-gradient(circle, rgb(255 255 255 / .07) 0 1px, transparent 1px 7px), var(--bf-ink); clip-path: var(--shape-cookie12); animation: spin 30s linear infinite; }
+/* The record's label carries a small mark, so the turning shows. */
+.bf-record::before { position: absolute; inset: 31%; border-radius: 50%; content: ""; background: radial-gradient(circle, var(--bf-ink) 9%, transparent 10%), radial-gradient(circle at 50% 24%, var(--bf-deep) 8%, transparent 9%), var(--bf-lilac); }
+
+/* The two services: Bigify on the left, a line to each service on the right. The lyrics line is
+   dashed, because it is only used on demand. */
+.bf-note-talk { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.bf-talk { display: grid; padding: 22px 24px; grid-template-columns: 76px minmax(24px, 1fr) minmax(0, auto); align-items: center; border-radius: 26px; background: radial-gradient(90% 120% at 0% 50%, rgb(171 115 255 / .28), transparent 70%), #120f18; }
+.bf-talk img { width: 76px; height: 76px; }
+.bf-talk svg { width: 100%; height: 124px; }
+.bf-talk path { vector-effect: non-scaling-stroke; stroke: var(--bf-lilac); stroke-width: 2.5; }
+.bf-talk path + path { stroke: var(--bf-pink); stroke-dasharray: 2 9; animation: bf-ask 1.6s linear infinite; }
+@keyframes bf-ask { to { stroke-dashoffset: -22; } }
+.bf-talk ul { display: grid; margin: 0; padding: 0; gap: 12px; list-style: none; }
+.bf-talk li { display: grid; min-height: 56px; padding: 8px 20px; align-content: center; border-radius: 18px; background: rgb(214 186 255 / .14); line-height: 1.25; }
+.bf-talk li + li { background: rgb(255 138 208 / .13); }
+.bf-talk li span { color: var(--ink-soft); font-size: .82rem; }
+
+/* Independence: a slim row across both cards. */
+.bf-note-free { display: grid; padding: 22px 32px; grid-column: 1 / -1; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 20px; }
+.bf-note-free h3 { margin: 0; font-size: 1.35rem; }
+.bf-note-free p { font-size: .92rem; }
 
 /* Closing banner: the violet-to-pink glow with a sunny in the corner. */
 .bigify-page .bf-cta { background: radial-gradient(70% 120% at 100% 100%, rgb(255 138 208 / .32), transparent 60%), radial-gradient(60% 90% at 0% 0%, rgb(171 115 255 / .34), transparent 60%), #17131f; }
@@ -355,8 +480,9 @@
 }
 
 @media (max-width: 1180px) {
-    .bf-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .bf-notes { grid-template-columns: 1fr; max-width: 680px; }
+    .bf-card:nth-child(n) { grid-column: span 6; }
+    .bf-stage-cast { gap: 12px; }
+    .bf-tv { width: 200px; }
     .bf-controls { grid-template-columns: 1fr; }
 }
 
@@ -365,6 +491,8 @@
     .bf-art { width: min(100%, 320px); }
     .bf-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bf-install { grid-template-columns: 1fr; }
+    .bf-card:nth-child(n) { grid-column: 1 / -1; }
+    .bf-notes { grid-template-columns: minmax(0, 1fr); }
     .bf-needs { position: static; }
     /* The shelf scrolls sideways, like a row in the app. */
     .bf-shelf { display: flex; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
@@ -378,8 +506,23 @@
 @media (max-width: 680px) {
     .bf-jump { border-radius: 32px; }
     .bf-jump-copy h1 { font-size: clamp(3.4rem, 17vw, 4.6rem); }
-    .bf-features { grid-template-columns: 1fr; }
-    .bf-card-art { aspect-ratio: 16 / 9; }
+    .bf-card ul { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .bf-stage { height: 200px; padding-inline: 18px; }
+    /* Phones: phone and TV shrink, the path between them stays. */
+    .bf-stage-cast { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+    .bf-phone { width: 62px; height: 122px; border-radius: 17px; }
+    .bf-tv { width: 158px; height: 116px; padding: 12px; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
+    .bf-hand i { width: 8px; height: 8px; }
+    .bf-stage-shelf { --gap: 10px; }
+    .bf-note { padding: 24px; }
+    /* The space on top belongs to the record, so long text can never run under it. */
+    .bf-note-learn { min-height: 0; padding-top: 176px; }
+    .bf-record { top: -48px; right: -48px; width: 210px; }
+    .bf-talk { padding: 16px; grid-template-columns: 56px minmax(16px, 1fr) minmax(0, auto); }
+    .bf-talk img { width: 56px; height: 56px; }
+    .bf-talk li { padding-inline: 14px; }
+    .bf-note-free { grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
+    .bf-note-free p { grid-column: 1 / -1; }
     .bf-map { padding: 4px; }
     .bf-map-row { padding: 12px 14px 12px 18px; grid-template-columns: 1fr 1fr; gap: 8px; }
     .bf-map-row > span:first-child { display: none; }
@@ -394,12 +537,30 @@
     .bf-mini-art img { width: 38px; height: 38px; }
 }
 
+/* The narrowest phones: a smaller TV, so the whole hand-over stays in the picture. */
+@media (max-width: 350px) {
+    .bf-stage { padding-inline: 14px; }
+    .bf-stage-cast { gap: 10px; }
+    .bf-phone { width: 52px; height: 104px; padding: 7px; }
+    .bf-tv { width: 128px; height: 98px; padding: 10px; grid-template-columns: 42px minmax(0, 1fr); }
+    .bf-hand i { width: 6px; height: 6px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .bf-ambient i,
     .bf-eq i,
     .bf-art-halo,
     .bf-art img,
     .bf-pad::before,
+    .bf-bar::before,
+    .bf-hand i,
+    .bf-row > i,
+    .bf-wave i,
+    .bf-record,
+    .bf-talk path,
     .bf-mini-play::before { animation: none !important; }
+    /* The scenes keep a readable still picture: bars at their height, the song partly played. */
+    .bf-wave i { scale: 1 var(--high); }
+    .bf-bar::before { scale: .45 1; }
     .bf-btn:hover { transform: none; }
 }

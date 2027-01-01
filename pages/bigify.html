@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=12">
     <link rel="stylesheet" href="../assets/css/projects.css?v=11">
-    <link rel="stylesheet" href="../assets/css/bigify.css?v=4">
+    <link rel="stylesheet" href="../assets/css/bigify.css?v=5">
     <link rel="stylesheet" href="../assets/css/motion.css?v=11">
     <script src="../assets/js/head.js?v=4"></script>
 </head>
@@ -53,9 +53,7 @@
         <symbol id="bf-i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></symbol>
         <symbol id="bf-i-queue" viewBox="0 0 24 24"><path d="M4 6h12M4 11h12M4 16h7"/><circle cx="17" cy="17" r="2.5"/><path d="M19.5 17V9l2 .8"/></symbol>
         <symbol id="bf-i-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M9 21h6"/></symbol>
-        <symbol id="bf-i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></symbol>
         <symbol id="bf-i-beta" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
-        <symbol id="bf-i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
         <symbol id="bf-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
     </svg>
 
@@ -150,12 +148,17 @@
             </div>
         </section>
 
-        <!-- ═══ 02 Features: four media cards, each with its own colourful artwork ═══ -->
+        <!-- ═══ 02 Features: four cards, each with a small scene from the app on top ═══ -->
         <section class="detail-section bf-section" id="features" data-title="Features" aria-labelledby="features-title">
             <div class="bf-head reveal"><p class="bf-kicker">02 · Features</p><h2 id="features-title">Only the music left on screen.</h2><p>Playback through Spotify Connect, your own library to browse, and a layout that never needs a mouse.</p></div>
             <div class="bf-features">
                 <article class="bf-card bf-tile-violet reveal">
-                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-play"/></svg></span>
+                    <!-- The phone hands the song to the TV. -->
+                    <div class="bf-stage bf-stage-cast" aria-hidden="true">
+                        <div class="bf-phone"><b><svg aria-hidden="true"><use href="#bf-i-note"/></svg></b><span class="bf-line"></span><span class="bf-line bf-line-soft"></span></div>
+                        <div class="bf-hand"><i></i><i></i><i></i><i></i></div>
+                        <div class="bf-tv"><b><svg aria-hidden="true"><use href="#bf-i-note"/></svg></b><div class="bf-tv-text"><span class="bf-eq"><i></i><i></i><i></i></span><span class="bf-line"></span><span class="bf-line bf-line-soft"></span></div><span class="bf-bar"></span></div>
+                    </div>
                     <p class="bf-kicker">Playback</p>
                     <h3>Hand it over from your phone.</h3>
                     <ul>
@@ -166,7 +169,11 @@
                     </ul>
                 </article>
                 <article class="bf-card bf-tile-cyan reveal">
-                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-grid"/></svg></span>
+                    <!-- A shelf: the focus ring steps from tile to tile. -->
+                    <div class="bf-stage bf-stage-shelf" aria-hidden="true">
+                        <span class="bf-line"></span>
+                        <div class="bf-row"><span><svg aria-hidden="true"><use href="#bf-i-home"/></svg></span><span><svg aria-hidden="true"><use href="#bf-i-search"/></svg></span><span><svg aria-hidden="true"><use href="#bf-i-library"/></svg></span><span><svg aria-hidden="true"><use href="#bf-i-disc"/></svg></span><i></i></div>
+                    </div>
                     <p class="bf-kicker">Browsing</p>
                     <h3>Your library, not invented picks.</h3>
                     <ul>
@@ -177,7 +184,16 @@
                     </ul>
                 </article>
                 <article class="bf-card bf-tile-pink reveal">
-                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-tv"/></svg></span>
+                    <!-- Pick a cover: the player takes its colour (radio buttons, no script). -->
+                    <div class="bf-stage bf-stage-colour">
+                        <div class="bf-now" aria-hidden="true"><b></b><div class="bf-tv-text"><span class="bf-line"></span><span class="bf-line bf-line-soft"></span><span class="bf-bar"></span></div><em><svg aria-hidden="true"><use href="#bf-i-pause"/></svg></em></div>
+                        <fieldset class="bf-covers" aria-label="Pick a cover">
+                            <input type="radio" name="cover" value="rose" aria-label="Pink cover" checked>
+                            <input type="radio" name="cover" value="sea" aria-label="Blue cover">
+                            <input type="radio" name="cover" value="sun" aria-label="Orange cover">
+                            <input type="radio" name="cover" value="leaf" aria-label="Green cover">
+                        </fieldset>
+                    </div>
                     <p class="bf-kicker">Built for the TV</p>
                     <h3>Colour from the cover.</h3>
                     <ul>
@@ -188,7 +204,8 @@
                     </ul>
                 </article>
                 <article class="bf-card bf-tile-gold reveal">
-                    <span class="bf-card-art"><svg aria-hidden="true"><use href="#bf-i-leaf"/></svg></span>
+                    <!-- The equalizer plays, then rests. -->
+                    <div class="bf-stage bf-stage-calm" aria-hidden="true"><div class="bf-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
                     <p class="bf-kicker">Calm and light</p>
                     <h3>Honest, and easy on the hardware.</h3>
                     <ul>
@@ -246,9 +263,17 @@
         <section class="detail-section bf-section" id="notes" data-title="Good to know" aria-labelledby="notes-title">
             <div class="bf-head reveal"><p class="bf-kicker">05 · Good to know</p><h2 id="notes-title">Built for a party. Kept for every day.</h2><p>Bigify started because I needed it for a party. Now I use it all the time and keep improving it.</p></div>
             <div class="bf-notes">
-                <article class="bf-note reveal"><span class="bf-badge bf-tile-violet"><svg aria-hidden="true"><use href="#bf-i-beta"/></svg></span><h3>A learning project</h3><p>I'm still learning Rust and built Bigify with a lot of help from AI coding assistants. I want to understand and improve every part of it myself over time.</p></article>
-                <article class="bf-note reveal"><span class="bf-badge bf-tile-cyan"><svg aria-hidden="true"><use href="#bf-i-lock"/></svg></span><h3>Talks to two services</h3><p>Only Spotify and, when you open lyrics, LRCLIB. Logs never contain tokens or search queries, and signing out deletes the stored credentials.</p></article>
-                <article class="bf-note reveal"><span class="bf-badge bf-tile-pink"><svg aria-hidden="true"><use href="#bf-i-info"/></svg></span><h3>Independent</h3><p>Bigify is a community project and is not affiliated with, endorsed or sponsored by Spotify. "Spotify" is a trademark of Spotify AB.</p></article>
+                <article class="bf-note bf-note-learn reveal"><span class="bf-record" aria-hidden="true"></span><h3>A learning project</h3><p>I'm still learning Rust and built Bigify with a lot of help from AI coding assistants. I want to understand and improve every part of it myself over time.</p></article>
+                <article class="bf-note bf-note-talk reveal">
+                    <!-- Bigify and its two connections; the lyrics line is dashed because it is only used on demand. -->
+                    <div class="bf-talk">
+                        <img src="../assets/images/bigify-logo.webp?v=1" alt="" width="256" height="256" loading="lazy">
+                        <svg viewBox="0 0 100 124" preserveAspectRatio="none" aria-hidden="true"><path d="M4 62C50 62 50 28 96 28"/><path d="M4 62C50 62 50 96 96 96"/></svg>
+                        <ul><li><strong>Spotify</strong><span>Music and library</span></li><li><strong data-no-translate>LRCLIB</strong><span>Only for lyrics</span></li></ul>
+                    </div>
+                    <div><h3>Talks to two services</h3><p>Only Spotify and, when you open lyrics, LRCLIB. Logs never contain tokens or search queries, and signing out deletes the stored credentials.</p></div>
+                </article>
+                <article class="bf-note bf-note-free reveal"><span class="bf-badge bf-tile-pink"><svg aria-hidden="true"><use href="#bf-i-info"/></svg></span><h3>Independent</h3><p>Bigify is a community project and is not affiliated with, endorsed or sponsored by Spotify. "Spotify" is a trademark of Spotify AB.</p></article>
             </div>
         </section>
 
@@ -343,7 +368,7 @@
 
         <p class="footer-wordmark" aria-hidden="true">BIGIFY</p>
     </footer>
-    <script src="../assets/js/translations.js?v=66"></script>
+    <script src="../assets/js/translations.js?v=80"></script>
     <script src="../assets/js/script.js?v=15"></script>
     <script src="../assets/js/motion.js?v=7"></script>
     <script src="../assets/js/bigify.js?v=2"></script>
