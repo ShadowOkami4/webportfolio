@@ -10,6 +10,11 @@ try {
     document.documentElement.dataset.language = 'en';
 }
 
+// Arriving through a page transition: the top bar is already there, so it must not drop in again (base.css).
+window.addEventListener('pagereveal', (event) => {
+    if (event.viewTransition) document.documentElement.classList.add('came-by-link');
+});
+
 // Tell the CSS how big one real screen pixel is. It changes with the browser zoom (at 80% it is
 // 1.25 CSS px); the background grid uses it so no line falls between two pixels (base.css).
 const setDevicePixel = () => {

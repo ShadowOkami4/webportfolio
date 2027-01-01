@@ -42,20 +42,35 @@
     --shape-xxl: 48px;
     --shape-full: 999px;
 
-    /* Motion: M3 Expressive springs as cubic-bezier approximations, tuned
-       soft – a hint of overshoot, never a snap. "Effects" fades colour. */
+    /* Motion: M3 Expressive springs – a hint of overshoot, never a snap. These curves are the
+       fallback; browsers with linear() get real springs (see "Real springs" below).
+       fast: buttons, switches and arrows. default: cards and shapes. slow: whole sections.
+       "Effects" fades colour and opacity, which never overshoot. */
     --spring-fast: cubic-bezier(.3, 1.18, .4, 1);
-    --spring-fast-duration: 420ms;
+    --spring-fast-duration: 350ms;
     --spring-default: cubic-bezier(.28, 1.12, .32, 1);
-    --spring-default-duration: 600ms;
+    --spring-default-duration: 430ms;
     --spring-slow: cubic-bezier(.25, 1.08, .3, 1);
-    --spring-slow-duration: 800ms;
+    --spring-slow-duration: 590ms;
     --effects: cubic-bezier(.4, 0, .2, 1);
-    --effects-duration: 260ms;
+    --effects-duration: 200ms;
+    --effects-slow-duration: 360ms;      /* something appearing, instead of changing colour */
+    --stagger: 40ms;                     /* gap between items that arrive one after another */
 
     /* State layers */
     --state-hover: 8%;
     --state-press: 12%;
+}
+
+/* Real springs: the movement of an actual damped spring, written down as 25 points.
+   Damping / stiffness: fast .7 / 800, default .8 / 380, slow .8 / 200. Each duration above is
+   the time its spring needs to come to rest, so change both together. */
+@supports (transition-timing-function: linear(0, 1)) {
+    :root {
+        --spring-fast: linear(0, 0.0699, 0.2276, 0.4146, 0.5941, 0.7466, 0.8645, 0.948, 1.0014, 1.0313, 1.044, 1.0456, 1.0406, 1.0327, 1.0241, 1.0162, 1.0097, 1.0048, 1.0014, 0.9994, 0.9983, 0.9979, 0.998, 0.9982, 1);
+        --spring-default: linear(0, 0.0506, 0.1673, 0.3111, 0.4571, 0.5908, 0.7051, 0.7978, 0.8695, 0.9225, 0.9601, 0.9852, 1.001, 1.0099, 1.0141, 1.0152, 1.0144, 1.0126, 1.0104, 1.0082, 1.0062, 1.0045, 1.0031, 1.002, 1);
+        --spring-slow: linear(0, 0.0501, 0.1661, 0.3091, 0.4545, 0.5879, 0.7022, 0.7951, 0.8672, 0.9207, 0.9586, 0.9842, 1.0003, 1.0095, 1.0139, 1.0152, 1.0145, 1.0128, 1.0106, 1.0084, 1.0064, 1.0046, 1.0032, 1.0021, 1);
+    }
 }
 
 /* Semantic aliases, set per area so the same component rules work everywhere. */
@@ -214,7 +229,7 @@ h1, h2, h3 { text-wrap: balance; }
     background: var(--md-sys-color-primary-container);
     filter: blur(105px);
     transform: translate(calc(var(--pointer-x, 50vw) - 50%), calc(var(--pointer-y, 20vh) - 50%));
-    transition: transform 900ms var(--effects);
+    transition: transform 600ms cubic-bezier(.2, .7, .2, 1);
     will-change: transform;
 }
 
@@ -304,8 +319,10 @@ h1, h2, h3 { text-wrap: balance; }
         inset 0 1px 0 rgb(255 255 255 / .06),
         0 12px 32px rgb(0 0 0 / .5);
 }
-/* The bar drops in from above once, when a page opens. */
-.site-header { animation: bar-in 900ms var(--spring-default) 60ms backwards; }
+/* The bar drops in from above once, when a page opens. Coming from another page of the site it
+   simply stays where it is (.came-by-link is set in head.js, the rest is in motion.css). */
+.site-header { animation: bar-in var(--spring-slow-duration) var(--spring-slow) backwards; }
+.came-by-link .site-header { animation: none; }
 @keyframes bar-in { from { opacity: 0; translate: 0 -24px; } }
 /* Scroll progress: a colour line that runs around the rounded bar as you scroll – along the top,
    round the right end, back along the bottom and up the left end – so it follows the bar's shape
@@ -583,7 +600,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 .footer-top {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(220px, .55fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr) minmax(220px, .55fr);
     align-items: start;
     gap: 40px clamp(28px, 4vw, 56px);
 }
@@ -603,7 +620,9 @@ h1, h2, h3 { text-wrap: balance; }
 .footer-lead a { color: var(--md-sys-color-primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 
 /* Link columns: small wide caps label, then plain links whose underline grows on hover. */
-.footer-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.footer-columns { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; }
+/* Link names stay on one line; on phones the columns are too narrow for that. */
+@media (min-width: 681px) { .footer-column a { white-space: nowrap; } }
 .footer-column { display: grid; align-content: start; justify-items: start; gap: 2px; }
 .footer-column-label { margin: 0 0 10px; color: var(--muted); font-size: .7rem; font-stretch: 151%; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .footer-column a {
@@ -694,7 +713,7 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ─── Motion ─────────────────────────────────────────────────────────────── */
 
-.js .reveal { opacity: 0; transform: translateY(32px) scale(.98); transition: opacity var(--spring-slow-duration) var(--effects), transform var(--spring-slow-duration) var(--spring-slow); }
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--effects-slow-duration) var(--effects), transform var(--spring-slow-duration) var(--spring-slow); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 @keyframes spin { to { transform: rotate(360deg); } }

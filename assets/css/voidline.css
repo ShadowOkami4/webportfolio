@@ -17,7 +17,7 @@
    planets turning in the margins. Until it is drawn, and without WebGL, the
    page stays on its dark void. */
 .voidline-page { background: var(--vl-void); }
-.voidline-space { position: fixed; inset: 0; z-index: -2; width: 100vw; height: 100vh; opacity: 0; pointer-events: none; transition: opacity .9s ease; }
+.voidline-space { position: fixed; inset: 0; z-index: -2; width: 100vw; height: 100vh; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
 .voidline-space.is-ready { opacity: 1; }
 /* Phones and tablets: the hole has its own canvas, which scrolls with the page (the script sets top and height). */
 .voidline-hole { position: absolute; left: 0; z-index: -2; width: 100%; pointer-events: none; }
@@ -60,7 +60,7 @@
 .voidline-wordmark {
     position: relative;
     z-index: 1;
-    margin: -1.5rem 0 0;
+    margin: .5rem 0 0;
     overflow: hidden;
     color: transparent;
     font-size: clamp(5rem, 19vw, 17rem);
@@ -129,7 +129,7 @@
 .vl-release-star::after { width: 150px; height: 150px; background: #fffaf0; clip-path: polygon(50% 0, 50.9% 49.1%, 100% 50%, 50.9% 50.9%, 50% 100%, 49.1% 50.9%, 0 50%, 49.1% 49.1%); animation: vl-shimmer 7s ease-in-out -2.5s infinite; }
 @keyframes vl-shimmer { 50% { opacity: .7; scale: .82; } }
 /* When the card scrolls into view the star comes up from behind the planet once. */
-.js .vl-release.is-visible .vl-release-star { animation: vl-star-rise 1.8s cubic-bezier(.2, .8, .2, 1) .25s backwards; }
+.js .vl-release.is-visible .vl-release-star { animation: vl-star-rise 1.2s cubic-bezier(.2, .8, .2, 1) .15s backwards; }
 @keyframes vl-star-rise { from { opacity: 0; transform: translate(34px, 46px) scale(.3); } }
 
 .vl-release p { max-width: 27.5rem; margin: 0; color: var(--ink-soft); font-size: 1rem; line-height: 1.55; }
@@ -182,7 +182,7 @@
 .voidline-style-card img { transition: transform var(--spring-default-duration, .5s) var(--spring-default, ease); }
 
 /* ─── Feature groups: one wallpaper colour and shape each ───────────────── */
-.voidline-page .voidline-feature-group::after { width: 210px; height: 210px; right: -60px; bottom: -60px; background: color-mix(in srgb, var(--group-c) 22%, transparent); clip-path: var(--group-shape); transition: rotate 1.2s var(--spring-default, ease); }
+.voidline-page .voidline-feature-group::after { width: 190px; height: 190px; right: -84px; bottom: -84px; background: color-mix(in srgb, var(--group-c) 20%, transparent); clip-path: var(--group-shape); transition: rotate var(--spring-slow-duration) var(--spring-slow); }
 .voidline-page .voidline-feature-group:hover::after { rotate: 45deg; }
 .voidline-feature-group:nth-child(1) { --group-c: var(--vl-pink); --group-shape: var(--shape-cookie9); }
 .voidline-feature-group:nth-child(2) { --group-c: var(--vl-teal); --group-shape: var(--shape-clover); }

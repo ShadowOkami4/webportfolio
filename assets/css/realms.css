@@ -85,13 +85,10 @@ body.mirrorgate-page::before {
 .mirrorgate-page .mirror-quote cite,
 
 /* Chapters are numbered in Roman numerals (CSS counters keep the markup unchanged). */
-.mirrorgate-page main { counter-reset: chapter; }
-.mirrorgate-page .detail-section { counter-increment: chapter; }
 /* The chapter number sits in a gold diamond, like the quest markers below.
    Cinzel capitals sit about .075em above the centre of their line box. */
 .mirrorgate-page .section-label { gap: 14px; font-size: .8rem; }
-.mirrorgate-page .section-label span { width: 50px; height: 50px; flex: none; place-content: center; color: #1d1405; background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 100%, #fff 18%), var(--gold) 55%, color-mix(in srgb, var(--gold) 80%, #5a3d0a)); clip-path: var(--shape-diamond); font-size: 0; }
-.mirrorgate-page .section-label span::before { content: counter(chapter, upper-roman); font-family: var(--caps); font-size: .86rem; font-weight: 800; line-height: 1; letter-spacing: .02em; translate: 0 .075em; }
+.mirrorgate-page .section-label span { width: 50px; height: 50px; flex: none; place-content: center; color: #1d1405; background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 100%, #fff 18%), var(--gold) 55%, color-mix(in srgb, var(--gold) 80%, #5a3d0a)); clip-path: var(--shape-diamond); font-family: var(--caps); font-size: .86rem; font-weight: 800; line-height: 1; letter-spacing: .02em; }
 
 .mirrorgate-page .button,
 .mirrorgate-page .button-ghost { font-family: var(--caps); font-size: .9rem; font-weight: 700; letter-spacing: .04em; }
@@ -208,7 +205,9 @@ body.mirrorgate-page::before {
 /* ─── Section heads with an illuminated initial ──────────────────────────── */
 
 .mirrorgate-page .detail-section-head h2 { font-size: clamp(2.5rem, 5vw, 4.6rem); font-weight: 600; line-height: 1.02; }
-.mirrorgate-page .detail-section-head > p { font-size: 1.12rem; line-height: 1.6; }
+/* The dark halo keeps the text readable where a crack of the glass runs behind it. */
+.mirrorgate-page .detail-section-head > p { font-size: 1.12rem; line-height: 1.6; text-shadow: 0 0 4px #0a0c13, 0 0 10px #0a0c13, 0 0 18px #0a0c13; }
+@media (max-width: 680px) { .mirrorgate-page .detail-section-head h2 { font-size: clamp(1.9rem, 9.2vw, 2.6rem); } }
 #roadmap .detail-section-head > p::first-letter {
     float: left;
     margin: 6px 10px 0 0;
@@ -338,7 +337,7 @@ body.mirrorgate-page::before {
     box-shadow: inset 0 0 0 1px var(--gold-soft), var(--shadow);
 }
 /* Both maps share one cell and cross-fade. */
-.realm-map-image { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transition: opacity 420ms var(--effects); }
+.realm-map-image { grid-area: 1 / 1; width: 100%; height: auto; opacity: 0; transition: opacity var(--effects-slow-duration) var(--effects); }
 .realm-map-image.is-shown { opacity: 1; }
 .realm-map-open {
     position: absolute;
@@ -505,12 +504,12 @@ body.mirrorgate-page::before {
     pointer-events: none;
     background: radial-gradient(closest-side, transparent 0 13%, rgb(4 3 2 / .16) 24%, rgb(4 3 2 / .38) 46%, rgb(4 3 2 / .42));
     transform: translate(calc(var(--pointer-x, 50vw) - 50%), calc(var(--pointer-y, 38vh) - 50%));
-    transition: transform 1100ms var(--effects);
+    transition: transform 700ms cubic-bezier(.2, .7, .2, 1);
     will-change: transform;
 }
 
 /* Sections surface out of the mist instead of merely fading in. */
-.js .mirrorgate-page .reveal { filter: blur(10px); transition: opacity 1100ms var(--effects), transform 1100ms var(--spring-slow), filter 1300ms var(--effects); }
+.js .mirrorgate-page .reveal { filter: blur(5px); transition: opacity var(--effects-slow-duration) var(--effects), transform var(--spring-slow-duration) var(--spring-slow), filter var(--effects-slow-duration) var(--effects); }
 .js .mirrorgate-page .reveal.is-visible { filter: none; }
 
 /* Chapter diamonds glow like a candle behind glass: a soft halo behind the
@@ -547,7 +546,7 @@ body.mirrorgate-page::before {
     pointer-events: none;
     background: linear-gradient(115deg, transparent 35%, color-mix(in srgb, var(--teal) 14%, transparent) 48%, color-mix(in srgb, var(--gold) 10%, transparent) 52%, transparent 65%);
     transform: translateX(-110%);
-    transition: transform 1200ms var(--effects);
+    transition: transform 800ms var(--effects);
 }
 .journey-card:hover::after,
 .tool-card:hover::after { transform: translateX(110%); }
@@ -814,7 +813,7 @@ body.mirrorgate-page::before {
 }
 .mp-promo-shots img:first-child { top: 0; left: 0; rotate: -4deg; }
 .mp-promo-shots img:last-child { right: 0; bottom: 0; rotate: 3deg; }
-.mp-promo-shots img { transition: rotate 600ms var(--spring-default), translate 600ms var(--spring-default); }
+.mp-promo-shots img { transition: rotate var(--spring-slow-duration) var(--spring-slow), translate var(--spring-slow-duration) var(--spring-slow); }
 .mp-promo:hover .mp-promo-shots img:first-child { rotate: -6deg; translate: -6px -4px; }
 .mp-promo:hover .mp-promo-shots img:last-child { rotate: 5deg; translate: 6px 4px; }
 
@@ -1054,7 +1053,7 @@ body.mirrorgate-page::before {
 }
 .tale-campaign { --c: #f0938a; --deep: #14070c; }
 /* the picture keeps its size while the card grows, so nothing jumps; it fades into the card colour */
-.tale > img { position: absolute; top: 0; left: 50%; z-index: -1; width: max(110%, 713px); max-width: none; height: 560px; object-fit: cover; object-position: 50% 60%; translate: -54% 0; transform-origin: 50% 70%; -webkit-mask: linear-gradient(#000 66%, transparent); mask: linear-gradient(#000 66%, transparent); transition: scale 1.2s cubic-bezier(.2, 0, 0, 1); }
+.tale > img { position: absolute; top: 0; left: 50%; z-index: -1; width: max(110%, 713px); max-width: none; height: 560px; object-fit: cover; object-position: 50% 60%; translate: -54% 0; transform-origin: 50% 70%; -webkit-mask: linear-gradient(#000 66%, transparent); mask: linear-gradient(#000 66%, transparent); transition: scale .9s cubic-bezier(.2, .7, .2, 1); }
 .tale-campaign > img { translate: -50% 0; }
 .mirrorgate-page .tale-kind { align-self: flex-start; margin: 24px 0 0 24px; padding: 8px 16px; border-radius: var(--shape-full); color: var(--ink); background: rgb(6 6 14 / .72); font: 600 .875rem/1.4 var(--font); }
 .tale-copy { display: grid; margin-top: auto; padding: 0 clamp(22px, 3vw, 36px) clamp(24px, 3vw, 34px); grid-template-rows: auto minmax(5.6rem, auto) auto; }

@@ -58,6 +58,16 @@
         items.forEach((item, index) => item.style.setProperty('--i', String(index)));
     });
 
+    // ─── Resting ─────────────────────────────────────────────────────────
+    // Parts of the page that are far out of view pause their animations (.is-resting, motion.css).
+    // The margin wakes them up a quarter of a screen before they can be seen.
+    if ('IntersectionObserver' in window) {
+        const restObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => entry.target.classList.toggle('is-resting', !entry.isIntersecting));
+        }, { rootMargin: '25% 0px' });
+        document.querySelectorAll('main > *, main .project, main .reveal, .site-footer').forEach((part) => restObserver.observe(part));
+    }
+
     // ─── Navigation indicator ────────────────────────────────────────────
     const nav = document.querySelector('.site-nav');
     const sectionLinks = nav ? [...nav.querySelectorAll('a[href^="#"]')] : [];

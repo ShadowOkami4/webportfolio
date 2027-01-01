@@ -99,7 +99,7 @@
     font-weight: var(--display-weight);
     letter-spacing: -.005em;
     line-height: .88;
-    animation: hero-ink 1000ms var(--spring-slow) 120ms backwards;
+    animation: hero-ink var(--spring-slow-duration) var(--spring-slow) 60ms backwards;
 }
 .hero-copy h1 span { color: var(--md-sys-color-primary); }
 /* Same "ink in" as the stream's .flex-in: rises out of a blur, no width/weight animation (that jitters). */
@@ -128,7 +128,7 @@
     place-items: center;
     isolation: isolate;
     color: var(--tile-on);
-    animation: tile-pop 900ms var(--spring-default) var(--d) backwards;
+    animation: tile-pop var(--spring-slow-duration) var(--spring-slow) var(--d) backwards;
 }
 .hero-tile::before {
     position: absolute;
@@ -143,10 +143,10 @@
 .hero-tile:hover::before { clip-path: var(--shape-cookie12); }
 .hero-tile svg { width: 38%; height: 38%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hero-tile-stream svg { fill: currentColor; stroke-width: 1.4; }
-.hero-tile-linux { --tile: linear-gradient(150deg, #e0d6ff, #c3b1ff 45%, #8e6bff); --tile-on: #1d1040; --tile-shape: var(--shape-cookie9); --spin: 60s; --d: 200ms; }
-.hero-tile-discord { --tile: linear-gradient(150deg, #ffc1e6, #ff85d2 55%, #e0589f); --tile-on: #3b0030; --tile-shape: var(--shape-clover); --spin: 48s; --d: 320ms; }
-.hero-tile-stream { --tile: linear-gradient(150deg, #b9f3f7, #5dd8e2 55%, #2fa7b4); --tile-on: #062a2e; --tile-shape: var(--shape-sunny); --spin: 70s; --d: 440ms; }
-.hero-tile-dnd { --tile: linear-gradient(150deg, #f6e2b0, #e8c173 55%, #b98c3c); --tile-on: #2e1f05; --tile-shape: var(--shape-cookie6); --spin: 54s; --d: 560ms; }
+.hero-tile-linux { --tile: linear-gradient(150deg, #e0d6ff, #c3b1ff 45%, #8e6bff); --tile-on: #1d1040; --tile-shape: var(--shape-cookie9); --spin: 60s; --d: 120ms; }
+.hero-tile-discord { --tile: linear-gradient(150deg, #ffc1e6, #ff85d2 55%, #e0589f); --tile-on: #3b0030; --tile-shape: var(--shape-clover); --spin: 48s; --d: 180ms; }
+.hero-tile-stream { --tile: linear-gradient(150deg, #b9f3f7, #5dd8e2 55%, #2fa7b4); --tile-on: #062a2e; --tile-shape: var(--shape-sunny); --spin: 70s; --d: 240ms; }
+.hero-tile-dnd { --tile: linear-gradient(150deg, #f6e2b0, #e8c173 55%, #b98c3c); --tile-on: #2e1f05; --tile-shape: var(--shape-cookie6); --spin: 54s; --d: 300ms; }
 /* Every other tile turns the other way. */
 .hero-tile-discord::before,
 .hero-tile-stream::before { animation-direction: reverse; }
@@ -162,14 +162,16 @@
     background: var(--c);
     clip-path: var(--shape);
     animation:
-        spark-pop 800ms var(--spring-fast) var(--d) backwards,
+        spark-pop var(--spring-default-duration) var(--spring-default) var(--d) backwards,
         spark-bob 7s ease-in-out var(--d) infinite alternate;
 }
-.hero-spark-1 { --c: var(--accent-magenta); --s: 24px; --shape: var(--shape-cookie9); --d: 900ms; top: -4%; left: 8%; }
-.hero-spark-2 { --c: var(--accent-voidline); --s: 18px; --shape: var(--shape-sunny); --d: 1000ms; top: 46%; right: -5%; }
-.hero-spark-3 { --c: var(--accent-realms); --s: 16px; --shape: var(--shape-cookie6); --d: 1100ms; bottom: -5%; left: 40%; }
-.hero-spark-4 { --c: var(--md-sys-color-primary); --s: 14px; --shape: var(--shape-clover); --d: 1200ms; top: 48%; left: -5%; }
-.hero-spark-5 { --c: var(--accent-luna); --s: 12px; --shape: var(--shape-burst); --d: 1300ms; top: -3%; right: 10%; }
+.hero-spark-1 { --c: var(--accent-magenta); --s: 24px; --shape: var(--shape-cookie9); --d: 560ms; top: -4%; left: 8%; }
+.hero-spark-2 { --c: var(--accent-voidline); --s: 18px; --shape: var(--shape-sunny); --d: 620ms; top: 46%; right: -5%; }
+.hero-spark-3 { --c: var(--accent-realms); --s: 16px; --shape: var(--shape-cookie6); --d: 680ms; bottom: -5%; left: 40%; }
+.hero-spark-4 { --c: var(--md-sys-color-primary); --s: 14px; --shape: var(--shape-clover); --d: 740ms; top: 48%; left: -5%; }
+.hero-spark-5 { --c: var(--accent-luna); --s: 12px; --shape: var(--shape-burst); --d: 800ms; top: -3%; right: 10%; }
+/* One column: the tiles stand in a tight row there, so the sparks would sit on top of them or be cut off. */
+@media (max-width: 920px) { .hero-spark { display: none; } }
 @keyframes spark-pop { from { scale: 0; opacity: 0; } }
 @keyframes spark-bob { to { translate: 0 -12px; rotate: 50deg; } }
 
@@ -216,7 +218,7 @@
 .hero-social-copy small { color: var(--muted); font-size: .7rem; font-stretch: 151%; font-weight: 560; letter-spacing: .14em; text-transform: uppercase; }
 .hero-social-copy strong { overflow: hidden; font-size: 1.04rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
 /* The chips arrive one after another once the row is revealed (like the scene's chip-in). */
-.js .hero-socials.is-visible .hero-social { animation: chip-in 700ms var(--spring-default) backwards; animation-delay: calc(120ms + var(--n, 0) * 70ms); }
+.js .hero-socials.is-visible .hero-social { animation: chip-in var(--spring-default-duration) var(--spring-default) backwards; animation-delay: calc(120ms + var(--n, 0) * 70ms); }
 .hero-social:nth-child(2) { --n: 1; }
 .hero-social:nth-child(3) { --n: 2; }
 .hero-social:nth-child(4) { --n: 3; }
@@ -813,7 +815,7 @@
 .project-bigify h3 { font-size: clamp(2.6rem, 4.4vw, 4.2rem); font-stretch: 100%; font-weight: 850; letter-spacing: -.035em; }
 .project.project-bigify:hover .project-info h3 { font-stretch: 100%; font-weight: 850; }
 .project-bigify h3::after,
-.project-bigify:hover .project-info h3::after { width: 100%; height: 8px; border-radius: 8px; background: linear-gradient(120deg, #c49bff, #ab73ff 38%, #ff8ad0) 0 0 / 42% 100% no-repeat, rgb(214 186 255 / .16); transition: background-size 1.2s var(--effects); }
+.project-bigify:hover .project-info h3::after { width: 100%; height: 8px; border-radius: 8px; background: linear-gradient(120deg, #c49bff, #ab73ff 38%, #ff8ad0) 0 0 / 42% 100% no-repeat, rgb(214 186 255 / .16); transition: background-size .7s var(--effects); }
 .project-bigify:hover .project-info h3::after { background-size: 74% 100%, auto; }
 .project-bigify .tag-list { border-top: 0; gap: 8px; }
 .project-bigify .tag-list span { min-height: 38px; padding: 7px 16px; border-radius: 12px; color: #efe5ff; background: rgb(214 186 255 / .12); font-family: var(--font); font-size: .88rem; font-weight: 650; letter-spacing: 0; }
@@ -951,7 +953,7 @@
 .contact-dial-hour.is-number.is-reply { color: var(--dial-on); }
 .contact-dial-hour.is-number.is-now { color: var(--md-sys-color-surface); background: var(--ink); }
 /* When the card scrolls into view the hours light up one after the other, once around. */
-.js .contact-clock.is-visible .contact-dial-hour { animation: dial-hour-in .45s var(--spring-default) calc(var(--h) * 28ms + .15s) backwards; }
+.js .contact-clock.is-visible .contact-dial-hour { animation: dial-hour-in var(--spring-default-duration) var(--spring-default) calc(var(--h) * 18ms + .1s) backwards; }
 @keyframes dial-hour-in { from { opacity: 0; scale: .3; } }
 .contact-clock-status { display: grid; gap: 6px; }
 .contact-clock-status strong { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
@@ -1014,7 +1016,9 @@
     letter-spacing: .12em;
     text-transform: uppercase;
 }
-.contact-discord-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 currentColor; animation: discord-pulse 2s ease-out infinite; }
+.contact-discord-dot { width: 8px; height: 8px; border-radius: 50%; position: relative; background: currentColor; }
+/* The ring around it: scaled and faded, which costs nothing, unlike a growing shadow. */
+.contact-discord-dot::after { position: absolute; inset: 0; border-radius: 50%; content: ""; background: currentColor; animation: discord-pulse 2.4s cubic-bezier(.2, .7, .2, 1) infinite; }
 .contact-discord-copy h3 {
     margin: 18px 0 16px;
     font-size: clamp(2.4rem, 4.6vw, 4.2rem);
@@ -1075,7 +1079,7 @@
 .contact-discord-typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: discord-typing 1.2s ease-in-out infinite; }
 .contact-discord-typing-dots i:nth-child(2) { animation-delay: .15s; }
 .contact-discord-typing-dots i:nth-child(3) { animation-delay: .3s; }
-@keyframes discord-pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes discord-pulse { 0% { opacity: .6; scale: 1; } 70%, 100% { opacity: 0; scale: 3; } }
 @keyframes discord-typing { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
 
 /* ─── Channel cards ───
@@ -1133,7 +1137,7 @@
    Everything that loops or types in stands still for visitors who ask for less motion. */
 @media (prefers-reduced-motion: reduce) {
     .project-number { transition: none !important; }
-    .contact-discord::before, .contact-discord-dot, .contact-discord-typing-dots i { animation: none !important; }
+    .contact-discord::before, .contact-discord-dot::after, .contact-discord-typing-dots i { animation: none !important; }
     .hero-copy h1,
     .hero-tile,
     .hero-tile::before,

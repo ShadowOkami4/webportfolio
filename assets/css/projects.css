@@ -222,7 +222,8 @@
 .voidline-requirements h3 { margin: 22px 0 12px; font-size: 2.1rem; }
 .voidline-requirements li,
 .voidline-requirements p { color: var(--muted); font-size: .9rem; }
-.install-list { display: grid; gap: 12px; }
+/* minmax(0, …): a long command scrolls inside its box instead of pushing the page wider than a phone. */
+.install-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .install-step { padding: 26px; border-radius: var(--shape-xl); background: var(--md-sys-color-surface-container-low); }
 .step-number { color: var(--md-sys-color-primary); }
 .install-step h3 { margin: 16px 0 14px; font-size: 1.7rem; }
@@ -242,6 +243,8 @@
 .voidline-keys > div { display: flex; align-items: center; gap: 6px; padding: 14px 16px; border-radius: var(--shape-lg); background: var(--md-sys-color-surface-container); }
 .voidline-keys kbd { padding: 4px 10px; border-radius: var(--shape-md, 12px); color: var(--md-sys-color-on-primary-container); background: var(--md-sys-color-primary-container); font: 700 .78rem var(--font, inherit); }
 .voidline-keys span { margin-left: auto; color: var(--muted); font-size: .88rem; }
+/* Phones: one shortcut per row, so the names stay inside their tiles. */
+@media (max-width: 480px) { .voidline-keys { grid-template-columns: minmax(0, 1fr); } }
 
 /* ─── Legal documents (LunaEcho terms and privacy) ───────────────────────── */
 
@@ -433,7 +436,7 @@
     .voidline-hero-copy .detail-actions { grid-column: 1; grid-row: auto; }
     .voidline-history-layout,
     .voidline-install-layout,
-    .legal-layout { grid-template-columns: 1fr; }
+    .legal-layout { grid-template-columns: minmax(0, 1fr); }
     .voidline-requirements,
     .legal-toc { position: static; }
     .legal-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }

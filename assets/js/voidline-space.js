@@ -332,9 +332,18 @@ void main() {
         gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
+    // Full speed only while the hole is on screen or the page is moving. Further down there are
+    // just slowly twinkling stars, and 12 pictures a second are plenty for those.
+    let drawn = 0, drawnAt = -1;
     const loop = (now) => {
-        draw(now);
         frame = running ? requestAnimationFrame(loop) : 0;
+        const moved = window.scrollY !== drawnAt;
+        const box = shot?.getBoundingClientRect();
+        const near = box && box.bottom > 0 && box.top - box.width * 0.35 < h;
+        if (!moved && now - drawn < (near ? 14 : 80)) return;   // 14 ms: never more than about 60 a second
+        drawn = now;
+        drawnAt = window.scrollY;
+        draw(now);
     };
     const play = () => {
         if (running || reduce.matches || document.hidden) return;

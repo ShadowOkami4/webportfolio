@@ -5,10 +5,13 @@
 /* ─── Page transitions: shared-axis fade between pages ───────────────────── */
 
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: page-out 180ms var(--effects) both; }
-::view-transition-new(root) { animation: page-in var(--spring-default-duration) var(--spring-default) both; }
-@keyframes page-out { to { opacity: 0; transform: translateY(-18px); } }
-@keyframes page-in { from { opacity: 0; transform: translateY(36px); } }
+::view-transition-old(root) { animation: page-out 120ms var(--effects) both; }
+::view-transition-new(root) { animation: page-in var(--spring-default-duration) var(--spring-default) 60ms both; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-12px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(24px); } }
+/* The top bar is on every page, so it stays put and only its content cross-fades. */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { z-index: 1; animation-duration: var(--spring-default-duration); animation-timing-function: var(--spring-default); }
 
 /* ─── Ripple: the M3 state layer spreading from the touch point ──────────── */
 
@@ -25,8 +28,8 @@
     pointer-events: none;
     background: currentColor;
     opacity: .1;
-    animation: ripple-grow 600ms var(--effects) forwards;
-    transition: opacity 320ms var(--effects);
+    animation: ripple-grow 450ms var(--effects) forwards;
+    transition: opacity 240ms var(--effects);
 }
 .ripple.is-released { opacity: 0; }
 @keyframes ripple-grow { from { transform: scale(0); } }
@@ -82,18 +85,18 @@
 .js .is-visible[data-stagger] > * {
     opacity: 1;
     animation: item-in var(--spring-slow-duration) var(--spring-slow) backwards;
-    animation-delay: calc(var(--i, 0) * 60ms + 90ms);
+    animation-delay: calc(var(--i, 0) * var(--stagger) + 60ms);
 }
-@keyframes item-in { from { opacity: 0; translate: 0 22px; scale: .96; } }
+@keyframes item-in { from { opacity: 0; translate: 0 16px; scale: .97; } }
 
 /* Display type "inks in": it rises out of a soft blur. Only opacity, filter
    and translate move, so the lines never re-wrap mid-animation (animating the
    weight axis did, and the headline jittered while it settled). */
 .js .is-visible:is(.display-copy, .detail-cta h2),
 .js .is-visible :is(.section-heading h2, .contact-title, .detail-section-head h2, .voidline-section-intro h2, .project-info h3) {
-    animation: ink-in 900ms var(--spring-slow) 80ms backwards;
+    animation: ink-in var(--spring-slow-duration) var(--spring-slow) 40ms backwards;
 }
-@keyframes ink-in { from { opacity: 0; filter: blur(8px); translate: 0 .14em; } }
+@keyframes ink-in { from { opacity: 0; filter: blur(6px); translate: 0 .14em; } }
 
 /* Headlines lean in on hover: a bolder, slightly wider cut. */
 .project-info h3 { transition: font-weight var(--spring-default-duration) var(--spring-default), font-stretch var(--spring-default-duration) var(--spring-default); }
@@ -101,8 +104,9 @@
 
 /* ─── Homepage hero choreography ─────────────────────────────────────────── */
 
-.hero-wordmark { animation: wordmark-in 1400ms var(--spring-slow) 100ms backwards; }
-@keyframes wordmark-in { from { opacity: 0; letter-spacing: .22em; } }
+.hero-wordmark { animation: wordmark-in 900ms cubic-bezier(.2, .7, .2, 1) 80ms backwards; }
+/* Grows by scaling: widening the letter-spacing made the browser lay the page out for every frame. */
+@keyframes wordmark-in { from { opacity: 0; scale: 1.08; } }
 
 /* The status dot is an M3 Expressive loading indicator: a shape that keeps
    morphing and turning, saying "work in progress" without words. */
@@ -130,7 +134,7 @@
 }
 
 /* Process numbers and channel icons morph as their cards arrive. */
-.js .is-visible .process-steps li > span { animation: shape-settle 900ms var(--spring-slow) backwards; animation-delay: calc(var(--i, 0) * 60ms + 200ms); }
+.js .is-visible .process-steps li > span { animation: shape-settle var(--spring-slow-duration) var(--spring-slow) backwards; animation-delay: calc(var(--i, 0) * var(--stagger) + 120ms); }
 @keyframes shape-settle { from { clip-path: var(--shape-circle); rotate: -120deg; } }
 
 /* ─── Scroll-driven motion (where the browser supports it) ───────────────── */
@@ -138,7 +142,7 @@
 @supports (animation-timeline: scroll()) {
     /* The outlined name drifts sideways as the hero scrolls away. */
     .hero-wordmark {
-        animation: wordmark-in 1400ms var(--spring-slow) 100ms backwards, wordmark-drift linear both;
+        animation: wordmark-in 900ms cubic-bezier(.2, .7, .2, 1) 80ms backwards, wordmark-drift linear both;
         animation-timeline: auto, scroll(root);
         animation-range: normal, 0 100vh;
     }
@@ -157,7 +161,7 @@
     .section-label span {
         animation: label-roll linear both;
         animation-timeline: view();
-        animation-range: entry 0% cover 40%;
+        animation-range: entry 0% cover 18%;
     }
     @keyframes label-roll { from { clip-path: var(--shape-sunny); scale: .6; } }
 
@@ -169,6 +173,17 @@
     }
     @keyframes footer-bloom { from { scale: .4; opacity: 0; } }
 }
+
+/* ─── Resting: loops nobody can see stand still ──────────────────────────── */
+
+/* motion.js puts .is-resting on parts of the page that are out of view. They pick up
+   exactly where they stopped, shortly before they scroll back in. */
+.is-resting,
+.is-resting::before,
+.is-resting::after,
+.is-resting *,
+.is-resting *::before,
+.is-resting *::after { animation-play-state: paused !important; }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────── */
 

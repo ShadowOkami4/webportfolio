@@ -94,7 +94,7 @@
             // Elements entering together (a row of cards) arrive one after another.
             entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
                 observer.unobserve(entry.target);
-                window.setTimeout(() => entry.target.classList.add('is-visible'), Math.min(index, 6) * 80);
+                window.setTimeout(() => entry.target.classList.add('is-visible'), Math.min(index, 6) * 50);
             });
         }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
 
@@ -170,7 +170,6 @@
         scrollFrame = 0;
         const scrollRange = Math.max(1, root.scrollHeight - window.innerHeight);
         const progress = Math.min(1, window.scrollY / scrollRange);
-        root.style.setProperty('--scroll-progress', String(progress));
         header?.classList.toggle('is-scrolled', window.scrollY > 40);
         if (progressRect) {
             progressRect.setAttribute('stroke-dashoffset', String(100 - progress * 100));
@@ -185,10 +184,20 @@
     updateScrollState();
 
     const canTrackPointer = window.matchMedia('(pointer: fine)').matches;
-    if (canTrackPointer) {
+    // Only the lights that follow the pointer get its position, at most once per frame. Setting it
+    // on <html> made the browser recheck the style of the whole page for every pointer move.
+    const pointerLights = document.querySelectorAll('.cursor-glow, .realm-lantern');
+    if (canTrackPointer && pointerLights.length) {
+        let pointer = null;
         window.addEventListener('pointermove', (event) => {
-            document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
-            document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
+            if (!pointer) window.requestAnimationFrame(() => {
+                pointerLights.forEach((light) => {
+                    light.style.setProperty('--pointer-x', `${pointer.x}px`);
+                    light.style.setProperty('--pointer-y', `${pointer.y}px`);
+                });
+                pointer = null;
+            });
+            pointer = { x: event.clientX, y: event.clientY };
         }, { passive: true });
     }
 
