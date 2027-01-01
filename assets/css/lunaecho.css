@@ -123,8 +123,7 @@
 .le-plan h3,
 .le-compare-head h3,
 .le-note h3,
-.le-switch h3,
-.le-console-foot h3,
+.le-group h3,
 .le-orbit-copy h3,
 .le-doc h3,
 .le-request h3,
@@ -473,60 +472,23 @@
 }
 .le-footnote { margin: 16px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
 
-/* Custom pricing */
+/* ─── Custom pricing: the calculator leads, the rates sit below it ─────── */
+
 .le-pricing { margin-top: 24px; padding: 30px; scroll-margin-top: 112px; border-radius: var(--shape-xxl); }
-.le-pricing-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); align-items: start; gap: 24px; }
-.le-pricing-rules { display: grid; min-width: 0; gap: 20px; }
-.le-pricing-steps { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; counter-reset: step; }
-.le-pricing-steps li { display: grid; padding: 16px 18px; align-content: start; gap: 6px; border-radius: var(--shape-lg); background: rgb(5 4 15 / .45); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05); counter-increment: step; }
-/* An odd last step fills its row instead of leaving a hole next to it. */
-.le-pricing-steps li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.le-pricing-steps strong { color: var(--ink); font-size: .98rem; }
-/* The step number, written in the logo gradient. */
-.le-pricing-steps strong::before {
-    margin-right: 8px;
-    color: transparent;
-    background: var(--le-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    content: "0" counter(step);
-    font-size: .78rem;
-    letter-spacing: .06em;
-}
-.le-pricing-steps span { color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
-/* Rates fall from pink to sky blue as the community grows. The tiers the
-   calculator's member count reaches light up. */
-.le-rate-table { min-width: 0 !important; }
 .le-pricing-lead { max-width: 62ch; margin: 10px 0 0; color: var(--ink-soft); line-height: 1.6; }
-.le-example-table caption { padding: 0 0 10px; caption-side: bottom; color: var(--muted); font-size: .8rem; text-align: left; }
-.le-rate-table tbody tr { --tier: var(--ink-soft); }
-.le-rate-table tbody tr:nth-child(2) { --tier: var(--le-pink); }
-.le-rate-table tbody tr:nth-child(3) { --tier: var(--le-lavender); }
-.le-rate-table tbody tr:nth-child(4) { --tier: var(--le-sky); }
-.le-rate-table td { color: var(--tier) !important; font-weight: 700; text-align: right !important; }
-.le-rate-table tbody th::before { display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; content: ""; background: rgb(255 255 255 / .18); vertical-align: .1em; transition: background var(--effects-duration) var(--effects), box-shadow var(--effects-duration) var(--effects); }
-.le-rate-table tbody tr.is-used th::before { background: var(--tier); box-shadow: 0 0 8px var(--tier); }
-.le-rate-table tbody tr.is-used > * { background: color-mix(in srgb, var(--tier) 6%, transparent); }
-/* The calculator: the brightest panel, edged in the logo gradient. */
+/* The calculator: the brightest panel, edged in the logo gradient. Inputs left, price right. */
 .le-calculator {
-    position: sticky;
-    top: 104px;
     display: grid;
-    padding: 24px;
-    gap: 14px;
+    overflow: hidden;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
     border: 1.5px solid transparent;
     border-radius: var(--shape-xl);
-    background:
-        radial-gradient(90% 60% at 100% 0%, rgb(255 154 208 / .14), transparent 70%) padding-box,
-        radial-gradient(80% 60% at 0% 100%, rgb(134 208 255 / .1), transparent 70%) padding-box,
-        linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box,
-        var(--le-gradient) border-box;
-    box-shadow: 0 24px 60px -20px rgb(185 162 255 / .35);
+    background: linear-gradient(var(--le-card-raised), var(--le-card-raised)) padding-box, var(--le-gradient) border-box;
+    box-shadow: 0 24px 60px -30px rgb(185 162 255 / .35);
 }
-.le-calculator .le-note-label { margin: 0; }
-.le-field { display: grid; gap: 6px; color: var(--ink-soft); font-size: .86rem; font-weight: 600; }
-.le-field input {
-    width: 100%;
+.le-calc-inputs { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); padding: 28px; align-content: center; gap: 24px; }
+.le-calc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--ink-soft); font-size: .95rem; font-weight: 600; }
+.le-calc-row input {
     min-height: 48px;
     padding: 0 14px;
     border: 0;
@@ -535,25 +497,136 @@
     background: rgb(5 4 15 / .6);
     box-shadow: inset 0 0 0 1px rgb(185 162 255 / .22);
     font: inherit;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    appearance: textfield;
     transition: box-shadow var(--effects-duration) var(--effects);
 }
-.le-field input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--le-lavender), 0 0 18px -4px var(--le-lavender); }
-.le-calc-lines { display: grid; margin: 4px 0 0; gap: 6px; }
+.le-calc-row input::-webkit-inner-spin-button,
+.le-calc-row input::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.le-calc-row input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--le-lavender), 0 0 18px -4px var(--le-lavender); }
+.le-calc-row [data-members] { width: 136px; flex: none; }
+/* Bots: minus, number, plus as one connected group. The outer corners are round, the inner ones
+   small; a pressed button rounds off. */
+.le-stepper { display: flex; flex: none; gap: 3px; }
+.le-stepper input { width: 56px; padding: 0; border-radius: var(--shape-sm); }
+.le-stepper button {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 24px var(--shape-sm) var(--shape-sm) 24px;
+    color: var(--ink);
+    background: rgb(185 162 255 / .2);
+    font: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-radius var(--spring-fast-duration) var(--spring-fast), background var(--effects-duration) var(--effects);
+}
+.le-stepper button:last-child { border-radius: var(--shape-sm) 24px 24px var(--shape-sm); }
+.le-stepper button:hover { background: rgb(185 162 255 / .32); }
+.le-stepper button:active { border-radius: 24px; }
+.le-stepper button:disabled { color: var(--muted); background: rgb(255 255 255 / .05); cursor: default; }
+/* The member slider, M3 Expressive: a thick track filled with the gradient and a slim handle.
+   luna-pricing.js writes --fill. */
+.le-slider { --fill: 50%; width: 100%; height: 48px; margin: -8px 0; background: none; cursor: pointer; appearance: none; }
+.le-slider::-webkit-slider-runnable-track { height: 16px; border-radius: var(--shape-full); background: linear-gradient(90deg, var(--le-pink), var(--le-lavender)) 0 / var(--fill) 100% no-repeat, rgb(185 162 255 / .2); }
+.le-slider::-moz-range-track { height: 16px; border-radius: var(--shape-full); background: rgb(185 162 255 / .2); }
+.le-slider::-moz-range-progress { height: 16px; border-radius: var(--shape-full); background: linear-gradient(90deg, var(--le-pink), var(--le-lavender)); }
+/* The ring in the panel's colour cuts a gap between the handle and the track. */
+.le-slider::-webkit-slider-thumb { width: 6px; height: 40px; margin-top: -12px; border: 0; border-radius: 3px; background: #fff; box-shadow: 0 0 0 5px var(--le-card-raised); appearance: none; }
+.le-slider::-moz-range-thumb { width: 6px; height: 40px; border: 0; border-radius: 3px; background: #fff; box-shadow: 0 0 0 5px var(--le-card-raised); }
+.le-slider:focus-visible { border-radius: var(--shape-md); outline: 2px solid var(--le-lavender); outline-offset: 2px; }
+/* Example communities: filter chips that fill in the member count. */
+.le-examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.le-examples button {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--shape-md);
+    color: var(--ink-soft);
+    background: rgb(5 4 15 / .4);
+    box-shadow: inset 0 0 0 1px rgb(185 162 255 / .22);
+    font: inherit;
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-radius var(--spring-fast-duration) var(--spring-fast), color var(--effects-duration) var(--effects), background var(--effects-duration) var(--effects);
+}
+.le-examples button:hover { color: var(--ink); background: rgb(185 162 255 / .16); }
+.le-examples button[aria-pressed="true"] { border-radius: 20px; color: #1a1238; background: var(--le-lavender); }
+.le-stepper button:focus-visible,
+.le-examples button:focus-visible { outline: 2px solid var(--le-lavender); outline-offset: 2px; }
+/* The result: one large price with its two parts below. */
+.le-calc-result {
+    display: grid;
+    padding: 28px;
+    align-content: center;
+    gap: 14px;
+    background: radial-gradient(90% 60% at 100% 0%, rgb(255 154 208 / .16), transparent 70%), radial-gradient(80% 60% at 0% 100%, rgb(134 208 255 / .12), transparent 70%), rgb(5 4 15 / .4);
+}
+.le-calc-lines { display: grid; margin: 0; gap: 6px; }
 .le-calc-lines div { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-soft); font-size: .92rem; }
-.le-calc-lines dt, .le-calc-lines dd { margin: 0; }
-.le-calc-lines .le-calc-total { margin-top: 6px; padding-top: 12px; align-items: baseline; border-top: 1px solid rgb(255 255 255 / .08); color: var(--ink); }
+.le-calc-lines dt, .le-calc-lines dd { margin: 0; font-variant-numeric: tabular-nums; }
+.le-calc-lines .le-calc-total { margin-bottom: 8px; flex-direction: column; gap: 4px; }
 .le-calc-total dd {
     color: transparent;
     background: var(--le-gradient);
     -webkit-background-clip: text;
     background-clip: text;
-    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-size: clamp(3rem, 5vw, 4.2rem);
     font-stretch: var(--display-stretch);
     font-weight: var(--display-weight);
-    line-height: 1.05;
+    line-height: 1;
 }
+.le-calc-result .le-plan-action { margin-top: 4px; }
 .le-calc-note { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.55; }
+
+/* The rates: four connected tiles, falling from pink to sky blue as a community grows. The ones
+   the calculator's member count reaches light up. */
+.le-rates-title { margin: 26px 0 10px; color: var(--ink-soft); font-size: .9rem; font-weight: 600; }
+.le-rates { display: grid; margin: 0; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; list-style: none; }
+.le-rates li {
+    --tier: var(--ink-soft);
+    display: grid;
+    padding: 16px 20px;
+    gap: 2px;
+    border-radius: var(--shape-sm);
+    color: var(--muted);
+    background: rgb(5 4 15 / .45);
+    font-size: .86rem;
+    transition: background var(--effects-slow-duration) var(--effects), color var(--effects-slow-duration) var(--effects);
+}
+.le-rates li:nth-child(2) { --tier: var(--le-pink); }
+.le-rates li:nth-child(3) { --tier: var(--le-lavender); }
+.le-rates li:nth-child(4) { --tier: var(--le-sky); }
+.le-rates li:first-child { border-radius: var(--shape-lg) var(--shape-sm) var(--shape-sm) var(--shape-lg); }
+.le-rates li:last-child { border-radius: var(--shape-sm) var(--shape-lg) var(--shape-lg) var(--shape-sm); }
+.le-rates strong { color: var(--ink-soft); font-size: 1.5rem; font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1.1; transition: color var(--effects-slow-duration) var(--effects); }
+.le-rates .is-used { color: var(--ink-soft); background: color-mix(in srgb, var(--tier) 13%, rgb(5 4 15 / .45)); }
+.le-rates .is-used strong { color: var(--tier); }
+
+/* The billing rules fold away: whoever wants the details opens them. */
+.le-billing { margin-top: 16px; border-radius: var(--shape-lg); background: rgb(5 4 15 / .35); }
+.le-billing summary { display: flex; min-height: 56px; padding: 0 20px; align-items: center; justify-content: space-between; gap: 16px; border-radius: inherit; color: var(--ink); font-weight: 650; cursor: pointer; list-style: none; }
+.le-billing summary::-webkit-details-marker { display: none; }
+.le-billing summary:hover { background: rgb(185 162 255 / .08); }
+.le-billing summary:focus-visible { outline: 2px solid var(--le-lavender); outline-offset: 2px; }
+.le-billing[open] .le-chevron { rotate: 225deg; translate: 0 2px; }
+.le-pricing-steps { display: grid; margin: 0; padding: 10px 20px 4px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; list-style: none; }
+.le-pricing-steps li { display: grid; align-content: start; gap: 4px; }
+/* An odd last rule uses the full width instead of leaving a hole next to it. */
+.le-pricing-steps li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.le-pricing-steps strong { color: var(--ink); font-size: .95rem; }
+.le-pricing-steps span { color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
+.le-billing .le-footnote { margin: 0; padding: 14px 20px 20px; }
+/* A small arrow drawn from two borders; points down when closed, up when open. */
+.le-chevron { width: 9px; height: 9px; margin-right: 4px; flex: none; border: solid var(--muted); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; transition: rotate var(--spring-default-duration) var(--spring-default), translate var(--spring-default-duration) var(--spring-default); }
 
 /* Short notes with an icon or a demo switch: night glass, a faint gradient edge. */
 .le-note {
@@ -573,7 +646,7 @@
 .le-note h3 { margin: 0 0 4px; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.05; }
 .le-note p:last-child { margin: 0; color: var(--ink-soft); font-size: .95rem; }
 .le-note .le-note-icon { color: var(--le-lavender); background: rgb(185 162 255 / .14); }
-/* ─── Modules: one dashboard panel with a working switch per module ────── */
+/* ─── Modules: one dashboard panel, three columns, a working switch per module ────── */
 
 /* The panel: night glass with a gradient edge, a top bar like a browser path. */
 .le-console {
@@ -621,32 +694,73 @@
     -webkit-background-clip: text;
 }
 
-/* The rows: two columns of modules, each icon in the next logo colour. */
-.le-switches { display: grid; margin: 0; padding: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; }
-.le-switch {
-    --mod: var(--le-pink);
-    display: grid;
-    padding: 18px 20px;
-    grid-template-columns: 48px minmax(0, 1fr) auto;
-    align-items: start;
-    gap: 18px;
-    border-radius: var(--shape-lg);
-    background: radial-gradient(60% 90% at 0% 0%, color-mix(in srgb, var(--mod) 8%, transparent), transparent 70%), var(--le-card);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .05);
-    transition: background var(--effects-duration) var(--effects), box-shadow var(--effects-duration) var(--effects), opacity var(--effects-duration) var(--effects);
+/* Three columns, one per kind of module and logo colour. The last one holds what Cloud leaves out. */
+.le-groups { display: grid; padding: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+.le-group { --mod: var(--le-pink); min-width: 0; }
+.le-group:nth-child(2) { --mod: var(--le-lavender); }
+.le-group:nth-child(3) { --mod: var(--le-sky); }
+.le-group-head { padding: 12px 14px 14px; }
+.le-group-head h3 { margin: 0; color: var(--mod); font-size: 1.5rem; line-height: 1.05; }
+.le-group-head p { margin: 4px 0 0; color: var(--muted); font-size: .84rem; }
+/* The rows form one connected list: large corners at its ends, small ones between rows. */
+.le-group ul { display: grid; margin: 0; padding: 0; gap: 3px; list-style: none; }
+.le-mod {
+    border-radius: var(--shape-sm);
+    background: var(--le-card);
+    transition: background var(--effects-duration) var(--effects), border-radius var(--spring-default-duration) var(--spring-default);
 }
-.le-switch:nth-child(3n+2) { --mod: var(--le-lavender); }
-.le-switch:nth-child(3n) { --mod: var(--le-sky); }
-.le-switch:hover { background: radial-gradient(60% 90% at 0% 0%, color-mix(in srgb, var(--mod) 14%, transparent), transparent 70%), var(--le-card-raised); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mod) 35%, transparent); }
-.luna-page .le-switch .le-module-icon { color: var(--mod); background: color-mix(in srgb, var(--mod) 14%, transparent); }
-/* Hovering a row turns its icon tile into a clover, like the rest of the site's shapes. */
-.le-switch:hover .le-module-icon { clip-path: var(--shape-clover); rotate: 45deg; }
-.le-switch:hover .le-module-icon svg { rotate: -45deg; transition: rotate var(--spring-default-duration) var(--spring-default); }
-.le-switch h3 { margin: 2px 0 6px; font-size: clamp(1.35rem, 1.8vw, 1.6rem); line-height: 1.02; }
-.le-switch p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
+.le-group li:first-child { border-top-left-radius: var(--shape-lg); border-top-right-radius: var(--shape-lg); }
+.le-group li:last-child { border-bottom-right-radius: var(--shape-lg); border-bottom-left-radius: var(--shape-lg); }
+.le-mod:hover { background: color-mix(in srgb, var(--mod) 7%, var(--le-card-raised)); }
+/* The open row: tinted and fully rounded, so it stands out of the list. */
+.js .le-group .le-mod.is-open { border-radius: var(--shape-lg); background: color-mix(in srgb, var(--mod) 11%, var(--le-card-raised)); }
+.le-mod-row { display: grid; padding-right: 14px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.le-mod-row .le-toggle { margin-top: 0; }
+.le-mod h4 { min-width: 0; margin: 0; font: inherit; }
+/* The whole name area opens the description. */
+.le-mod-open {
+    display: grid;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 0 10px 14px;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    border: 0;
+    border-radius: inherit;
+    color: var(--ink);
+    background: none;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+}
+.le-mod-open > span:nth-child(2) { hyphens: auto; overflow-wrap: break-word; }
+.le-mod-open:focus-visible { outline: 2px solid var(--le-lavender); outline-offset: -3px; }
+.luna-page .le-mod .le-module-icon { width: 40px; height: 40px; color: var(--mod); background: color-mix(in srgb, var(--mod) 14%, transparent); }
+.le-mod .le-module-icon svg { width: 21px; height: 21px; }
+/* Hovering or opening a row turns its icon tile into a clover, like the rest of the site's shapes. */
+.le-mod:hover .le-module-icon,
+.js .le-mod.is-open .le-module-icon { clip-path: var(--shape-clover); rotate: 45deg; }
+.le-mod:hover .le-module-icon svg,
+.js .le-mod.is-open .le-module-icon svg { rotate: -45deg; }
+.le-mod .le-module-icon svg { transition: rotate var(--spring-default-duration) var(--spring-default); }
+.le-mod.is-open .le-chevron { rotate: 225deg; translate: 0 2px; }
+/* The description grows from zero height. Without JavaScript every description is simply visible. */
+.le-mod-more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--spring-default-duration) var(--spring-default), visibility var(--spring-default-duration); }
+.le-mod-more p { min-height: 0; margin: 0; padding: 0 18px 0 68px; overflow: hidden; color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
+.le-mod-more p::after { display: block; height: 18px; content: ""; }
+.js .le-mod:not(.is-open) .le-mod-more { visibility: hidden; grid-template-rows: 0fr; }
+html:not(.js) .le-chevron { display: none; }
 /* A switched-off row: text and icon fade to grey, the switch shows its empty track. */
-.le-switch.is-off { opacity: .55; }
-.luna-page .le-switch.is-off .le-module-icon { color: var(--muted); background: rgb(255 255 255 / .06); }
+.le-mod.is-off .le-mod-open,
+.le-mod.is-off .le-mod-more { opacity: .55; }
+.luna-page .le-mod.is-off .le-module-icon { color: var(--muted); background: rgb(255 255 255 / .06); }
+/* The open slot for modules still to come. */
+.le-mod-next { display: flex; min-height: 64px; padding: 10px 18px 10px 14px; align-items: center; gap: 14px; border: 1.5px dashed rgb(134 208 255 / .3); border-radius: var(--shape-sm); color: var(--ink-soft); font-size: .88rem; line-height: 1.4; }
+.luna-page .le-mod-next .le-module-icon { width: 40px; height: 40px; color: var(--mod); background: color-mix(in srgb, var(--mod) 10%, transparent); }
 
 /* The M3 switch: gradient track with a white knob when on, an outlined track when off. */
 .le-toggle {
@@ -678,32 +792,7 @@
 .le-toggle[aria-pressed="false"] i { top: 8px; left: 8px; width: 16px; height: 16px; background: rgb(185 162 255 / .6); box-shadow: none; }
 .le-toggle:focus-visible { outline: 2px solid var(--le-lavender); outline-offset: 3px; }
 
-/* Marks the modules Cloud leaves out, so the plan difference is visible on the module itself. */
-.le-module-tag { display: inline-flex; margin-top: 12px; padding: 3px 10px 3px 8px; align-items: center; gap: 6px; border-radius: var(--shape-full); color: var(--le-lavender); background: rgb(185 162 255 / .12); box-shadow: inset 0 0 0 1px rgb(185 162 255 / .25); font-size: .72rem; font-weight: 600; letter-spacing: .02em; }
-.le-module-tag::before { width: 9px; height: 9px; content: ""; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
-
-/* The panel's foot: the open slot for future modules and the settings note. */
-.le-console-foot { display: grid; padding: 0 14px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.le-console-future {
-    position: relative;
-    display: flex;
-    overflow: hidden;
-    padding: 20px;
-    align-items: flex-start;
-    gap: 18px;
-    border: 1.5px dashed rgb(185 162 255 / .35);
-    border-radius: var(--shape-lg);
-    background: radial-gradient(90% 90% at 100% 100%, rgb(185 162 255 / .12), transparent 70%);
-}
-/* An orbit ring in the corner of the open slot. */
-.le-console-future::after { position: absolute; right: -50px; bottom: -70px; width: 160px; height: 160px; border: 1px solid rgb(185 162 255 / .22); border-radius: 50%; content: ""; pointer-events: none; }
-.luna-page .le-console-future .le-module-icon { color: var(--le-lavender); background: rgb(185 162 255 / .14); }
-.le-console-foot h3 { margin: 2px 0 6px; font-size: clamp(1.35rem, 1.8vw, 1.6rem); line-height: 1.02; }
-.le-console-foot p { margin: 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.55; }
-.le-console-note { padding: 20px 22px; border-radius: var(--shape-lg); background: radial-gradient(70% 100% at 0% 0%, rgb(255 154 208 / .08), transparent 70%), rgb(5 4 15 / .4); }
-.le-console-note .le-note-label { margin-bottom: 4px; }
-.le-console-foot .le-console-legend { display: flex; margin-top: 12px; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: .8rem; }
-.le-console-legend .le-module-tag { margin: 0; }
+.le-console-hint { margin: 0; padding: 2px 28px 20px; color: var(--muted); font-size: .86rem; }
 
 /* ─── Section labels and facts strip ────────────────────────────────────── */
 
@@ -1091,12 +1180,10 @@
 }
 
 @media (max-width: 920px) {
-    .le-pricing-grid { grid-template-columns: 1fr; }
-    .le-calculator { position: static; }
+    .le-calculator { grid-template-columns: minmax(0, 1fr); }
     .le-hero { padding-top: 48px; grid-template-columns: 1fr; }
     .le-showcase { width: min(100%, 560px); justify-self: center; }
-    .le-switches,
-    .le-console-foot { grid-template-columns: 1fr; }
+    .le-groups { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 680px) {
@@ -1123,14 +1210,23 @@
     .le-compare { padding: 20px; border-radius: var(--shape-xl-inc); }
     .le-pricing { padding: 20px; border-radius: var(--shape-xl-inc); }
     .le-pricing-steps { grid-template-columns: 1fr; }
+    .le-calc-inputs, .le-calc-result { padding: 20px; }
+    .le-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .le-examples button { padding: 0 4px; font-size: .78rem; }
+    .le-calc-row [data-members] { width: 112px; }
+    /* Phones: the rates stand two by two, so the round corners move to the block's outside. */
+    .le-rates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .le-rates li { padding: 14px 16px; }
+    .le-rates li:first-child { border-radius: var(--shape-lg) var(--shape-sm) var(--shape-sm); }
+    .le-rates li:nth-child(2) { border-radius: var(--shape-sm) var(--shape-lg) var(--shape-sm) var(--shape-sm); }
+    .le-rates li:nth-child(3) { border-radius: var(--shape-sm) var(--shape-sm) var(--shape-sm) var(--shape-lg); }
+    .le-rates li:last-child { border-radius: var(--shape-sm) var(--shape-sm) var(--shape-lg); }
     .le-note { padding: 20px; flex-direction: column; align-items: flex-start; border-radius: var(--shape-xl-inc); }
     .le-timeline { grid-template-columns: 1fr; }
     /* Phones: the console bar stacks, rows get a little tighter. */
     .le-console-bar { padding: 14px 18px; flex-direction: column; align-items: flex-start; }
-    .le-switches { padding: 10px; }
-    .le-console-foot { padding: 0 10px 10px; }
-    .le-switch { padding: 16px; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; }
-    .le-switch .le-module-icon { width: 40px; height: 40px; }
+    .le-groups { padding: 10px; }
+    .le-console-hint { padding-inline: 24px; }
     /* The orbit map is too narrow for the labels: only the planet and ring stay, the legend explains. */
     .le-orbit-node b { display: none; }
     .le-orbit-modes { grid-template-columns: 1fr; }
@@ -1155,5 +1251,9 @@
     .le-orbit-core b { animation: none !important; }
 }
 
-/* Long German module names break at a syllable instead of running under their switch. */
-@media (max-width: 560px) { .le-switch h3, .le-module h3 { hyphens: auto; overflow-wrap: anywhere; } }
+/* The narrowest phones: slimmer number fields keep the calculator's rows inside its panel. */
+@media (max-width: 350px) {
+    .le-calc-row { gap: 8px; }
+    .le-stepper input { width: 40px; }
+    .le-calc-row [data-members] { width: 92px; padding: 0 6px; }
+}

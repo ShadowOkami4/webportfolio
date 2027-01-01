@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="../assets/css/shapes.css?v=3">
     <link rel="stylesheet" href="../assets/css/base.css?v=12">
     <link rel="stylesheet" href="../assets/css/projects.css?v=11">
-    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=16">
+    <link rel="stylesheet" href="../assets/css/lunaecho.css?v=17">
     <link rel="stylesheet" href="../assets/css/motion.css?v=11">
     <script src="../assets/js/head.js?v=4"></script>
 </head>
@@ -192,81 +192,143 @@
 
             <div class="le-pricing le-glass reveal" id="pricing" aria-labelledby="pricing-title">
                 <div class="le-compare-head"><p class="detail-badge">Custom pricing</p><h3 id="pricing-title">Your own bot from €3 a month.</h3><p class="le-pricing-lead">A flat price per bot, plus a small amount for every 100 members. Small communities pay little; big ones pay their fair share.</p></div>
-                <div class="le-pricing-grid">
-                    <div class="le-pricing-rules">
-                        <ol class="le-pricing-steps">
-                            <li><strong>€3 per bot</strong><span>Covers what every bot costs: its own container and its own database.</span></li>
-                            <li><strong>Members in steps of 100</strong><span>The first 100 are free. Each step is priced like a tax bracket, so crossing an edge never makes the price jump, and larger steps cost less.</span></li>
-                            <li><strong>30-day average</strong><span>Each bot's servers are counted once a day and the 30-day average counts, so a raid or a busy week barely changes anything.</span></li>
-                            <li><strong>Size changes at renewal</strong><span>A new size applies from your next monthly bill, never mid-month. When your community shrinks, the price follows automatically.</span></li>
-                            <li><strong>More or fewer bots any time</strong><span>Change the number on the dashboard. A new bot is charged for the rest of the month; a removed one leaves a credit for your next bill.</span></li>
-                        </ol>
-                        <div class="le-table-wrap"><table class="le-rate-table" data-pricing data-base="3.00" data-unit="100">
-                            <thead><tr><th scope="col">Members (30-day average)</th><th scope="col">Per 100 members</th></tr></thead>
-                            <tbody>
-                                <tr data-from="1" data-to="1" data-rate="0"><th scope="row">First 100</th><td>Free</td></tr>
-                                <tr data-from="2" data-to="10" data-rate="0.40"><th scope="row">101 to 1,000</th><td>€0.40</td></tr>
-                                <tr data-from="11" data-to="50" data-rate="0.25"><th scope="row">1,001 to 5,000</th><td>€0.25</td></tr>
-                                <tr data-from="51" data-to="" data-rate="0.15"><th scope="row">Above 5,000</th><td>€0.15</td></tr>
-                            </tbody>
-                        </table></div>
-                        <div class="le-table-wrap"><table class="le-rate-table le-example-table">
-                            <caption>One bot each, before VAT.</caption>
-                            <thead><tr><th scope="col">Example community</th><th scope="col">Per month</th></tr></thead>
-                            <tbody>
-                                <tr><th scope="row">Small server · 250 members</th><td>€3.80</td></tr>
-                                <tr><th scope="row">Growing community · 1,500 members</th><td>€7.85</td></tr>
-                                <tr><th scope="row">Large community · 5,000 members</th><td>€16.60</td></tr>
-                                <tr><th scope="row">Network · 20,000 members</th><td>€39.10</td></tr>
-                            </tbody>
-                        </table></div>
+                <!-- The calculator. luna-pricing.js keeps number, slider, examples and price in step. -->
+                <div class="le-calculator" data-calculator>
+                    <div class="le-calc-inputs">
+                        <div class="le-calc-row"><label for="calc-bots">Bots</label>
+                            <div class="le-stepper">
+                                <button type="button" data-bot-step="-1" aria-label="One bot fewer"><span aria-hidden="true" data-no-translate>−</span></button>
+                                <input id="calc-bots" type="number" min="1" max="10" step="1" value="1" inputmode="numeric" data-bots>
+                                <button type="button" data-bot-step="1" aria-label="One more bot"><span aria-hidden="true" data-no-translate>+</span></button>
+                            </div>
+                        </div>
+                        <div class="le-calc-row"><label for="calc-members">Members across all your bots</label>
+                            <input id="calc-members" type="number" min="0" max="10000000" step="100" value="1500" inputmode="numeric" data-members>
+                        </div>
+                        <input class="le-slider" type="range" min="0" max="1000" step="1" value="436" aria-label="Members across all your bots" data-members-slider>
+                        <div class="le-examples" role="group" aria-label="Example community">
+                            <button type="button" aria-pressed="false" data-example="250">Small · 250</button>
+                            <button type="button" aria-pressed="true" data-example="1500">Growing · 1,500</button>
+                            <button type="button" aria-pressed="false" data-example="5000">Large · 5,000</button>
+                            <button type="button" aria-pressed="false" data-example="20000">Network · 20,000</button>
+                        </div>
                     </div>
-                    <div class="le-calculator" data-calculator>
-                        <p class="le-note-label">Estimate your price</p>
-                        <label class="le-field"><span>Bots</span><input type="number" min="1" max="10" step="1" value="1" inputmode="numeric" data-bots></label>
-                        <label class="le-field"><span>Members across all your bots</span><input type="number" min="0" max="10000000" step="100" value="2500" inputmode="numeric" data-members></label>
+                    <div class="le-calc-result">
                         <dl class="le-calc-lines">
+                            <div class="le-calc-total"><dt>Per month</dt><dd data-total data-no-translate>€7.85</dd></div>
                             <div><dt>Bots</dt><dd data-line-bots data-no-translate>€3.00</dd></div>
-                            <div><dt>Members</dt><dd data-line-members data-no-translate>€7.35</dd></div>
-                            <div class="le-calc-total"><dt>Per month</dt><dd data-total data-no-translate>€10.35</dd></div>
+                            <div><dt>Members</dt><dd data-line-members data-no-translate>€4.85</dd></div>
                         </dl>
-                        <p class="le-calc-note">An estimate from your current size; the bill uses the 30-day average. The final price, including any VAT, is shown at checkout. Billed monthly through Stripe; cancel any time.</p>
                         <a class="button le-plan-action" href="https://lunaecho.shadowokami.com/bots" target="_blank" rel="noopener noreferrer">Get Custom ↗</a>
+                        <p class="le-calc-note">An estimate before VAT; checkout shows the final price. Billed monthly through Stripe, cancel any time.</p>
                     </div>
                 </div>
-                <p class="le-footnote">Discord reports members per server, so someone in two of your servers counts twice. Removing duplicates would mean collecting member lists, which LunaEcho does not do for billing.</p>
+                <p class="le-rates-title" id="rates-title">Price per 100 members</p>
+                <!-- The rates. The calculator reads its numbers from here: from/to count steps of 100 members. -->
+                <ul class="le-rates" aria-labelledby="rates-title" data-pricing data-base="3.00" data-unit="100">
+                    <li data-from="1" data-to="1" data-rate="0"><strong>Free</strong><span>First 100</span></li>
+                    <li data-from="2" data-to="10" data-rate="0.40"><strong>€0.40</strong><span>101 to 1,000</span></li>
+                    <li data-from="11" data-to="50" data-rate="0.25"><strong>€0.25</strong><span>1,001 to 5,000</span></li>
+                    <li data-from="51" data-to="" data-rate="0.15"><strong>€0.15</strong><span>Above 5,000</span></li>
+                </ul>
+                <details class="le-billing">
+                    <summary>How billing works<i class="le-chevron" aria-hidden="true"></i></summary>
+                    <ul class="le-pricing-steps">
+                        <li><strong>€3 per bot</strong><span>Covers what every bot costs: its own container and its own database.</span></li>
+                        <li><strong>Members in steps of 100</strong><span>The first 100 are free. Each step is priced like a tax bracket, so crossing an edge never makes the price jump, and larger steps cost less.</span></li>
+                        <li><strong>30-day average</strong><span>Each bot's servers are counted once a day and the 30-day average counts, so a raid or a busy week barely changes anything.</span></li>
+                        <li><strong>Size changes at renewal</strong><span>A new size applies from your next monthly bill, never mid-month. When your community shrinks, the price follows automatically.</span></li>
+                        <li><strong>More or fewer bots any time</strong><span>Change the number on the dashboard. A new bot is charged for the rest of the month; a removed one leaves a credit for your next bill.</span></li>
+                    </ul>
+                    <p class="le-footnote">Discord reports members per server, so someone in two of your servers counts twice. Removing duplicates would mean collecting member lists, which LunaEcho does not do for billing.</p>
+                </details>
             </div>
         </section>
 
         <section class="detail-section le-section" id="modules" aria-labelledby="modules-title">
             <div class="detail-section-head reveal"><div class="section-label"><span>02</span> Modules</div><h2 id="modules-title">Enable what matters.<br>Leave the rest quiet.</h2><p>All fourteen are built. Each is its own module; turn on what your server needs.</p></div>
-            <!-- The modules as a dashboard panel: every row has a working demo switch.
-                 luna-modules.js dims a row when it is switched off and keeps the count. -->
+            <!-- The modules as a dashboard panel in three columns. Every row has a working demo switch,
+                 and its name opens the description. luna-modules.js handles both. -->
             <div class="le-console reveal" data-modules>
                 <div class="le-console-bar">
                     <p class="le-console-path" data-no-translate>dashboard / your-server / modules</p>
                     <p class="le-console-count"><strong data-modules-on>14</strong><span>/ 14</span> <span>modules on</span></p>
                 </div>
-                <ul class="le-switches">
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-shield"/></svg></span><div><h3 id="mod-moderation">Moderation &amp; Safety</h3><p>Warnings, timeouts, kicks, bans, purges, and case history. AutoMod with four profiles, ten rules, and a banned-word filter.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-moderation" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-wave"/></svg></span><div><h3 id="mod-welcome">Welcome &amp; Onboarding</h3><p>Welcome and goodbye messages with picture cards, a welcome DM, autoroles, and a verification button.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-welcome" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tag"/></svg></span><div><h3 id="mod-roles">Roles</h3><p>Self-assignable role menus with buttons or a drop-down.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-roles" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-ticket"/></svg></span><div><h3 id="mod-tickets">Support &amp; Tickets</h3><p>Private ticket threads with claim, close, and a transcript file. Custom keeps full transcripts to search in the dashboard.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-tickets" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-levels"/></svg></span><div><h3 id="mod-levels">Levels &amp; Rewards</h3><p>Message and voice XP, role rewards, /rank, and a leaderboard.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-levels" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-mic"/></svg></span><div><h3 id="mod-voice">Voice Rooms</h3><p>Join-to-create rooms. Owners rename, limit, lock, hide, and hand them over with /room.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-voice" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-log"/></svg></span><div><h3 id="mod-logs">Logs</h3><p>Messages, members, server changes, voice, and moderation cases, each to its own channel.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-logs" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-star"/></svg></span><div><h3 id="mod-starboard">Starboard</h3><p>Messages that collect enough ⭐ are reposted to a highlights channel.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-starboard" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-cake"/></svg></span><div><h3 id="mod-birthdays">Birthdays</h3><p>Members save their birthday; LunaEcho congratulates them in your time zone and gives a role for the day.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-birthdays" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-music"/></svg></span><div><h3 id="mod-music">Music</h3><p>Play, queue, loop, shuffle, and volume through a Lavalink audio node, with an optional DJ role.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-music" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-gift"/></svg></span><div><h3 id="mod-giveaways">Giveaways</h3><p>Timed giveaways with a join button, an optional required role, and rerolls.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-giveaways" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bolt"/></svg></span><div><h3 id="mod-automation">Automation</h3><p>Rules with keyword, join, or schedule triggers, conditions, and actions.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-automation" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bell"/></svg></span><div><h3 id="mod-social">Social Notifications</h3><p>New YouTube videos and Twitch streams, posted to your channel.</p><span class="le-module-tag">Custom &amp; Self-Hosted</span></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-social" data-module-toggle><i></i></button></li>
-                    <li class="le-switch"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tool"/></svg></span><div><h3 id="mod-utilities">Utilities</h3><p>Reminders with /remind, and server, user, and bot info with /info.</p></div><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-utilities" data-module-toggle><i></i></button></li>
-                </ul>
-                <div class="le-console-foot">
-                    <div class="le-console-future"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-plus"/></svg></span><div><h3>Built to expand</h3><p>New modules can be added later without turning LunaEcho into separate bots.</p></div></div>
-                    <div class="le-console-note"><p class="le-note-label">Module settings</p><h3>Configuration stays yours.</h3><p>Try the switches. Turning a module off stops it but keeps its settings.</p><p class="le-console-legend"><span class="le-module-tag">Custom &amp; Self-Hosted</span> <span>Not part of Cloud.</span></p></div>
+                <div class="le-groups">
+                    <div class="le-group">
+                        <div class="le-group-head"><h3>Order &amp; support</h3><p>In every version</p></div>
+                        <ul>
+                            <li class="le-mod is-open">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="true" aria-controls="about-moderation" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-shield"/></svg></span><span id="mod-moderation">Moderation &amp; Safety</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-moderation" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-moderation"><p>Warnings, timeouts, kicks, bans, purges, and case history. AutoMod with four profiles, ten rules, and a banned-word filter.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-logs" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-log"/></svg></span><span id="mod-logs">Logs</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-logs" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-logs"><p>Messages, members, server changes, voice, and moderation cases, each to its own channel.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-tickets" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-ticket"/></svg></span><span id="mod-tickets">Support &amp; Tickets</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-tickets" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-tickets"><p>Private ticket threads with claim, close, and a transcript file. Custom keeps full transcripts to search in the dashboard.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-roles" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tag"/></svg></span><span id="mod-roles">Roles</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-roles" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-roles"><p>Self-assignable role menus with buttons or a drop-down.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-welcome" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-wave"/></svg></span><span id="mod-welcome">Welcome &amp; Onboarding</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-welcome" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-welcome"><p>Welcome and goodbye messages with picture cards, a welcome DM, autoroles, and a verification button.</p></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="le-group">
+                        <div class="le-group-head"><h3>Community</h3><p>In every version</p></div>
+                        <ul>
+                            <li class="le-mod is-open">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="true" aria-controls="about-levels" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-levels"/></svg></span><span id="mod-levels">Levels &amp; Rewards</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-levels" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-levels"><p>Message and voice XP, role rewards, /rank, and a leaderboard.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-voice" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-mic"/></svg></span><span id="mod-voice">Voice Rooms</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-voice" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-voice"><p>Join-to-create rooms. Owners rename, limit, lock, hide, and hand them over with /room.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-starboard" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-star"/></svg></span><span id="mod-starboard">Starboard</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-starboard" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-starboard"><p>Messages that collect enough ⭐ are reposted to a highlights channel.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-birthdays" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-cake"/></svg></span><span id="mod-birthdays">Birthdays</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-birthdays" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-birthdays"><p>Members save their birthday; LunaEcho congratulates them in your time zone and gives a role for the day.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-utilities" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-tool"/></svg></span><span id="mod-utilities">Utilities</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-utilities" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-utilities"><p>Reminders with /remind, and server, user, and bot info with /info.</p></div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="le-group">
+                        <div class="le-group-head"><h3>Extras</h3><p>Custom &amp; Self-Hosted, not in Cloud</p></div>
+                        <ul>
+                            <li class="le-mod is-open">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="true" aria-controls="about-music" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-music"/></svg></span><span id="mod-music">Music</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-music" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-music"><p>Play, queue, loop, shuffle, and volume through a Lavalink audio node, with an optional DJ role.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-giveaways" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-gift"/></svg></span><span id="mod-giveaways">Giveaways</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-giveaways" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-giveaways"><p>Timed giveaways with a join button, an optional required role, and rerolls.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-automation" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bolt"/></svg></span><span id="mod-automation">Automation</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-automation" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-automation"><p>Rules with keyword, join, or schedule triggers, conditions, and actions.</p></div>
+                            </li>
+                            <li class="le-mod">
+                                <div class="le-mod-row"><h4><button class="le-mod-open" type="button" aria-expanded="false" aria-controls="about-social" data-module-open><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-bell"/></svg></span><span id="mod-social">Social Notifications</span><i class="le-chevron" aria-hidden="true"></i></button></h4><button class="le-toggle" type="button" aria-pressed="true" aria-labelledby="mod-social" data-module-toggle><i></i></button></div>
+                                <div class="le-mod-more" id="about-social"><p>New YouTube videos and Twitch streams, posted to your channel.</p></div>
+                            </li>
+                            <li class="le-mod-next"><span class="le-module-icon"><svg aria-hidden="true"><use href="#le-i-plus"/></svg></span><span>New modules can be added later.</span></li>
+                        </ul>
+                    </div>
                 </div>
+                <p class="le-console-hint">Try the switches. Turning a module off stops it but keeps its settings.</p>
             </div>
         </section>
 
@@ -426,10 +488,10 @@
 
         <p class="footer-wordmark" aria-hidden="true">LUNAECHO</p>
     </footer>
-    <script src="../assets/js/translations.js?v=66"></script>
+    <script src="../assets/js/translations.js?v=79"></script>
     <script src="../assets/js/script.js?v=15"></script>
     <script src="../assets/js/motion.js?v=7"></script>
-    <script src="../assets/js/luna-pricing.js?v=2"></script>
-    <script src="../assets/js/luna-modules.js?v=1"></script>
+    <script src="../assets/js/luna-pricing.js?v=3"></script>
+    <script src="../assets/js/luna-modules.js?v=2"></script>
 </body>
 </html>
