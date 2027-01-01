@@ -6,7 +6,7 @@
                   cookie, a countdown-style pill and the row of social chips at the bottom.
      • About    = the boot screen's terminal card (okami@stream: ~/boot), here ~/about.
      • Projects = the boot screen's module pills as a status board, then one card per project.
-     • Contact  = email card, the Germany clock as the countdown pill, channel cards.
+     • Contact  = Discord card, mail window and the Germany clock, a slim row of channels.
 
    Colours come from tokens.css (--md-sys-color-*), shapes from shapes.css (--shape-*),
    springs and radii from base.css. The extra stream accents are set once below.
@@ -835,12 +835,127 @@
 .contact-top { display: grid; margin-bottom: 36px; grid-template-columns: 170px minmax(0, 1fr) minmax(260px, .42fr); align-items: end; gap: 28px; }
 .contact-top > p { margin: 0; color: var(--ink-soft); }
 
-/* Mail window (wide) and clock (narrow) side by side. */
-.contact-desk { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .8fr); gap: 12px; }
+/* Discord leads on the left over both rows; mail window and clock share the right column. */
+.contact-desk { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(340px, 1fr); grid-template-rows: 1fr auto; gap: 12px; }
+
+/* ─── Discord ───
+   Okami answers faster on Discord, so this card leads the section, filled with the Discord colour:
+   copy and the invite button on the left, a little chat window on the right (decoration only).
+   Uses the site's Discord colour (cyan, --accent-voidline) so it matches the Discord channel card. */
+.contact-discord {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    padding: clamp(26px, 3.6vw, 48px);
+    grid-row: 1 / span 2;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, .85fr);
+    align-items: center;
+    gap: 28px clamp(24px, 3vw, 44px);
+    border-radius: var(--shape-xxl);
+    color: var(--on-accent);
+    background: radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--accent-voidline) 45%, #fff), transparent 60%), var(--accent-voidline);
+    transition: border-radius var(--spring-default-duration) var(--spring-default);
+}
+.contact-discord:hover { border-radius: var(--shape-xl-inc); }
+/* A big turning cookie in the corner, cut off by the card's edge. */
+.contact-discord::before {
+    position: absolute;
+    right: -130px;
+    bottom: -190px;
+    width: 480px;
+    height: 480px;
+    content: "";
+    background: rgb(255 255 255 / .2);
+    clip-path: var(--shape-cookie9);
+    animation: spin 60s linear infinite;
+    pointer-events: none;
+}
+.contact-discord-copy { position: relative; min-width: 0; }
+/* "Fastest reply": a dark pill with a pulsing dot. */
+.contact-discord-pill {
+    display: inline-flex;
+    margin: 0;
+    padding: 7px 14px 7px 11px;
+    align-items: center;
+    gap: 9px;
+    border-radius: var(--shape-full);
+    color: var(--accent-voidline);
+    background: var(--on-accent);
+    font-size: .74rem;
+    font-stretch: 151%;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.contact-discord-dot { width: 8px; height: 8px; border-radius: 50%; position: relative; background: currentColor; }
+/* The ring around it: scaled and faded, which costs nothing, unlike a growing shadow. */
+.contact-discord-dot::after { position: absolute; inset: 0; border-radius: 50%; content: ""; background: currentColor; animation: discord-pulse 2.4s cubic-bezier(.2, .7, .2, 1) infinite; }
+.contact-discord-copy h3 {
+    margin: 20px 0 18px;
+    font-size: clamp(2.8rem, 4.8vw, 4.8rem);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    line-height: .95;
+}
+.contact-discord-copy > p:not(.contact-discord-pill) { max-width: 520px; margin: 0; font-size: 1.02rem; font-weight: 550; line-height: 1.6; }
+/* Invite button: a dark pill with the Discord icon on a small cyan cookie. */
+.contact-discord-join {
+    display: inline-flex;
+    min-height: 56px;
+    margin-top: 26px;
+    padding: 0 24px 0 8px;
+    align-items: center;
+    gap: 12px;
+    border-radius: var(--shape-full);
+    color: var(--accent-voidline);
+    background: var(--on-accent);
+    font-weight: 750;
+    transition: border-radius var(--spring-fast-duration) var(--spring-fast), transform var(--spring-fast-duration) var(--spring-fast);
+}
+.contact-discord-join:hover { border-radius: var(--shape-lg); }
+.contact-discord-join:active { transform: scale(.97); }
+.contact-discord-join-icon { display: grid; width: 40px; height: 40px; place-items: center; color: var(--on-accent); background: var(--accent-voidline); clip-path: var(--shape-cookie4); transition: clip-path var(--spring-default-duration) var(--spring-default); }
+.contact-discord-join:hover .contact-discord-join-icon { clip-path: var(--shape-sunny); }
+.contact-discord-join-icon svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The chat window: channel bar, two messages, typing indicator. */
+.contact-discord-chat {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    padding: 0 0 18px;
+    gap: 14px;
+    border-radius: var(--shape-xl);
+    color: var(--ink);
+    background: var(--md-sys-color-surface-container-lowest);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 24px 50px rgb(0 0 0 / .35);
+    rotate: 1.5deg;
+    transition: rotate var(--spring-slow-duration) var(--spring-slow);
+}
+.contact-discord:hover .contact-discord-chat { rotate: 0deg; }
+.contact-discord-bar { display: flex; padding: 14px 18px; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); font-weight: 700; }
+.contact-discord-bar b { color: var(--muted); font-size: 1.2rem; font-weight: 500; }
+.contact-discord-message { display: grid; padding: 0 18px; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+.contact-discord-message p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
+.contact-discord-avatar { display: grid; width: 40px; height: 40px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--md-sys-color-primary-container); }
+.contact-discord-avatar img { width: 74%; height: 74%; object-fit: contain; }
+/* Okami's real Discord profile picture: square, shown round like on Discord (cropped by the circle, never stretched). */
+.avatar-okami img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-you { color: var(--on-accent); background: var(--accent-magenta); font-weight: 800; }
+.contact-discord-name { color: var(--ink) !important; font-weight: 700; }
+.contact-discord-name.name-okami { color: var(--accent-voidline) !important; }
+/* "Okami is typing …" with three bouncing dots. */
+.contact-discord-typing { display: flex; margin: 0; padding: 0 18px; align-items: center; gap: 10px; color: var(--muted); font-size: .82rem; }
+.contact-discord-typing-dots { display: inline-flex; gap: 4px; }
+.contact-discord-typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: discord-typing 1.2s ease-in-out infinite; }
+.contact-discord-typing-dots i:nth-child(2) { animation-delay: .15s; }
+.contact-discord-typing-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes discord-pulse { 0% { opacity: .6; scale: 1; } 70%, 100% { opacity: 0; scale: 3; } }
+@keyframes discord-typing { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
 
 /* ─── Mail window ───
    Built like the stream's boot-screen window: a bar with three dots, then "To" and "Subject" rows
-   like a mail app, the big two-line message and a send button. The whole window is the link. */
+   like a mail app, the message and a send button. The whole window is the link. */
 .contact-compose {
     display: flex;
     min-width: 0;
@@ -856,7 +971,7 @@
 .contact-compose:hover { border-radius: var(--shape-xl-inc); }
 .contact-compose-bar {
     display: flex;
-    padding: 16px 24px;
+    padding: 13px 24px;
     align-items: center;
     gap: 7px;
     border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
@@ -870,16 +985,16 @@
 .contact-compose-field {
     display: flex;
     min-width: 0;
-    padding: 12px 24px;
+    padding: 9px 24px;
     gap: 14px;
     border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
     font-weight: 650;
     overflow-wrap: anywhere;
 }
 .contact-compose-key { flex: none; width: 64px; font-family: var(--mono); font-size: .78rem; font-weight: 400; line-height: 1.9; opacity: .7; }
-.contact-compose-body { display: grid; padding: clamp(24px, 3.4vw, 40px) 24px 10px; }
-.contact-compose-body strong { font-size: clamp(2.6rem, 5.4vw, 5rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); letter-spacing: -.005em; line-height: .95; }
-.contact-compose-body > span { max-width: 460px; margin-top: 14px; font-size: 1.05rem; }
+.contact-compose-body { display: grid; padding: 22px 24px 20px; }
+.contact-compose-body strong { font-size: clamp(2.3rem, 3.2vw, 3rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); letter-spacing: -.005em; line-height: .95; }
+.contact-compose-body > span { max-width: 460px; margin-top: 10px; font-size: .98rem; line-height: 1.5; }
 /* Send button: a dark pill in the bottom-right corner; the paper plane flies a bit on hover. */
 .contact-compose-send {
     display: inline-flex;
@@ -906,20 +1021,18 @@
 .contact-clock {
     --dial-on: var(--md-sys-color-primary);
     --dial-core: var(--md-sys-color-secondary-container);
-    display: flex;
+    display: grid;
     min-width: 0;
-    padding: clamp(24px, 3vw, 34px);
-    flex-direction: column;
+    padding: 18px 24px 18px 18px;
+    grid-template-columns: 124px minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
-    gap: 20px;
+    gap: 2px 20px;
     border-radius: var(--shape-xxl);
     background: var(--md-sys-color-surface-container);
-    text-align: center;
 }
 .contact-clock.is-available { --dial-on: var(--accent-live); --dial-core: color-mix(in srgb, var(--accent-live) 24%, var(--md-sys-color-surface-container)); }
-.contact-clock-label { margin: 0; color: var(--ink-soft); font-size: 1rem; font-weight: 650; }
-.contact-dial { position: relative; display: grid; width: min(100%, 270px); aspect-ratio: 1; place-items: center; container-type: inline-size; }
+.contact-clock-label { margin: 0; align-self: end; color: var(--ink-soft); font-size: .84rem; font-weight: 650; }
+.contact-dial { position: relative; display: grid; width: 100%; aspect-ratio: 1; grid-row: 1 / span 2; grid-column: 1; place-items: center; container-type: inline-size; }
 /* The shape behind the time: one full turn per hour, a small springy step every minute. */
 .contact-dial::before {
     position: absolute;
@@ -949,15 +1062,16 @@
 .contact-dial-hour.is-now { z-index: 1; width: 5.4cqw; height: 11cqw; background: var(--ink); }
 /* 0, 6, 12 and 18 show their number instead of a pill (turned back so it stands upright). */
 .contact-dial-hour.is-number { width: 11cqw; height: 11cqw; color: var(--ink-soft); background: none; }
-.contact-dial-hour.is-number b { font-size: max(12px, 5.2cqw); font-style: normal; font-weight: 700; line-height: 1; rotate: calc(var(--h) * -15deg); }
+/* The small dial of wide screens has no room for readable numbers; phones show them. */
+.contact-dial-hour.is-number b { display: none; font-size: max(12px, 5.2cqw); font-style: normal; font-weight: 700; line-height: 1; rotate: calc(var(--h) * -15deg); }
 .contact-dial-hour.is-number.is-reply { color: var(--dial-on); }
 .contact-dial-hour.is-number.is-now { color: var(--md-sys-color-surface); background: var(--ink); }
 /* When the card scrolls into view the hours light up one after the other, once around. */
 .js .contact-clock.is-visible .contact-dial-hour { animation: dial-hour-in var(--spring-default-duration) var(--spring-default) calc(var(--h) * 18ms + .1s) backwards; }
 @keyframes dial-hour-in { from { opacity: 0; scale: .3; } }
-.contact-clock-status { display: grid; gap: 6px; }
-.contact-clock-status strong { font-size: 1.2rem; font-weight: 700; line-height: 1.35; }
-.contact-clock-status span { color: var(--ink-soft); font-size: .92rem; line-height: 1.5; text-wrap: balance; }
+.contact-clock-status { display: grid; align-self: start; gap: 4px; }
+.contact-clock-status strong { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.contact-clock-status span { color: var(--ink-soft); font-size: .84rem; line-height: 1.45; text-wrap: balance; }
 /* The little pill before the sentence explains the coloured marks on the dial. */
 .contact-clock-status span::before { display: inline-block; width: 7px; height: 14px; margin-right: 9px; border-radius: 4px; content: ""; vertical-align: -2px; background: var(--dial-on); }
 @media (prefers-reduced-motion: reduce) {
@@ -965,144 +1079,29 @@
     .contact-dial::before { transition: none; }
 }
 
-/* ─── Discord ───
-   Okami answers faster on Discord, so it gets its own wide card under the mail window and clock:
-   copy and the invite button on the left, a little chat window on the right (decoration only).
-   Uses the site's Discord colour (cyan, --accent-voidline) so it matches the Discord channel card. */
-.contact-discord {
-    position: relative;
-    display: grid;
-    overflow: hidden;
-    margin-top: 12px;
-    padding: clamp(26px, 3.6vw, 44px);
-    grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
-    align-items: center;
-    gap: 28px clamp(28px, 5vw, 64px);
-    border-radius: var(--shape-xxl);
-    background:
-        radial-gradient(90% 120% at 0% 100%, color-mix(in srgb, var(--accent-voidline) 20%, transparent), transparent 60%),
-        var(--md-sys-color-surface-container);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-voidline) 22%, transparent);
-    transition: border-radius var(--spring-default-duration) var(--spring-default);
-}
-.contact-discord:hover { border-radius: var(--shape-xl-inc); }
-/* A big turning clover in the corner, cut off by the card's edge. */
-.contact-discord::before {
-    position: absolute;
-    top: -90px;
-    right: -90px;
-    width: 260px;
-    height: 260px;
-    content: "";
-    background: color-mix(in srgb, var(--accent-voidline) 10%, transparent);
-    clip-path: var(--shape-clover);
-    animation: spin 50s linear infinite;
-    pointer-events: none;
-}
-.contact-discord-copy { position: relative; min-width: 0; }
-/* "Fastest reply" pill with a pulsing green dot. */
-.contact-discord-pill {
-    display: inline-flex;
-    margin: 0;
-    padding: 7px 14px 7px 11px;
-    align-items: center;
-    gap: 9px;
-    border-radius: var(--shape-full);
-    color: var(--accent-live);
-    background: color-mix(in srgb, var(--accent-live) 12%, transparent);
-    font-size: .74rem;
-    font-stretch: 151%;
-    font-weight: 650;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-.contact-discord-dot { width: 8px; height: 8px; border-radius: 50%; position: relative; background: currentColor; }
-/* The ring around it: scaled and faded, which costs nothing, unlike a growing shadow. */
-.contact-discord-dot::after { position: absolute; inset: 0; border-radius: 50%; content: ""; background: currentColor; animation: discord-pulse 2.4s cubic-bezier(.2, .7, .2, 1) infinite; }
-.contact-discord-copy h3 {
-    margin: 18px 0 16px;
-    font-size: clamp(2.4rem, 4.6vw, 4.2rem);
-    font-stretch: var(--display-stretch);
-    font-weight: var(--display-weight);
-    line-height: .95;
-}
-.contact-discord-copy h3 span { color: var(--accent-voidline); }
-.contact-discord-copy > p:not(.contact-discord-pill) { max-width: 520px; margin: 0; color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6; }
-/* Invite button: a cyan pill with the Discord icon on a small cookie. */
-.contact-discord-join {
-    display: inline-flex;
-    min-height: 56px;
-    margin-top: 26px;
-    padding: 0 24px 0 8px;
-    align-items: center;
-    gap: 12px;
-    border-radius: var(--shape-full);
-    color: var(--on-accent);
-    background: var(--accent-voidline);
-    font-weight: 750;
-    transition: border-radius var(--spring-fast-duration) var(--spring-fast), transform var(--spring-fast-duration) var(--spring-fast);
-}
-.contact-discord-join:hover { border-radius: var(--shape-lg); }
-.contact-discord-join:active { transform: scale(.97); }
-.contact-discord-join-icon { display: grid; width: 40px; height: 40px; place-items: center; color: var(--accent-voidline); background: var(--on-accent); clip-path: var(--shape-cookie4); transition: clip-path var(--spring-default-duration) var(--spring-default); }
-.contact-discord-join:hover .contact-discord-join-icon { clip-path: var(--shape-sunny); }
-.contact-discord-join-icon svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-
-/* The chat window: channel bar, two messages, typing indicator. */
-.contact-discord-chat {
-    position: relative;
-    display: grid;
-    min-width: 0;
-    padding: 0 0 18px;
-    gap: 14px;
-    border-radius: var(--shape-xl);
-    background: var(--md-sys-color-surface-container-lowest);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06), 0 24px 50px rgb(0 0 0 / .35);
-    rotate: 1.5deg;
-    transition: rotate var(--spring-slow-duration) var(--spring-slow);
-}
-.contact-discord:hover .contact-discord-chat { rotate: 0deg; }
-.contact-discord-bar { display: flex; padding: 14px 18px; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); font-weight: 700; }
-.contact-discord-bar b { color: var(--muted); font-size: 1.2rem; font-weight: 500; }
-.contact-discord-message { display: grid; padding: 0 18px; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
-.contact-discord-message p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.45; }
-.contact-discord-avatar { display: grid; width: 40px; height: 40px; place-items: center; overflow: hidden; border-radius: 50%; background: var(--md-sys-color-primary-container); }
-.contact-discord-avatar img { width: 74%; height: 74%; object-fit: contain; }
-/* Okami's real Discord profile picture: square, shown round like on Discord (cropped by the circle, never stretched). */
-.avatar-okami img { width: 100%; height: 100%; object-fit: cover; }
-.avatar-you { color: var(--on-accent); background: var(--accent-magenta); font-weight: 800; }
-.contact-discord-name { color: var(--ink) !important; font-weight: 700; }
-.contact-discord-name.name-okami { color: var(--accent-voidline) !important; }
-/* "Okami is typing …" with three bouncing dots. */
-.contact-discord-typing { display: flex; margin: 0; padding: 0 18px; align-items: center; gap: 10px; color: var(--muted); font-size: .82rem; }
-.contact-discord-typing-dots { display: inline-flex; gap: 4px; }
-.contact-discord-typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: discord-typing 1.2s ease-in-out infinite; }
-.contact-discord-typing-dots i:nth-child(2) { animation-delay: .15s; }
-.contact-discord-typing-dots i:nth-child(3) { animation-delay: .3s; }
-@keyframes discord-pulse { 0% { opacity: .6; scale: 1; } 70%, 100% { opacity: 0; scale: 3; } }
-@keyframes discord-typing { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
-
 /* ─── Channel cards ───
-   Four compact tonal cards in a row: the icon cookie (in the channel's stream colour, it morphs
-   to sunny on hover) sits next to the name, the description underneath, an arrow top-right. */
-.contact-channels { display: grid; margin-top: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+   One slim connected row: the icon cookie (in the channel's stream colour, it morphs to sunny on
+   hover) next to name and one line, an arrow on the right. Only the row's outer corners are large. */
+.contact-channels { --far: var(--shape-xl); --near: 10px; display: grid; margin-top: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
 .contact-channel {
     --chip: var(--md-sys-color-secondary-container);
     --chip-ink: var(--md-sys-color-on-secondary-container);
     position: relative;
     display: grid;
-    padding: 20px 22px 22px;
+    padding: 16px 20px;
     grid-template-columns: auto minmax(0, 1fr);
-    align-content: start;
+    align-content: center;
     gap: 2px 14px;
-    border-radius: var(--shape-xl);
+    border-radius: var(--near);
     background: var(--md-sys-color-surface-container);
     transition:
         border-radius var(--spring-default-duration) var(--spring-default),
         background var(--effects-duration) var(--effects),
         transform var(--spring-fast-duration) var(--spring-fast);
 }
-.contact-channel:hover { border-radius: var(--shape-xxl); background: var(--md-sys-color-surface-container-high); transform: translateY(-3px); }
+.contact-channel:first-child { border-radius: var(--far) var(--near) var(--near) var(--far); }
+.contact-channel:last-child { border-radius: var(--near) var(--far) var(--far) var(--near); }
+.contact-channels .contact-channel:hover { border-radius: var(--far); background: var(--md-sys-color-surface-container-high); transform: translateY(-3px); }
 /* Arrow in the top-right corner, in the channel's colour. */
 .contact-channel::after { position: absolute; top: 18px; right: 20px; color: var(--chip); content: "↗"; font-weight: 700; transition: translate var(--spring-fast-duration) var(--spring-fast); }
 .contact-channel:hover::after { translate: 2px -2px; }
@@ -1126,7 +1125,6 @@
 .contact-channel-icon svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .contact-channel-label { align-self: end; color: var(--chip); font-size: .72rem; font-stretch: 151%; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .contact-channel strong { padding-right: 18px; font-size: 1.15rem; font-stretch: var(--display-stretch); font-weight: 800; line-height: 1.2; }
-.contact-channel > span:last-child { grid-column: 1 / -1; margin-top: 14px; color: var(--muted); font-size: .86rem; line-height: 1.5; }
 
 /* ═══ Top bar and footer ═════════════════════════════════════════════════════
    Both are shared by every page and live in base.css. The homepage only swaps the bar's
@@ -1156,21 +1154,26 @@
     .contact-top > p { grid-column: 2; max-width: 650px; }
     .hero-socials,
     .status-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Contact: Discord over the full width, mail window and clock side by side under it. */
+    .contact-desk { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+    .contact-discord { grid-row: auto; grid-column: 1 / -1; }
+    /* The clock's card is as tall as the mail window here, so the dial grows and the text goes below. */
+    .contact-clock { display: flex; padding: 24px; flex-direction: column; justify-content: center; gap: 12px; text-align: center; }
+    .contact-clock-label { align-self: center; }
+    .contact-dial { width: min(100%, 200px); }
+    .contact-clock-status { align-self: center; }
+    /* The channels stand two by two; each keeps the large corner that points outwards. */
     .contact-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .contact-channel:nth-child(1) { border-radius: var(--far) var(--near) var(--near); }
+    .contact-channel:nth-child(2) { border-radius: var(--near) var(--far) var(--near) var(--near); }
+    .contact-channel:nth-child(3) { border-radius: var(--near) var(--near) var(--near) var(--far); }
+    .contact-channel:nth-child(4) { border-radius: var(--near) var(--near) var(--far); }
 }
 
 /* Narrow laptops / tablets: the terminal moves under the About text. */
 @media (max-width: 1020px) {
     .about-layout { grid-template-columns: 1fr; }
     .terminal { max-width: 720px; }
-    .contact-discord { grid-template-columns: 1fr; }
-    .contact-discord-chat { max-width: 560px; }
-    /* Contact: mail window on top, clock under it with the dial beside the texts. */
-    .contact-desk { grid-template-columns: 1fr; }
-    .contact-clock { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 6px 36px; text-align: left; }
-    .contact-dial { grid-row: 1 / span 2; grid-column: 1; }
-    .contact-clock-label { align-self: end; }
-    .contact-clock-status { align-self: start; }
 }
 
 /* Tablets: the hero stacks, mark first (smaller), copy under it. */
@@ -1239,19 +1242,69 @@
     .void-card-art { --horizon: 38%; }
     .void-card-laptop { bottom: 11%; left: 50%; width: min(80cqw, 92cqh); }
     .mirror-card-glass { left: 38%; } /* beside the label and the button, not under them */
-    .contact-channels { grid-template-columns: 1fr; }
-    .contact-compose { border-radius: var(--shape-xl-inc); }
-    /* The clock stacks again: title, dial, text. */
-    .contact-clock { display: flex; gap: 20px; border-radius: var(--shape-xl-inc); text-align: center; }
-    .contact-clock-label, .contact-clock-status { align-self: center; }
-    .contact-compose-bar, .contact-compose-field { padding-inline: 18px; }
-    .contact-compose-key { width: 52px; }
-    .contact-compose-body { padding-inline: 18px; }
-    .contact-compose-body strong { font-size: clamp(2.4rem, 12vw, 3.4rem); }
-    .contact-compose-send { margin: 22px 18px 18px; justify-content: center; }
-    .contact-dial { width: min(100%, 250px); }
-    .contact-discord { padding: 26px 18px 22px; border-radius: var(--shape-xl-inc); }
-    .contact-discord-join { width: 100%; }
-    .contact-discord-chat { rotate: 0deg; }
-    /* The clock pill becomes a rounded card: shape + time on top, status underneath. */
+
+    /* Contact on phones: one panel led by the clock. Discord and email shrink to two connected
+       buttons under it; their extras (chat, mail header, long texts) have no room here. */
+    .contact-desk { display: flex; padding: 26px 14px 14px; flex-direction: column; gap: 4px; border-radius: var(--shape-xl-inc); background: var(--md-sys-color-surface-container); }
+    /* Green light behind the dial while Okami usually answers. */
+    .contact-desk:has(.is-available) { background: radial-gradient(110% 50% at 50% 18%, color-mix(in srgb, var(--accent-live) 16%, transparent), transparent 75%), var(--md-sys-color-surface-container); }
+    .contact-clock { display: flex; margin-bottom: 20px; padding: 0 6px; order: -1; flex-direction: column; gap: 14px; background: none; text-align: center; }
+    .contact-clock-label { align-self: center; font-size: .95rem; }
+    .contact-dial { width: min(100%, 270px); }
+    .contact-dial-hour.is-number b { display: block; }
+    .contact-clock-status { align-self: center; }
+    .contact-clock-status strong { font-size: clamp(1.9rem, 9vw, 2.4rem); font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; text-wrap: balance; }
+    .contact-clock-status span { margin-top: 6px; font-size: .92rem; }
+    /* Both buttons: icon left, title and one line, arrow right. */
+    .contact-discord,
+    .contact-compose { display: grid; min-height: 84px; padding: 14px 18px 14px 14px; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 2px 14px; }
+    .contact-discord,
+    .contact-discord:hover { min-height: 96px; border-radius: 28px 28px 10px 10px; }
+    .contact-compose,
+    .contact-compose:hover { border-radius: 10px 10px 28px 28px; }
+    .contact-discord::after,
+    .contact-compose::after { grid-row: 1 / span 2; grid-column: 3; content: "↗"; font-size: 1.2rem; font-weight: 700; }
+    .contact-compose::after { content: "→"; }
+    .contact-discord::before,
+    .contact-discord-chat,
+    .contact-discord-dot,
+    .contact-discord-copy > p:not(.contact-discord-pill),
+    .contact-compose-bar,
+    .contact-compose-key,
+    .contact-compose-field + .contact-compose-field,
+    .contact-compose-body > span { display: none; }
+    .contact-discord-copy,
+    .contact-compose-field,
+    .contact-compose-body { display: contents; }
+    .contact-discord-copy h3,
+    .contact-compose-body strong { margin: 0; grid-row: 1; grid-column: 2; align-self: end; font-size: 1.5rem; line-height: 1.05; }
+    .contact-discord-pill,
+    .contact-compose-field > span:last-child { padding: 0; grid-row: 2; grid-column: 2; align-self: start; color: inherit; background: none; font-size: .88rem; font-stretch: normal; font-weight: 550; letter-spacing: 0; text-transform: none; }
+    /* The link's own words stay for screen readers (size 0); its icon is the button's icon. */
+    .contact-discord-join,
+    .contact-compose-send { display: grid; width: 52px; height: 52px; min-height: 0; margin: 0; padding: 0; grid-row: 1 / span 2; grid-column: 1; place-items: center; place-content: center; gap: 0; font-size: 0; line-height: 0; }
+    .contact-discord-join { background: none; }
+    .contact-discord-join-icon { width: 52px; height: 52px; color: var(--accent-voidline); background: var(--on-accent); clip-path: var(--shape-cookie9); }
+    .contact-discord-join-icon svg { width: 25px; }
+    .contact-compose-send,
+    .contact-compose:hover .contact-compose-send { border-radius: 0; clip-path: var(--shape-cookie9); }
+    .contact-compose-send svg { width: 24px; }
+    /* Stretches the Discord link over its whole button. */
+    .contact-discord-join::after { position: absolute; inset: 0; z-index: 1; content: ""; }
+    .contact-discord:has(.contact-discord-join:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+    /* Channels: icon and name only. */
+    .contact-channel { padding: 12px 14px; align-items: center; }
+    .contact-channel strong,
+    .contact-channel::after { display: none; }
+    .contact-channel-icon { grid-row: 1; }
+    .contact-channel-label { align-self: center; letter-spacing: .06em; }
+}
+
+/* The narrowest phones: address and channel names a little smaller, so they stay on one line. */
+@media (max-width: 350px) {
+    .contact-discord,
+    .contact-compose { padding-right: 12px; gap: 2px 10px; }
+    .contact-compose-field > span:last-child { font-size: .78rem; }
+    .contact-channel { padding: 12px 10px; column-gap: 10px; }
+    .contact-channel-label { letter-spacing: 0; }
 }

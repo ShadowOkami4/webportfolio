@@ -158,9 +158,8 @@
         'Hi Okami': 'Hallo Okami',
         'Write an email': 'E-Mail schreiben',
         'Fastest reply': 'Schnellste Antwort',
-        'Faster on Discord.': 'Schneller auf Discord.',
-        'Come say hi in the server.': 'Sag Hallo auf dem Server.',
-        'I answer there a lot faster than by email – ask a question, share feedback on a project or just hang out with the community.': 'Dort antworte ich viel schneller als per E-Mail – stell eine Frage, gib Feedback zu einem Projekt oder häng einfach mit der Community ab.',
+        'Come say hi on Discord.': 'Sag Hallo auf Discord.',
+        'I answer there a lot faster than by email – ask a question, share feedback on a project or just hang out with the community.': 'Dort antworte ich viel schneller als per E-⁠Mail – stell eine Frage, gib Feedback zu einem Projekt oder häng einfach mit der Community ab.',
         'Join the server': 'Server beitreten',
         'general': 'allgemein',
         'You': 'Du',
@@ -168,7 +167,6 @@
         'hey! sure, what’s up?': 'hey! klar, was gibt’s?',
         'Okami is typing …': 'Okami schreibt …',
         'Exclusive content': 'Exklusive Inhalte',
-        'Support my projects and unlock exclusive paid content.': 'Unterstütze meine Projekte und schalte exklusive Bezahlinhalte frei.'
     };
 
     const voidline = {
@@ -746,11 +744,8 @@
         'A modular, open-source Discord community platform with Self-Hosted, free Cloud, and managed Custom deployment paths.': 'Eine modulare Open-Source-Plattform für Discord-Communitys mit Self-Hosted, kostenlosem Cloud-Dienst und verwaltetem Custom-Betrieb.',
         'The Mirrored Realms is an open-source D&D 5.5e setting disguised as an Obsidian vault, where broken time, royal lies, and watchful reflections all lead somewhere deeper.': 'Die Spiegelreiche sind ein Open-Source-Setting für D&D 5.5e in Gestalt eines Obsidian-Vaults, in dem gebrochene Zeit, königliche Lügen und wachsame Spiegelbilder immer tiefer führen.',
         'Gaming and project videos': 'Gaming- und Projektvideos',
-        'Gaming uploads alongside project previews, feature demos, and progress.': 'Gaming-Videos neben Projektvorschauen, Feature-Demos und Fortschritten.',
         'Public repositories': 'Öffentliche Repositories',
-        'Browse the projects that already have source available.': 'Entdecke die Projekte, deren Quellcode bereits verfügbar ist.',
         'Streams for fun': 'Streams zum Spaß',
-        'Gaming and relaxed streams, separate from the development work.': 'Gaming und entspannte Streams, getrennt von der Entwicklungsarbeit.',
 
 
 
